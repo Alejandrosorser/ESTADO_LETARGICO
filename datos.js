@@ -1,7 +1,7 @@
 window.PRESOE_DATOS =
 {
   "actualizado_datos": "2026-11-07",
-  "actualizado_ticker": "2026-11-28",
+  "actualizado_ticker": "2026-11-29",
   "hub": {
     "k1": [
       430,
@@ -1254,6 +1254,22 @@ window.PRESOE_DATOS =
   ],
   "ticker": [
     [
+      "29 NOV",
+      "Las hijas de Zapatero, citadas este lunes como investigadas por los pagos a su agencia en el caso Plus Ultra — El Economista"
+    ],
+    [
+      "29 NOV",
+      "El juez Moreno apunta a la compra de mascarillas de Canarias y Baleares: \"No se juzgó en el Supremo\" — Libertad Digital"
+    ],
+    [
+      "29 NOV",
+      "El calendario judicial que espera al PSOE tras las elecciones: las hijas de Zapatero y Pérez Triano, citados — Libertad Digital"
+    ],
+    [
+      "29 NOV",
+      "La resaca electoral se mide también en los tribunales: las hijas de ZP, ante el juez por las mordidas el 30-N — El Confidencial"
+    ],
+    [
       "28 NOV",
       "Se estrecha el cerco sobre Leire Díez: estos son todos los delitos que se le imputan a la fontanera — El Debate"
     ],
@@ -1267,11 +1283,11 @@ window.PRESOE_DATOS =
     ],
     [
       "27 NOV",
-      "La Audiencia Nacional rechaza los dos peritos propuestos por Zapatero para tasar las joyas — Howl.Link"
+      "Zapatero en jaque: sus hijas declaran este lunes como imputadas en el 'caso Plus Ultra' — estenerife.com"
     ],
     [
       "27 NOV",
-      "Zapatero en jaque: sus hijas declaran este lunes como imputadas en el 'caso Plus Ultra' — estenerife.com"
+      "La Audiencia Nacional avala el 'no' del juez a la recusación presentada por Zapatero contra la segunda joyería que tasó sus joyas — Telecinco"
     ],
     [
       "27 NOV",
@@ -1288,22 +1304,6 @@ window.PRESOE_DATOS =
     [
       "27 NOV",
       "La Audiencia Nacional mantiene la valoración de las joyas de Zapatero en un millón — Noticias de Navarra"
-    ],
-    [
-      "27 NOV",
-      "El juez cita a las hijas de Zapatero por los pagos de 203.280 euros a su agencia — El Diario de Madrid"
-    ],
-    [
-      "27 NOV",
-      "El PP sitúa a Santos Cerdán en la cárcel y pidiendo el indulto en un nuevo vídeo con IA — La Vanguardia"
-    ],
-    [
-      "27 NOV",
-      "La Audiencia Nacional respalda el rechazo del juez a la recusación de Zapatero contra la segunda joyería tasadora — Demócrata"
-    ],
-    [
-      "27 NOV",
-      "Las hijas de Zapatero declararán el lunes como imputadas en el ‘caso Plus Ultra’ — Servimedia"
     ]
   ],
   "relojes": [
