@@ -1,7 +1,7 @@
 window.PRESOE_DATOS =
 {
   "actualizado_datos": "2026-11-07",
-  "actualizado_ticker": "2026-11-29",
+  "actualizado_ticker": "2026-11-30",
   "hub": {
     "k1": [
       430,
@@ -1254,56 +1254,56 @@ window.PRESOE_DATOS =
   ],
   "ticker": [
     [
-      "29 NOV",
-      "Las hijas de Zapatero, citadas este lunes como investigadas por los pagos a su agencia en el caso Plus Ultra — El Economista"
+      "30 NOV",
+      "Hijas de Zapatero declaran ante la Audiencia Nacional en el caso Plus Ultra — CiberCuba"
     ],
     [
-      "29 NOV",
-      "El juez Moreno apunta a la compra de mascarillas de Canarias y Baleares: \"No se juzgó en el Supremo\" — Libertad Digital"
+      "30 NOV",
+      "La hija mayor de Zapatero asegura que realizó trabajos reales y que su padre le recomendó — Diario de Pontevedra"
     ],
     [
-      "29 NOV",
-      "El calendario judicial que espera al PSOE tras las elecciones: las hijas de Zapatero y Pérez Triano, citados — Libertad Digital"
+      "30 NOV",
+      "Hija de Zapatero admite que él le recomendó clientes y se desmarca del caso Plus Ultra — PanAm Post"
     ],
     [
-      "29 NOV",
-      "La resaca electoral se mide también en los tribunales: las hijas de ZP, ante el juez por las mordidas el 30-N — El Confidencial"
+      "30 NOV",
+      "Hacienda sitúa en más de 182 millones el dinero que habría defraudado la empresa clave del 'caso hidrocarburos' — Heraldo de Aragón"
     ],
     [
-      "28 NOV",
-      "Se estrecha el cerco sobre Leire Díez: estos son todos los delitos que se le imputan a la fontanera — El Debate"
+      "30 NOV",
+      "La hija mayor de Rodríguez Zapatero defiende ante el juez los trabajos de su empresa para sociedades investigadas en el caso Plus Ultra — MARCA"
     ],
     [
-      "28 NOV",
-      "Las joyas de Zapatero apuntan a una joyería de Beirut — Estrella Digital"
+      "30 NOV",
+      "Las hijas de Zapatero comparecen en la Audiencia Nacional por el caso Plus Ultra — Tribuna de Salamanca."
     ],
     [
-      "28 NOV",
-      "La Audiencia Nacional cierra la vía de Zapatero para apartar al perito de Joyería Yanes — Heraldo de Aragón"
+      "30 NOV",
+      "Hijas de Zapatero comparecen por caso Plus Ultra — El Periodiquito"
     ],
     [
-      "27 NOV",
-      "Zapatero en jaque: sus hijas declaran este lunes como imputadas en el 'caso Plus Ultra' — estenerife.com"
+      "30 NOV",
+      "Piden retirar el pasaporte a Begoña Gómez tras la dimisión de Sánchez: “Con ella cesan la residencia en La Moncloa y el régimen de seguridad” — El Cronista"
     ],
     [
-      "27 NOV",
-      "La Audiencia Nacional avala el 'no' del juez a la recusación presentada por Zapatero contra la segunda joyería que tasó sus joyas — Telecinco"
+      "30 NOV",
+      "La hija mayor de Zapatero niega irregularidades en su empresa y asegura que los servicios facturados fueron reales — La Gaceta de Canarias"
     ],
     [
-      "27 NOV",
-      "Las hijas de Zapatero declararán este lunes 30 de noviembre como imputadas en el 'caso Plus Ultra' — 20 Minutos"
+      "30 NOV",
+      "La hija mayor de Zapatero niega ser una herramienta de blanqueo de su padre y defiende que los trabajos de su empresa son reales — La Voz de Galicia"
     ],
     [
-      "27 NOV",
-      "La AN confirma la negativa del juez a la recusación de Zapatero contra la joyería — Diario en Positivo"
+      "30 NOV",
+      "Las acusaciones populares solicitan retirar el pasaporte a Begoña Gómez tras la renuncia de Pedro Sánchez — Teleceuta"
     ],
     [
-      "27 NOV",
-      "La AN ratifica la negativa del juez a la recusación de Zapatero sobre la joyería — Córdoba Buenas Noticias"
+      "30 NOV",
+      "La hija mayor de Zapatero califica de “normal” los 3.000 euros mensuales cobrados a ‘Julito’ Martínez, pero este aseguró, en su día, que también les pagó por… — Hispanidad"
     ],
     [
-      "27 NOV",
-      "La Audiencia Nacional mantiene la valoración de las joyas de Zapatero en un millón — Noticias de Navarra"
+      "30 NOV",
+      "Una hija de Zapatero reconoce que su padre le recomendó clientes, pero defiende la legalidad de su empresa — Euronews.com"
     ]
   ],
   "relojes": [
