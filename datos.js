@@ -1,7 +1,7 @@
 window.PRESOE_DATOS =
 {
   "actualizado_datos": "2026-11-07",
-  "actualizado_ticker": "2026-11-30",
+  "actualizado_ticker": "2026-12-02",
   "hub": {
     "k1": [
       430,
@@ -1254,56 +1254,56 @@ window.PRESOE_DATOS =
   ],
   "ticker": [
     [
-      "30 NOV",
-      "Hijas de Zapatero declaran ante la Audiencia Nacional en el caso Plus Ultra — CiberCuba"
+      "02 DIC",
+      "El Gobierno tendría que acreditar la urgencia e interés general de un eventual indulto a García Ortiz — ABC"
+    ],
+    [
+      "01 DIC",
+      "El difícil horizonte que se abre para la familia Sánchez Gómez tras las elecciones generales: Begoña está a la espera de su juicio con jurado popular y sobre… — El Correo de Pozuelo"
+    ],
+    [
+      "01 DIC",
+      "Hacienda cifra en 182 los millones defraudados por Aldama en el caso hidrocarburos — La Voz de Galicia"
+    ],
+    [
+      "01 DIC",
+      "La fiscal del Estado alerta del riesgo de negar la violencia machista, antes de ser sustituida por el PP — El Nacional.cat"
+    ],
+    [
+      "01 DIC",
+      "La hija de Zapatero implica a 'El Plural' en un arreglo con Análisis Relevante: What The Fav debía pagarle 10.000 euros — Libertad Digital"
+    ],
+    [
+      "01 DIC",
+      "Los socios venezolanos de Zapatero pagaron a sus hijas 15.000 euros al mes a cambio de nada — The Objective"
+    ],
+    [
+      "01 DIC",
+      "Renovar el TC, cubrir vacantes en el Supremo y nombrar al fiscal general: PP y Vox ante el reto de despolitizar la Justicia — Vozpopuli"
+    ],
+    [
+      "01 DIC",
+      "Hija de José Luis Rodríguez Zapatero defiende legalidad de su empresa y se desmarca del caso Plus Ultra — Noticias Venevisión"
+    ],
+    [
+      "01 DIC",
+      "Basado en dudas reales — La Razón"
     ],
     [
       "30 NOV",
-      "La hija mayor de Zapatero asegura que realizó trabajos reales y que su padre le recomendó — Diario de Pontevedra"
+      "\"El juez probablemente determine que las hijas de Zapatero no continúen en el proceso, aunque es evidente que el padre las ha utilizado, hay un tecnicismo ju… — COPE"
     ],
     [
       "30 NOV",
-      "Hija de Zapatero admite que él le recomendó clientes y se desmarca del caso Plus Ultra — PanAm Post"
+      "Aldama desvió 630.000 euros del fraude de los hidrocarburos a una sociedad que compartía con un empresario ligado a Bono — El Independiente"
     ],
     [
       "30 NOV",
-      "Hacienda sitúa en más de 182 millones el dinero que habría defraudado la empresa clave del 'caso hidrocarburos' — Heraldo de Aragón"
+      "Confirman indicios contra el fiscal general de España y Pedro Sánchez pierde sus fueros — LA17"
     ],
     [
       "30 NOV",
-      "La hija mayor de Rodríguez Zapatero defiende ante el juez los trabajos de su empresa para sociedades investigadas en el caso Plus Ultra — MARCA"
-    ],
-    [
-      "30 NOV",
-      "Las hijas de Zapatero comparecen en la Audiencia Nacional por el caso Plus Ultra — Tribuna de Salamanca."
-    ],
-    [
-      "30 NOV",
-      "Hijas de Zapatero comparecen por caso Plus Ultra — El Periodiquito"
-    ],
-    [
-      "30 NOV",
-      "Piden retirar el pasaporte a Begoña Gómez tras la dimisión de Sánchez: “Con ella cesan la residencia en La Moncloa y el régimen de seguridad” — El Cronista"
-    ],
-    [
-      "30 NOV",
-      "La hija mayor de Zapatero niega irregularidades en su empresa y asegura que los servicios facturados fueron reales — La Gaceta de Canarias"
-    ],
-    [
-      "30 NOV",
-      "La hija mayor de Zapatero niega ser una herramienta de blanqueo de su padre y defiende que los trabajos de su empresa son reales — La Voz de Galicia"
-    ],
-    [
-      "30 NOV",
-      "Las acusaciones populares solicitan retirar el pasaporte a Begoña Gómez tras la renuncia de Pedro Sánchez — Teleceuta"
-    ],
-    [
-      "30 NOV",
-      "La hija mayor de Zapatero califica de “normal” los 3.000 euros mensuales cobrados a ‘Julito’ Martínez, pero este aseguró, en su día, que también les pagó por… — Hispanidad"
-    ],
-    [
-      "30 NOV",
-      "Una hija de Zapatero reconoce que su padre le recomendó clientes, pero defiende la legalidad de su empresa — Euronews.com"
+      "Justicia española investiga pagos de empresarios venezolanos a empresa de las hijas de Zapatero por caso Plus Ultra #30Nov — El Impulso"
     ]
   ],
   "relojes": [
