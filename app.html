@@ -767,6 +767,9 @@ footer .src{margin-left:auto;text-align:right}
 .aviso-app b{display:block;font-family:var(--disp);font-size:14px;color:var(--fuerte);letter-spacing:.03em}
 .aviso-app button{background:none;border:0;color:var(--apagado);font-size:14px;padding:6px;cursor:pointer}
 
+/* casos con desenlace sin verificar */
+.nota-nd{border-left:3px solid var(--gris);background:var(--bg1);color:var(--apagado);font-size:12.5px;line-height:1.45;padding:8px 11px;border-radius:6px;margin:10px 0}
+
 /* =====================================================================
    ESTADO LETÁRGICO · APP PARA IPHONE
    Misma lógica y mismos datos que la web; capa visual limpia, estilo iOS.
@@ -1234,9 +1237,12 @@ const ST={
   arch:  {t:"Archivado o sobreseído",corto:"ARCHIVADO",c:"var(--gris)",cls:"f-arch",g:"sin"},
   presc: {t:"Prescrito",corto:"PRESCRITO",c:"var(--gris)",cls:"f-arch",g:"sin"},
   anul:  {t:"Anulado",corto:"ANULADO",c:"var(--gris)",cls:"f-arch",g:"sin"},
-  sanc:  {t:"Sanción administrativa",corto:"SANCIÓN ADM.",c:"var(--cian)",cls:"f-sanc",g:"sin"}
+  sanc:  {t:"Sanción administrativa",corto:"SANCIÓN ADM.",c:"var(--cian)",cls:"f-sanc",g:"sin"},
+  nd:    {t:"Desenlace sin verificar",corto:"SIN VERIFICAR",c:"var(--gris)",cls:"f-arch",g:"sin"}
 };
-const VAR_ST={cond:"--carmin",condnf:"--carmin",parc:"--parc",juicio:"--naranja",inst:"--ambar",abs:"--verde",arch:"--gris",presc:"--gris",anul:"--gris",sanc:"--cian"};
+const VAR_ST={cond:"--carmin",condnf:"--carmin",parc:"--parc",juicio:"--naranja",inst:"--ambar",abs:"--verde",arch:"--gris",presc:"--gris",anul:"--gris",sanc:"--cian",nd:"--gris"};
+/* años de los hechos; «≈» si la fuente no da fechas exactas */
+const aniosHechos=c=>(c.fa?"≈":"")+c.d0+(c.d1&&c.d1!==c.d0?"–"+c.d1:"");
 const conCondena=c=>ST[c.st]&&ST[c.st].g==="cond";
 const COLOR={condenado:"var(--carmin)",juicio:"var(--naranja)",investigado:"var(--ambar)",contexto:"var(--gris)",absuelto:"var(--verde)",archivado:"var(--gris)"};
 const ESTADO_TXT={condenado:"Condenado",juicio:"A la espera de juicio",investigado:"Investigado",contexto:"Sin causa",absuelto:"Absuelto",archivado:"Causa archivada"};
@@ -2197,7 +2203,7 @@ function abrirCaso(id){
   h+=`<h3>Resumen</h3><p>${esc(c.res)}</p>`;
   if(c.cur&&c.cur.fallo)h+=`<h3>Fallo · resumen de la condena</h3><div class="fallo">${esc(c.cur.fallo)}</div>`;
   h+=`<h3>Datos clave</h3>`+
-    dato("Hechos",c.d0+(c.d1&&c.d1!==c.d0?"–"+c.d1:""))+dato("Se destapa",c.y)+dato("Sentencia",c.ys)+
+    dato("Hechos",aniosHechos(c))+dato("Se destapa",c.y)+dato("Sentencia",c.ys)+
     dato("Estado",m.t)+dato("Ámbito",(AMBITO[c.amb]||c.amb)+" · "+esc(c.t))+
     dato("Importe",c.imp?`<b style="color:var(--carmin)">${fmtE(c.imp)}</b>${c.impT?" · "+esc(c.impT):""}`:"")+
     dato("Ministerio",esc(c.min))+dato("Condenados",c.ncond?fmtN(c.ncond)+" personas":"");
@@ -2205,6 +2211,7 @@ function abrirCaso(id){
   if(c.cur&&c.cur.hitos&&c.cur.hitos.length)h+=`<h3>Cronología</h3>`+c.cur.hitos.map(x=>`<div class="hito"><span class="f">${esc(x.f)}</span><span class="t">${esc(x.t)}</span></div>`).join("");
   if(c.pers.length)h+=`<h3>Implicados en esta causa</h3>${chipsPersona(c.pers)}`;
   const w=wikiURL(c.w);
+  if(c.st==="nd")h+=`<p class="nota-nd">Este caso figura en las recopilaciones públicas de casos de corrupción, pero no se ha podido contrastar cómo terminó. No cuenta como condena.</p>`;
   if(w||c.src)h+=`<h3>Fuentes</h3><p>${w?`<a href="${w}" target="_blank" rel="noopener" style="color:var(--cian)">Wikipedia: ${esc(c.w)} ↗</a><br>`:""}${c.src?esc(c.src):""}</p>`;
   $("#det-cuerpo").innerHTML=h;$("#det-cuerpo").scrollTop=0;
   engancha();pintaGente();pintaCasos();abre();
@@ -2248,7 +2255,7 @@ function pintaVistaCasos(){
     const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
     return `<div class="ccard" data-c="${c.id}"><span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
       <div class="cc-top"><h4>${esc(c.cur?tituloCaso(c.cur.nombre):c.n)}</h4><span class="pill ${m.cls}">${m.corto}</span></div>
-      <div class="cc-sub">${c.p.map(pmini).join(" ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(AMBITO[c.amb]||"")}${c.alias&&!c.cur?" · «"+esc(c.alias)+"»":c.cur?" · "+esc(c.alias):""}</div>
+      <div class="cc-sub">${c.p.map(pmini).join(" ")} · ${aniosHechos(c)} · ${esc(c.t)} · ${esc(AMBITO[c.amb]||"")}${c.alias&&!c.cur?" · «"+esc(c.alias)+"»":c.cur?" · "+esc(c.alias):""}</div>
       <div class="cc-res">${esc(c.res)}</div>
       <div class="cc-pie">${c.imp?`<span class="cc-imp">${fmtE(c.imp)}</span>`:""}<span class="cc-tema">${esc(TEMAS[c.tema]||"")}</span>
         <span class="avas">${ps.slice(0,5).map(p=>avaHTML(p)).join("")}${ps.length>5?`<span class="mas">+${ps.length-5}</span>`:""}</span></div></div>`;
@@ -2266,7 +2273,7 @@ function cuerpoAcordeon(c){
   let h=`<h5>Resumen</h5><p>${esc(c.res)}</p>`;
   if(c.cur&&c.cur.fallo)h+=`<h5>Fallo · resumen de la condena</h5><div class="fallo">${esc(c.cur.fallo)}</div>`;
   if(c.del_&&c.del_.length)h+=`<h5>Delitos</h5><div class="chips">${c.del_.map(d=>`<span class="delito">${esc(d)}</span>`).join("")}</div>`;
-  h+=`<h5>Datos clave</h5><div class="acc-datos">`+dd("Estado",m.t)+dd("Hechos",c.d0+(c.d1&&c.d1!==c.d0?"–"+c.d1:""))+dd("Se destapa",c.y)+dd("Sentencia",c.ys)+
+  h+=`<h5>Datos clave</h5><div class="acc-datos">`+dd("Estado",m.t)+dd("Hechos",aniosHechos(c))+dd("Se destapa",c.y)+dd("Sentencia",c.ys)+
     dd("Ámbito",(AMBITO[c.amb]||c.amb)+" · "+esc(c.t))+dd("Temática",esc(TEMAS[c.tema]||""))+
     dd("Importe",c.imp?fmtE(c.imp):"")+dd("Ministerio",esc(c.min))+dd("Condenados",c.ncond?fmtN(c.ncond)+" personas":"")+`</div>`;
   if(c.imp&&c.impT)h+=`<p style="font-family:var(--mono);font-size:10.5px;color:var(--apagado);margin-top:6px">Importe: ${esc(c.impT)}</p>`;
@@ -2275,6 +2282,7 @@ function cuerpoAcordeon(c){
   const w=wikiURL(c.w);
   h+=`<div class="acc-acc">${c.p.map(pid=>`<button class="lr-btn" data-pp="${pid}">Ver todas las causas de ${esc(sigP(pid))}</button>`).join("")}
     <button class="lr-btn" data-red="${c.id}">Situar en la red</button>${w?`<a class="lr-btn" href="${w}" target="_blank" rel="noopener">Wikipedia ↗</a>`:""}</div>`;
+  if(c.st==="nd")h+=`<p class="nota-nd">Desenlace judicial sin verificar: el caso figura en las recopilaciones públicas, pero no se ha podido contrastar cómo terminó.</p>`;
   if(c.src)h+=`<p style="font-family:var(--mono);font-size:10px;color:var(--apagado);margin-top:10px">Fuente: ${esc(c.src)}</p>`;
   return h;
 }
@@ -2319,7 +2327,7 @@ function pintaListaRed(){
     const nombre=c.cur?tituloCaso(c.cur.nombre)+(c.alias?" · "+c.alias:""):c.n;
     return `<details class="acc" data-c="${c.id}"${abiertos.has(c.id)?" open":""}><summary>
       <span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
-      <span class="acc-n"><b><span class="c-code">${esc(c.code)}</span>${esc(nombre)}</b><small>${c.p.map(sigP).join(" · ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(TEMAS[c.tema]||"")}</small></span>
+      <span class="acc-n"><b><span class="c-code">${esc(c.code)}</span>${esc(nombre)}</b><small>${c.p.map(sigP).join(" · ")} · ${aniosHechos(c)} · ${esc(c.t)} · ${esc(TEMAS[c.tema]||"")}</small></span>
       <span class="acc-imp">${c.imp?fmtE(c.imp):""}</span>
       <span class="acc-num"><span class="avas">${ps.slice(0,4).map(p=>avaHTML(p)).join("")}</span>${ps.length?ps.length+(ps.length===1?" implicado":" implicados"):""}</span>
       <span class="pill ${m.cls}">${m.corto}</span><span class="chev">▶</span></summary><div class="acc-b"></div></details>`;

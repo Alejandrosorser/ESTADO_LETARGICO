@@ -24,7 +24,7 @@ Para instalarla: abre la dirección de la web terminada en `/app.html` en Safari
 | --- | --- | --- |
 | `index.html` | La web | — |
 | `datos.js` | Causas de 2018 a hoy, relojes y titulares | Los robots, cada día |
-| `historico.js` | Causas de todos los partidos desde 1977 | El robot de IA (cambios sensibles por Pull Request) |
+| `historico.js` | 154 causas de todos los partidos desde 1977 (anexos de Wikipedia, prensa y CGPJ) | El robot de IA (cambios sensibles por Pull Request) |
 | `elecciones.js` | Resultados electorales y pactos | A mano, tras cada elección |
 | `estado-letargico-preview.png` | Imagen al compartir el enlace | — |
 | `app.html`, `manifest.webmanifest`, `sw.js` | App para iPhone (instalable, funciona sin conexión) | — |
@@ -34,7 +34,7 @@ Para instalarla: abre la dirección de la web terminada en `/app.html` en Safari
 ## Robots
 
 - **Titulares** (`actualiza-ticker.yml`): cada mañana.
-- **IA** (`propuesta-ia.yml`): actualiza `datos.js` y revisa las causas abiertas de `historico.js`. Lo no sensible se publica solo; cualquier cambio de estado judicial llega como Pull Request para revisarlo.
+- **IA** (`propuesta-ia.yml`): actualiza `datos.js` y revisa las causas abiertas de `historico.js`, y cada día unas cuantas de las marcadas como «desenlace sin verificar» para ir completándolas. Lo no sensible se publica solo; cualquier cambio de estado judicial llega como Pull Request para revisarlo.
   Necesita el secreto `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions).
 
 Presunción de inocencia: toda persona no condenada por sentencia firme es inocente.
