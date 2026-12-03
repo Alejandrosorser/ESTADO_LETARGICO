@@ -1,2 +1,33 @@
-# PRESOEV2
-Casos vinculados al PSOE
+# ESTADO LETÁRGICO
+
+Observatorio de la corrupción política en España desde 1977 (antes «PRESOE»).
+
+Web: https://alejandrosorser.github.io/PRESOEV2/
+
+## Qué hay en la web
+
+- **Pestañas de partido:** todos los partidos de la democracia y una pestaña con todos juntos.
+- **Selector de periodo:** toda la democracia, un año, un rango de años, un presidente del Gobierno o una legislatura.
+- **Red:** mapa de conexiones entre causas e implicados, en 2D y en 3D, con fotos de Wikipedia.
+- **Causas:** fichas de todas las causas e implicados, con buscador y filtros por estado judicial, temática y ámbito.
+- **Corruptómetro:** ranking de partidos, podio con estimación económica, temáticas, ministerios, legislaturas e intensidad por año de gobierno.
+- **Elecciones:** generales y autonómicas, con hemiciclo, escaños, votos, gobierno y pactos de cada elección.
+
+## Archivos
+
+| Archivo | Contenido | Quién lo actualiza |
+| --- | --- | --- |
+| `index.html` | La web | — |
+| `datos.js` | Causas de 2018 a hoy, relojes y titulares | Los robots, cada día |
+| `historico.js` | Causas de todos los partidos desde 1977 | El robot de IA (cambios sensibles por Pull Request) |
+| `elecciones.js` | Resultados electorales y pactos | A mano, tras cada elección |
+| `estado-letargico-preview.png` | Imagen al compartir el enlace | — |
+| `scripts/` y `.github/workflows/` | Robots de actualización | — |
+
+## Robots
+
+- **Titulares** (`actualiza-ticker.yml`): cada mañana.
+- **IA** (`propuesta-ia.yml`): actualiza `datos.js` y revisa las causas abiertas de `historico.js`. Lo no sensible se publica solo; cualquier cambio de estado judicial llega como Pull Request para revisarlo.
+  Necesita el secreto `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions).
+
+Presunción de inocencia: toda persona no condenada por sentencia firme es inocente.
