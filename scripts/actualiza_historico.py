@@ -24,6 +24,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUTA = os.path.join(RAIZ, "historico.js")
 PREFIJO = "window.EL_HIST = "
 ABIERTOS = {"inst", "juicio", "condnf", "parc"}
+# Casos con el desenlace sin verificar («nd»): cada día se revisan unos pocos, por turnos
+ND_POR_DIA = 8
 ESTADOS_CAUSA = {"cond", "condnf", "parc", "juicio", "inst", "abs", "arch", "presc", "anul", "sanc"}
 ESTADOS_PERSONA = {"condenado", "juicio", "investigado", "absuelto", "archivado"}
 
@@ -40,7 +42,10 @@ y "nota" (una frase nueva y neutra que se añadirá al resumen, con el medio ent
    - persona: "st" (condenado, juicio, investigado, absuelto, archivado) y "nota" (igual que arriba).
 4. Usa lenguaje de presunción de inocencia. Una condena recurrible NO es firme (condnf).
 5. Cada parche lleva en "evidencia" el titular EXACTO tal como te lo paso, copiado entero.
-6. Si nada cambia, devuelve [].
+6. Las causas con "st":"nd" tienen el desenlace sin verificar. Si un titular informa \
+expresamente de cómo terminaron (sentencia, absolución, archivo, prescripción), propón el estado que \
+corresponda y, si lo dice, el año de la sentencia. Nunca propongas "nd".
+7. Si nada cambia, devuelve [].
 Responde ÚNICAMENTE con un array JSON de objetos con las claves \
 {"tipo":"caso"|"persona","id":"…","campo":"st"|"ys"|"nota","valor":…,"evidencia":"…"} \
 sin comentarios ni marcado."""
@@ -103,14 +108,18 @@ def main():
         sys.exit(1)
     d = lee()
     abiertos = [c for c in d["casos"] if c.get("st") in ABIERTOS]
+    nd = [c for c in d["casos"] if c.get("st") == "nd"]
+    if nd:
+        k = (datetime.now(timezone.utc).timetuple().tm_yday * ND_POR_DIA) % len(nd)
+        abiertos += (nd + nd)[k:k + min(ND_POR_DIA, len(nd))]
     titulares = []
     for c in abiertos:
         try:
-            for fecha, titulo, fuente in parsea_rss(descarga_rss(consulta_de(c)))[:5]:
+            for fecha, titulo, fuente in parsea_rss(descarga_rss(consulta_de(c)))[:3]:
                 titulares.append(f"[{fecha:%d-%m-%Y}] {titulo} ({fuente})")
         except Exception:
             pass
-    titulares = list(dict.fromkeys(titulares))[:90]
+    titulares = list(dict.fromkeys(titulares))[:140]
     print(f"Causas abiertas: {len(abiertos)} · titulares recogidos: {len(titulares)}")
     if not titulares:
         print("Sin titulares; no se llama a la API.")
