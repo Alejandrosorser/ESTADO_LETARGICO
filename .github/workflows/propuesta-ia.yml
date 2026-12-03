@@ -23,16 +23,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generar actualización con IA
+      - name: Actualizar las causas de 2018 a hoy (datos.js)
         id: ia
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/propuesta_ia.py
 
+      - name: Revisar las causas históricas de todos los partidos (historico.js)
+        id: hist
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/actualiza_historico.py
+
       - name: Publicar en la web los cambios no sensibles
-        if: steps.ia.outputs.publicar == 'true'
+        if: ${{ !cancelled() && steps.ia.outputs.publicar == 'true' }}
         run: |
-          git config user.name "presoe-bot"
+          git config user.name "estado-letargico-bot"
           git config user.email "actions@users.noreply.github.com"
           git add datos.js
           git commit -m "Actualización IA $(date -u +%F)"
@@ -40,17 +48,21 @@ jobs:
           git push origin HEAD:main
 
       - name: Preparar cambios sensibles para revisión
-        if: steps.ia.outputs.revisar == 'true'
-        run: mv datos_propuesta.js datos.js
+        if: ${{ !cancelled() && (steps.ia.outputs.revisar == 'true' || steps.hist.outputs.revisar_hist == 'true') }}
+        run: |
+          if [ -f datos_propuesta.js ]; then mv datos_propuesta.js datos.js; fi
+          if [ -f historico_propuesta.js ]; then mv historico_propuesta.js historico.js; fi
 
       - name: Abrir Pull Request con los cambios sensibles
-        if: steps.ia.outputs.revisar == 'true'
+        if: ${{ !cancelled() && (steps.ia.outputs.revisar == 'true' || steps.hist.outputs.revisar_hist == 'true') }}
         uses: peter-evans/create-pull-request@v8
         with:
           branch: propuesta-ia
           base: main
           title: "Cambios sensibles pendientes de revisión"
           body-path: cambios_pr.md
-          commit-message: "Propuesta IA: cambios sensibles en datos.js"
-          add-paths: datos.js
+          commit-message: "Propuesta IA: cambios sensibles en datos.js / historico.js"
+          add-paths: |
+            datos.js
+            historico.js
           delete-branch: true
