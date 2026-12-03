@@ -26,6 +26,18 @@ CONSULTAS = [
     "García Ortiz fiscal general",
     "caso hidrocarburos Aldama",
 ]
+# El ticker de ESTADO LETÁRGICO cubre todos los partidos: a las consultas de las
+# causas de 2018-hoy (que también usa el robot de IA) se suman otras generales.
+CONSULTAS_TICKER = CONSULTAS + [
+    "corrupción política juicio sentencia",
+    "caso Kitchen Fernández Díaz",
+    "caso Montoro Hacienda",
+    "Operación Púnica juicio",
+    "Operación Lezo juicio",
+    "caso del 3% Convergència juicio",
+    "caso ERE Andalucía",
+    "Vox financiación Tribunal de Cuentas",
+]
 
 def lee_datos():
     t = open(RUTA_DATOS, encoding="utf-8").read()
@@ -41,7 +53,7 @@ def escribe_datos(d):
 def descarga_rss(consulta):
     url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(consulta)
            + "&hl=es&gl=ES&ceid=ES:es")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (PRESOE-bot)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (EstadoLetargico-bot)"})
     with urllib.request.urlopen(req, timeout=25) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -81,7 +93,7 @@ def main():
     limite = datetime.now(timezone.utc) - timedelta(days=DIAS_MAX)
     candidatos, vistos = [], set()
     fallos = 0
-    for c in CONSULTAS:
+    for c in CONSULTAS_TICKER:
         try:
             for fecha, titulo, fuente in parsea_rss(descarga_rss(c)):
                 clave = normaliza(titulo)[:80]

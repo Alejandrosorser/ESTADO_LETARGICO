@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-PRESOE · actualización diaria con IA — v4 (publicación automática + revisión de lo sensible).
+ESTADO LETÁRGICO (antes PRESOE) · actualización diaria con IA — v5.
+
+v5: modelo actual (claude-sonnet-5-5) con respaldo automático si la API no lo
+reconoce. Las causas históricas de todos los partidos (historico.js) las revisa
+scripts/actualiza_historico.py con parches pequeños.
+
+v4: publicación automática + revisión de lo sensible.
 
 v4: los cambios NO sensibles (hitos nuevos en las cronologías, resúmenes, relojes,
 titulares) se publican solos cada día en datos.js, ordenando las cronologías por
@@ -30,14 +36,15 @@ sys.stdout.reconfigure(line_buffering=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from actualiza_ticker import CONSULTAS, descarga_rss, parsea_rss, lee_datos, escribe_datos
 
-MODELO = "claude-sonnet-4-6"
+MODELOS = ["claude-sonnet-5-5", "claude-sonnet-4-6"]   # el primero que la API acepte
+MODELO = MODELOS[0]
 MAX_SALIDA = 32000
 CLAVES = {"actualizado_datos","actualizado_ticker","hub","casos","gente",
           "relaciones","ticker","relojes","fotos_wiki"}
 ESTADOS = {"condenado","juicio","investigado","contexto"}
 
-SISTEMA = """Mantienes datos.js, la base de datos de PRESOE, un panel público que sigue \
-causas judiciales vinculadas al PSOE en España. Reglas innegociables:
+SISTEMA = """Mantienes datos.js, la base de datos de las causas de 2018 a hoy de ESTADO \
+LETÁRGICO (antes PRESOE), un panel público que sigue causas judiciales en España. Reglas innegociables:
 1. Tu ÚNICA evidencia son los titulares que te paso. No uses conocimiento propio para \
 afirmar hechos nuevos: si un titular no lo dice, no existe.
 2. NUNCA cambies el campo "estado" de una persona ni añadas o modifiques un "fallo" \
@@ -57,6 +64,7 @@ Responde ÚNICAMENTE con el JSON completo actualizado, sin comentarios ni marcad
 en formato compacto (una sola línea, sin sangrías ni saltos de línea)."""
 
 def llama_api(clave, sistema, usuario):
+    global MODELO
     cuerpo = json.dumps({
         "model": MODELO,
         "max_tokens": MAX_SALIDA,
@@ -113,6 +121,12 @@ def llama_api(clave, sistema, usuario):
                 detalle = e.read().decode("utf-8", "replace")[:600]
             except Exception:
                 pass
+            if e.code == 404 and "model" in detalle.lower() and MODELO != MODELOS[-1]:
+                MODELO = MODELOS[MODELOS.index(MODELO) + 1]
+                print(f"La API no reconoce el modelo; se prueba con {MODELO}…")
+                cuerpo = json.dumps({**json.loads(cuerpo), "model": MODELO}).encode("utf-8")
+                intentos = 0
+                continue
             if e.code in (429, 529) and intentos < 3:
                 print(f"La API está ocupada (HTTP {e.code}); reintento en 30 s…")
                 time.sleep(30)
