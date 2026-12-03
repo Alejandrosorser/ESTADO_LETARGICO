@@ -1,14 +1,14 @@
 # ESTADO LETÁRGICO
 
-Observatorio de la corrupción política en España desde 1977 (antes «PRESOE»).
+Observatorio de la corrupción política en España desde 1977 (antes «PRESOE», repositorio PRESOEV2).
 
-Web: https://alejandrosorser.github.io/PRESOEV2/
+Web: https://alejandrosorser.github.io/ESTADO_LETARGICO/
 
 ## Qué hay en la web
 
 - **Pestañas de partido:** todos los partidos de la democracia y una pestaña con todos juntos.
 - **Selector de periodo:** toda la democracia, un año, un rango de años, un presidente del Gobierno o una legislatura.
-- **Red:** mapa de conexiones entre causas e implicados, en 2D y en 3D, con fotos de Wikipedia.
+- **Red:** tres formas de verla: red de conexiones en 2D, red 3D flotante con movimiento suave y listado desplegable de causas. Fotos de Wikipedia; candado rojo = en prisión, gris = pasó por prisión.
 - **Causas:** fichas de todas las causas e implicados, con buscador y filtros por estado judicial, temática y ámbito.
 - **Corruptómetro:** ranking de partidos, podio con estimación económica, temáticas, ministerios, legislaturas e intensidad por año de gobierno.
 - **Elecciones:** generales y autonómicas, con hemiciclo, escaños, votos, gobierno y pactos de cada elección.

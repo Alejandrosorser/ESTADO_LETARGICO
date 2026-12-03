@@ -14,14 +14,14 @@ try{if(localStorage.getItem("presoe-tema")==="light")document.documentElement.da
 <meta property="og:type" content="website">
 <meta property="og:title" content="ESTADO LETÁRGICO · Corrupción política en España desde 1977">
 <meta property="og:description" content="Casos de corrupción de todos los partidos desde 1977, red de implicados, corruptómetro y resultados electorales con los pactos de gobierno.">
-<meta property="og:image" content="https://alejandrosorser.github.io/PRESOEV2/estado-letargico-preview.png">
+<meta property="og:image" content="https://alejandrosorser.github.io/ESTADO_LETARGICO/estado-letargico-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://alejandrosorser.github.io/PRESOEV2/">
+<meta property="og:url" content="https://alejandrosorser.github.io/ESTADO_LETARGICO/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ESTADO LETÁRGICO · Corrupción política en España desde 1977">
 <meta name="twitter:description" content="Casos de corrupción de todos los partidos desde 1977, red de implicados, corruptómetro y resultados electorales con los pactos de gobierno.">
-<meta name="twitter:image" content="https://alejandrosorser.github.io/PRESOEV2/estado-letargico-preview.png">
+<meta name="twitter:image" content="https://alejandrosorser.github.io/ESTADO_LETARGICO/estado-letargico-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -500,6 +500,14 @@ footer .src{margin-left:auto;text-align:right}
 .per-res{font-family:var(--mono);font-size:10px;color:var(--cian);letter-spacing:.04em;white-space:nowrap}
 #app[data-vista="cm"] .filtros,#app[data-vista="el"] .filtros{display:none}
 
+/* ---------- candados: rojo = en prisión ahora · gris = pasó por prisión ---------- */
+.lock.pasado,.lk.pasado{filter:grayscale(1);opacity:.75}
+.badge-lock.pasado circle{fill:var(--gris)}
+.p3 .lock3.pasado{background:var(--gris)}
+.b-pasado{color:var(--tinta);border-color:var(--line2);background:color-mix(in srgb,var(--gris) 14%,transparent)}
+.chip[data-f="paso"] .pt{background:var(--gris);box-shadow:0 0 0 2px color-mix(in srgb,var(--carmin) 40%,transparent)}
+.lk{font-size:10px}
+
 /* ---------- RED: panel derecho y rótulos de partido ---------- */
 #lista-casos{flex:1 1 60%;min-height:120px}
 .bloque-relojes{display:flex;flex-direction:column;flex:0 1 auto;max-height:42%;min-height:0}
@@ -690,6 +698,65 @@ footer .src{margin-left:auto;text-align:right}
   .filtros{display:none}
   #app[data-vista="casos"] .filtros{display:flex}
 }
+
+/* ---------- MODOS DE VISUALIZACIÓN (red 2D · 3D flotante · listado) ---------- */
+.modos{position:absolute;top:12px;left:14px;z-index:6;display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--vidrio2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modos button{font-family:var(--disp);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--apagado);background:none;border:0;border-right:1px solid var(--line);padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.modos button:last-child{border-right:0}
+.modos button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modos button:hover{color:var(--tinta)}
+.modos button.on{color:var(--fuerte);background:color-mix(in srgb,var(--carmin) 16%,transparent);box-shadow:inset 0 -2px 0 var(--carmin)}
+.mapa-wrap .map-titulo{top:56px}
+.mapa-wrap:not([data-modo="3d"]) #animar{display:none}
+.mapa-wrap[data-modo="lista"] #mapa,.mapa-wrap[data-modo="lista"] #mapa3d,.mapa-wrap[data-modo="lista"] .map-ctl,.mapa-wrap[data-modo="lista"] .map-leyenda,
+.mapa-wrap[data-modo="lista"] .map-titulo,.mapa-wrap[data-modo="lista"] .map-aviso,.mapa-wrap[data-modo="lista"] .map-vacio{display:none!important}
+.lista-red{display:none;position:absolute;inset:0;overflow-y:auto;padding:62px 16px 30px;z-index:4;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.mapa-wrap[data-modo="lista"] .lista-red{display:block}
+.lr-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lr-bar input[type=search]{flex:1 1 200px;max-width:340px;background:var(--bg0);border:1px solid var(--line);border-radius:8px;color:var(--tinta);font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none}
+.lr-bar input[type=search]:focus{border-color:var(--cian)}
+.lr-btn{font-family:var(--mono);font-size:10.5px;color:var(--tinta);background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.lr-btn:hover{border-color:var(--cian);color:var(--cian)}
+.lr-cuenta{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--apagado)}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--bg1);margin-bottom:8px;overflow:hidden;position:relative;transition:border-color .15s}
+.acc[open]{border-color:var(--line2);background:color-mix(in srgb,var(--bg1) 70%,var(--bg2))}
+.acc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto 16px;gap:14px;align-items:center;padding:11px 14px 11px 18px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover{background:var(--bg2)}
+.acc .franja{position:absolute;left:0;top:0;bottom:0;width:4px;display:flex;flex-direction:column}
+.acc .franja i{flex:1}
+.acc-n{min-width:0}
+.acc-n b{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--fuerte);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-n small{display:block;font-family:var(--mono);font-size:10px;color:var(--apagado);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-n .c-code{margin-right:7px}
+.acc-imp{font-family:var(--disp);font-weight:700;color:var(--carmin);font-size:13.5px;white-space:nowrap}
+.acc-num{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--apagado);white-space:nowrap}
+.acc-num .avas{margin-left:0}
+.acc .chev{color:var(--apagado);transition:transform .2s;font-size:12px}
+.acc[open] .chev{transform:rotate(90deg);color:var(--carmin)}
+.acc-b{padding:6px 18px 18px;border-top:1px dashed var(--line)}
+.acc-b h5{font-family:var(--mono);font-weight:500;font-size:9.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--apagado);margin:14px 0 7px}
+.acc-b p{font-size:13.2px;color:var(--texto2);line-height:1.65;max-width:900px}
+.acc-datos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.acc-datos div{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--bg1)}
+.acc-datos span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--apagado)}
+.acc-datos b{font-family:var(--disp);font-size:13.5px;color:var(--fuerte);letter-spacing:.02em}
+.acc-pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.acc-pers .pcard.atenua{opacity:.35}
+.acc-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acc.destello{animation:destello 1.4s ease-out}
+@keyframes destello{0%{box-shadow:0 0 0 3px var(--carmin)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:640px){
+  .modos{top:8px;left:8px}
+  .modos button{font-size:9.8px;letter-spacing:.06em;padding:7px 8px;gap:5px}
+  .modos button svg{width:13px;height:13px}
+  .mapa-wrap .map-titulo{top:48px}
+  .lista-red{padding:52px 10px 24px}
+  .acc>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;padding:10px 12px 10px 15px}
+  .acc-imp,.acc-num{display:none}
+  .acc-b{padding:4px 12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.acc.destello{animation:none}}
 </style>
 </head>
 <body>
@@ -747,7 +814,8 @@ footer .src{margin-left:auto;text-align:right}
   <span class="tag">Implicados</span>
   <button class="chip on" data-f="todos"><span class="pt" style="background:var(--cian)"></span>Todos <b id="n-todos"></b></button>
   <button class="chip" data-f="condenado"><span class="pt"></span>Condenados <b id="n-condenado"></b></button>
-  <button class="chip" data-f="prision"><span class="pt"></span>Prisión <b id="n-prision"></b></button>
+  <button class="chip" data-f="prision"><span class="pt"></span>En prisión <b id="n-prision"></b></button>
+  <button class="chip" data-f="paso"><span class="pt"></span>Han pasado por prisión <b id="n-paso"></b></button>
   <button class="chip" data-f="juicio"><span class="pt"></span>A la espera de juicio <b id="n-juicio"></b></button>
   <button class="chip" data-f="investigado"><span class="pt"></span>Investigados <b id="n-investigado"></b></button>
   <button class="chip" data-f="libre"><span class="pt"></span>Absueltos o archivados <b id="n-libre"></b></button>
@@ -764,19 +832,25 @@ footer .src{margin-left:auto;text-align:right}
       <div class="lista" id="lista-gente"></div>
     </aside>
 
-    <section class="mapa-wrap">
+    <section class="mapa-wrap" id="mapa-wrap" data-modo="2d">
+      <div class="modos" id="modos" role="tablist" aria-label="Tipo de visualización">
+        <button data-m="2d" class="on" role="tab"><svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7h10M6.5 9l4.3 7.2M17.5 9l-4.3 7.2"/></svg>Red 2D</button>
+        <button data-m="3d" role="tab"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D flotante</button>
+        <button data-m="lista" role="tab"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 5l1.5 1-1.5 1M3.5 11l1.5 1-1.5 1M3.5 17l1.5 1-1.5 1"/></svg>Listado</button>
+      </div>
       <div class="map-titulo" id="map-titulo"><span class="desk">Red de conexiones · arrastra para mover · rueda para zoom</span><span class="movil">Red · arrastra · pellizca para zoom</span></div>
       <div id="mapa3d" hidden></div>
       <svg id="mapa" viewBox="0 0 1700 1160" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Red de conexiones"></svg>
+      <div class="lista-red" id="lista-red"></div>
       <div class="map-vacio" id="map-vacio" hidden>No hay causas de este partido en el periodo elegido.<br>Prueba con otro periodo o con «Todos».</div>
       <div class="map-ctl">
-        <button id="v3d" class="b3d" title="Ver la red en 3D" aria-pressed="false">3D</button>
+        <button id="animar" title="Pausar el movimiento" aria-pressed="true">⏸</button>
         <button id="z-mas" title="Acercar">+</button>
         <button id="z-menos" title="Alejar">−</button>
         <button id="z-reset" title="Vista general">⤾</button>
       </div>
       <div class="map-leyenda">
-        <span class="l1"></span>vínculo con la causa &nbsp;&nbsp; <span class="l2"></span>relación personal / orgánica
+        <span class="l1"></span>vínculo con la causa &nbsp;&nbsp; <span class="l2"></span>relación personal / orgánica &nbsp;&nbsp; <span class="lk">🔒</span> en prisión &nbsp; <span class="lk pasado">🔒</span> pasó por prisión
       </div>
       <div class="map-aviso" id="aviso-fotos" hidden>⚠ Retratos no cargados: sin acceso a la API de Wikipedia (vista aislada o sin conexión). En la web publicada o abriendo el archivo con internet aparecerán solos.</div>
     </section>
@@ -903,6 +977,10 @@ const sigP=id=>(PART[id]&&PART[id].s)||id;
 const ORDEN_IDEO=["bildu","erc","bng","podemos","sumar","iu","compromis","psoe","otros","pnv","cc","junts","pa","gil","um","par","cs","upyd","ucd","pp","upn","vox"];
 /* afiliación de las personas de datos.js con cargo orgánico conocido */
 const PARTIDO_PERSONA={sanchez:"psoe",abalos:"psoe",cerdan:"psoe",gallardo:"psoe",titoberni:"psoe",zapatero:"psoe",leire:"psoe"};
+/* personas de datos.js que estuvieron en prisión provisional y ya han salido
+   (datos.js solo marca quién está en prisión ahora) */
+const PASO_PRISION={cerdan:"Estuvo en prisión provisional en Soto del Real de junio a noviembre de 2025.",
+  aldama:"Estuvo en prisión provisional por el caso hidrocarburos en otoño de 2024."};
 
 /* ---------- estados ---------- */
 const ST={
@@ -974,7 +1052,8 @@ const casoPorId=Object.fromEntries(CASOS.map(c=>[c.id,c]));
 
 const GENTE=[],porId={};
 D.gente.forEach(p=>{
-  const o={id:p.id,nombre:p.nombre,ini:p.ini,st:p.estado,prision:!!p.prision,actual:true,rol:p.rol||"",res:p.resumen||"",
+  const paso=!p.prision&&PASO_PRISION[p.id];
+  const o={id:p.id,nombre:p.nombre,ini:p.ini,st:p.estado,prision:!!p.prision||!!paso,actual:!!p.prision,notaPrision:paso||"",rol:p.rol||"",res:p.resumen||"",
     fallo:p.fallo||null,casos:[...(p.casos||[])],w:(D.fotos_wiki||{})[p.id]||null,p:PARTIDO_PERSONA[p.id]||null,x:p.x,y:p.y,cur:true};
   GENTE.push(o);porId[o.id]=o;
 });
@@ -1110,13 +1189,19 @@ function pintaPeriodo(){
 let seleccion=null;
 function pasaFiltro(p){
   if(S.estado==="todos")return true;
-  if(S.estado==="prision")return p.prision;
+  if(S.estado==="prision")return p.prision&&p.actual;
+  if(S.estado==="paso")return p.prision;
   if(S.estado==="libre")return p.st==="absuelto"||p.st==="archivado";
   return p.st===S.estado;
 }
 function avaHTML(p,cls=""){
   const f=FOTOS[p.id];
-  return `<span class="p-ava ${p.st} ${cls}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:`<b>${esc(p.ini)}</b>`}${p.prision&&p.actual?'<span class="lock">🔒</span>':""}</span>`;
+  return `<span class="p-ava ${p.st} ${cls}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:`<b>${esc(p.ini)}</b>`}${candado(p,"lock")}</span>`;
+}
+/* candado: rojo = en prisión ahora · gris = pasó por prisión */
+function candado(p,cls){
+  if(!p.prision)return "";
+  return `<span class="${cls}${p.actual?"":" pasado"}" title="${p.actual?"En prisión":"Pasó por prisión"}">🔒</span>`;
 }
 function pmini(pid){return `<span class="pmini" style="--pc:${colP(pid)}"><i></i>${esc(sigP(pid))}</span>`;}
 function ordenCasos(a,b){return (b.d1||b.d0)-(a.d1||a.d0)||(b.d0-a.d0);}
@@ -1132,7 +1217,7 @@ function pintaGente(){
     row.className="p-row"+(seleccion&&seleccion.tipo==="p"&&seleccion.id===p.id?" sel":"");
     row.innerHTML=`${avaHTML(p)}<span class="p-tx"><b>${esc(p.nombre)}</b><span>${esc(p.rol)}</span></span>
       <span class="p-est">${p.prision&&p.actual?"prisión":EST_CORTO[p.st]||""}</span>`;
-    row.onclick=()=>{abrirPersona(p.id);irA(p.id);};
+    row.onclick=()=>{abrirPersona(p.id);irA(p.id,"p");};
     cont.appendChild(row);
   });
   $("#cuenta-gente").textContent=cont.children.length+" / "+VIS.gente.length;
@@ -1145,7 +1230,7 @@ function pintaCasos(){
     row.className="c-row"+(seleccion&&seleccion.tipo==="c"&&seleccion.id===c.id?" sel":"");
     row.innerHTML=`<div class="c-top"><span class="c-code">${esc(c.code)}</span><b>${esc(c.corto)}</b><span class="pill ${m.cls}">${m.corto}</span></div>
       <div class="c-meta">${c.p.map(pmini).join("")}<span class="c-yr">${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)}</span></div>`;
-    row.onclick=()=>{abrirCaso(c.id);irA(c.id);};
+    row.onclick=()=>{if(modoRed==="lista"){seleccion={tipo:"c",id:c.id};pintaCasos();abreEnLista(c.id,"c");return;}abrirCaso(c.id);irA(c.id,"c");};
     cont.appendChild(row);
   });
   $("#cuenta-casos").textContent=VIS.casos.length;
@@ -1154,7 +1239,7 @@ function contadoresEstado(){
   const g=VIS.gente,n=f=>g.filter(p=>f(p)).length;
   const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
   set("#n-todos",g.length);
-  set("#n-condenado",n(p=>p.st==="condenado"));set("#n-prision",n(p=>p.prision));
+  set("#n-condenado",n(p=>p.st==="condenado"));set("#n-prision",n(p=>p.prision&&p.actual));set("#n-paso",n(p=>p.prision));
   set("#n-juicio",n(p=>p.st==="juicio"));set("#n-investigado",n(p=>p.st==="investigado"));
   set("#n-libre",n(p=>p.st==="absuelto"||p.st==="archivado"));set("#n-contexto",n(p=>p.st==="contexto"));
 }
@@ -1189,6 +1274,11 @@ function pintaRelojes(){
   }
   clearInterval(relojTimer);tic();relojTimer=setInterval(tic,1000);
 }
+
+/* claves de nodo: una causa y una persona pueden compartir identificador
+   (p. ej. «montoro»), así que en la red se distinguen con un prefijo */
+const kC=id=>"c:"+id,kP=id=>"p:"+id;
+const personaDeClave=k=>k&&k.startsWith("p:")?porId[k.slice(2)]:null;
 
 /* =====================================================================
    RED · disposición automática (fuerzas) para cualquier filtro.
@@ -1225,20 +1315,22 @@ function disposicion(cs,ps,rels){
   cs.forEach(c=>{
     const a=anc[grupo(c)]||{x:0,y:0},h=esCur(c)&&D.hub[c.id];
     const fijo=h?{x:h[0]-850,y:h[1]-580}:null;
-    const n={id:c.id,t:"c",x:fijo?fijo.x:a.x+azar()*radio[grupo(c)],y:fijo?fijo.y:a.y+azar()*radio[grupo(c)],vx:0,vy:0,r:74,ax:a.x,ay:a.y,fijo};
-    idx[c.id]=N.length;N.push(n);
+    const n={id:kC(c.id),t:"c",x:fijo?fijo.x:a.x+azar()*radio[grupo(c)],y:fijo?fijo.y:a.y+azar()*radio[grupo(c)],vx:0,vy:0,r:74,ax:a.x,ay:a.y,fijo};
+    idx[kC(c.id)]=N.length;N.push(n);
   });
   ps.forEach(p=>{
-    const mis=p.casos.filter(id=>idx[id]!=null);
-    let x=0,y=0;mis.forEach(id=>{x+=N[idx[id]].x;y+=N[idx[id]].y;});
+    const mis=p.casos.filter(id=>idx[kC(id)]!=null);
+    let x=0,y=0;mis.forEach(id=>{x+=N[idx[kC(id)]].x;y+=N[idx[kC(id)]].y;});
     if(mis.length){x/=mis.length;y/=mis.length;}
     const fijo=usaCur&&p.cur&&p.x!=null?{x:p.x-850,y:p.y-580}:null;
-    const n={id:p.id,t:"p",x:fijo?fijo.x:x+azar()*140,y:fijo?fijo.y:y+azar()*140,vx:0,vy:0,r:50,fijo};
-    idx[p.id]=N.length;N.push(n);
+    /* una persona con una sola causa arranca ya fuera del hexágono */
+    const ang=azar()*2*Math.PI,sep=mis.length===1?150:0;
+    const n={id:kP(p.id),t:"p",x:fijo?fijo.x:x+Math.cos(ang)*sep+azar()*120,y:fijo?fijo.y:y+Math.sin(ang)*sep+azar()*120,vx:0,vy:0,r:50,fijo};
+    idx[kP(p.id)]=N.length;N.push(n);
   });
   const L=[];
-  ps.forEach(p=>p.casos.forEach(id=>{if(idx[id]!=null)L.push([idx[p.id],idx[id],125,.07]);}));
-  rels.forEach(r=>{if(idx[r.a]!=null&&idx[r.b]!=null)L.push([idx[r.a],idx[r.b],150,.03]);});
+  ps.forEach(p=>p.casos.forEach(id=>{if(idx[kC(id)]!=null)L.push([idx[kP(p.id)],idx[kC(id)],135,.07]);}));
+  rels.forEach(r=>{if(idx[kP(r.a)]!=null&&idx[kP(r.b)]!=null)L.push([idx[kP(r.a)],idx[kP(r.b)],150,.03]);});
   const n=N.length,IT=n>140?280:360;
   for(let it=0;it<IT;it++){
     const temp=1-it/IT;
@@ -1295,18 +1387,18 @@ function construyeRed(){
   Object.values(capa).forEach(g=>g.innerHTML="");defs.innerHTML="";
   const cset=new Set(cs.map(c=>c.id));
   ps.forEach(p=>p.casos.forEach(cid=>{
-    if(!cset.has(cid))return;const A=pos[p.id],B=pos[cid];
-    capa.ejes.appendChild(crea("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:"eje","data-a":p.id,"data-b":cid}));conecta(p.id,cid);
+    if(!cset.has(cid))return;const A=pos[kP(p.id)],B=pos[kC(cid)];
+    capa.ejes.appendChild(crea("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:"eje","data-a":kP(p.id),"data-b":kC(cid)}));conecta(kP(p.id),kC(cid));
   }));
   rels.forEach(r=>{
-    const A=pos[r.a],B=pos[r.b];
-    capa.rels.appendChild(crea("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:"rel","data-a":r.a,"data-b":r.b}));
-    const tx=crea("text",{x:(A.x+B.x)/2,y:(A.y+B.y)/2-5,class:"rel-tx","text-anchor":"middle","data-a":r.a,"data-b":r.b});
-    tx.textContent=r.t;capa.rels.appendChild(tx);conecta(r.a,r.b);
+    const A=pos[kP(r.a)],B=pos[kP(r.b)];
+    capa.rels.appendChild(crea("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:"rel","data-a":kP(r.a),"data-b":kP(r.b)}));
+    const tx=crea("text",{x:(A.x+B.x)/2,y:(A.y+B.y)/2-5,class:"rel-tx","text-anchor":"middle","data-a":kP(r.a),"data-b":kP(r.b)});
+    tx.textContent=r.t;capa.rels.appendChild(tx);conecta(kP(r.a),kP(r.b));
   });
   cs.forEach(c=>{
-    const {x:cx,y:cy}=pos[c.id],m=ST[c.st];
-    const g=crea("g",{class:"hub n","data-id":c.id});
+    const {x:cx,y:cy}=pos[kC(c.id)],m=ST[c.st];
+    const g=crea("g",{class:"hub n","data-id":kC(c.id)});
     const halo=crea("path",{d:hexPath(cx,cy,56),class:"halo"+(c.st==="juicio"?" pulso":"")});halo.style.fill=m.c;
     const cuerpo=crea("path",{d:hexPath(cx,cy,46),class:"hub-poly"});cuerpo.style.stroke=m.c;
     const t1=crea("text",{x:cx,y:cy-8,class:"hub-code"});t1.textContent=c.code;
@@ -1321,12 +1413,12 @@ function construyeRed(){
       const tt=crea("text",{x:x+anch/2,y:cy+59.5});tt.textContent=sigP(pid).slice(0,6);tag.append(rc,tt);});
     g.appendChild(tag);
     g.addEventListener("click",e=>{e.stopPropagation();abrirCaso(c.id);});
-    g.addEventListener("mouseenter",()=>foco(c.id));g.addEventListener("mouseleave",desfoco);
+    g.addEventListener("mouseenter",()=>foco(kC(c.id)));g.addEventListener("mouseleave",desfoco);
     capa.hubs.appendChild(g);
   });
   ps.forEach(p=>{
-    const {x,y}=pos[p.id],col=COLOR[p.st]||"var(--gris)";
-    const g=crea("g",{class:"n nodo","data-id":p.id,"data-estado":p.st,tabindex:"0"});
+    const {x,y}=pos[kP(p.id)],col=COLOR[p.st]||"var(--gris)";
+    const g=crea("g",{class:"n nodo","data-id":kP(p.id),"data-estado":p.st,tabindex:"0"});
     const halo=crea("circle",{cx:x,cy:y,r:34,class:"halo"+(p.prision&&p.actual?" pulso":"")});halo.style.fill=col;g.appendChild(halo);
     if(p.st==="condenado"){const a2=crea("circle",{cx:x,cy:y,r:29,class:"anillo2"});a2.style.stroke=col;g.appendChild(a2);}
     const core=crea("circle",{cx:x,cy:y,r:23,class:"core"});core.style.stroke=col;if(p.st==="archivado")core.style.strokeDasharray="4 3";g.appendChild(core);
@@ -1335,8 +1427,9 @@ function construyeRed(){
     const sub=crea("text",{x,y:y+55,class:"sub"});
     sub.textContent=(p.prision?(p.actual?"⬛ EN PRISIÓN · ":"PASÓ POR PRISIÓN · "):"")+(ESTADO_TXT[p.st]||"").toUpperCase();g.appendChild(sub);
     if(p.p){const d=crea("circle",{cx:x-17,cy:y+17,r:6,class:"pdot"});d.style.fill=colP(p.p);g.appendChild(d);}
-    if(p.prision&&p.actual){
-      const b=crea("g",{class:"badge-lock"});
+    if(p.prision){
+      const b=crea("g",{class:"badge-lock"+(p.actual?"":" pasado")});
+      const tt=crea("title");tt.textContent=p.actual?"En prisión":"Pasó por prisión";b.appendChild(tt);
       b.appendChild(crea("circle",{cx:x+18,cy:y-18,r:9.5}));
       b.appendChild(crea("path",{d:`M ${x+15} ${y-19} v-2.4 a3 3 0 0 1 6 0 v2.4`}));
       b.appendChild(crea("rect",{x:x+14,y:y-19,width:8,height:6.4,rx:1.4}));
@@ -1344,7 +1437,7 @@ function construyeRed(){
     }
     g.addEventListener("click",e=>{e.stopPropagation();abrirPersona(p.id);});
     g.addEventListener("keydown",e=>{if(e.key==="Enter")abrirPersona(p.id);});
-    g.addEventListener("mouseenter",()=>foco(p.id));g.addEventListener("mouseleave",desfoco);
+    g.addEventListener("mouseenter",()=>foco(kP(p.id)));g.addEventListener("mouseleave",desfoco);
     capa.nodos.appendChild(g);
     if(FOTOS[p.id])pintaFotoSVG(p);
   });
@@ -1364,14 +1457,15 @@ function foco(id){
 function desfoco(){svg.classList.remove("enfocado");svg.querySelectorAll(".hot").forEach(e=>e.classList.remove("hot"));}
 
 function aplicaFiltro(sinListas){
-  svg.querySelectorAll(".nodo").forEach(n=>n.classList.toggle("off",!pasaFiltro(porId[n.dataset.id])));
+  svg.querySelectorAll(".nodo").forEach(n=>n.classList.toggle("off",!pasaFiltro(personaDeClave(n.dataset.id))));
   svg.querySelectorAll(".eje,.rel").forEach(l=>{
-    const A=porId[l.dataset.a],B=porId[l.dataset.b];
+    const A=personaDeClave(l.dataset.a),B=personaDeClave(l.dataset.b);
     l.classList.toggle("off",!((!A||pasaFiltro(A))&&(!B||pasaFiltro(B))));
   });
   if(!sinListas)pintaGente();
   if(window.ESPACIO3D)ESPACIO3D.filtro();
   if(S.vista==="casos")pintaVistaCasos();
+  if(S.vista==="red"&&modoRed==="lista")pintaListaRed();
 }
 $$("#filtros .chip").forEach(ch=>ch.addEventListener("click",()=>{
   $$("#filtros .chip").forEach(c=>c.classList.remove("on"));ch.classList.add("on");S.estado=ch.dataset.f;aplicaFiltro();
@@ -1388,10 +1482,14 @@ function tween(dest){
     vb={x:ini.x+(dest.x-ini.x)*e,y:ini.y+(dest.y-ini.y)*e,w:ini.w+(dest.w-ini.w)*e,h:ini.h+(dest.h-ini.h)*e};
     aplicaVB();if(k<1)requestAnimationFrame(paso);})(t0);
 }
-function irA(id){
+/* tipo: "p" persona · "c" causa */
+function irA(id,tipo){
   if(S.vista!=="red")return;
-  if(modo3D&&window.ESPACIO3D){ESPACIO3D.ir(id);return;}
-  const p=RED.pos[id];if(p)enfocar(p.x,p.y);
+  if(!tipo)tipo=casoPorId[id]&&!porId[id]?"c":"p";
+  if(modoRed==="lista"){abreEnLista(id,tipo);return;}
+  const k=tipo==="c"?kC(id):kP(id);
+  if(modo3D&&window.ESPACIO3D){ESPACIO3D.ir(k);return;}
+  const p=RED.pos[k];if(p)enfocar(p.x,p.y);
 }
 function enfocar(cx,cy){const w=Math.min(vb.w,860),h=w*(VB0.h/VB0.w);tween({x:cx-w/2,y:cy-h/2,w,h});}
 function zoom(f,px,py){
@@ -1439,7 +1537,7 @@ $("#z-reset").onclick=()=>{if(modo3D&&window.ESPACIO3D){ESPACIO3D.reset();return
 const FOTOS={};
 function avisoFotos(ok){const el=$("#aviso-fotos");if(el)el.hidden=!!ok;}
 function pintaFotoSVG(p){
-  const g=svg.querySelector('.nodo[data-id="'+p.id+'"]');const pp=RED.pos[p.id];
+  const g=svg.querySelector('.nodo[data-id="'+kP(p.id)+'"]');const pp=RED.pos[kP(p.id)];
   if(!g||!pp||g.querySelector("image"))return;
   const cp=crea("clipPath",{id:"cp-"+p.id});cp.appendChild(crea("circle",{cx:pp.x,cy:pp.y,r:21.5}));defs.appendChild(cp);
   const im=crea("image",{x:pp.x-21.5,y:pp.y-21.5,width:43,height:43,"clip-path":"url(#cp-"+p.id+")",preserveAspectRatio:"xMidYMid slice"});
@@ -1479,12 +1577,14 @@ async function cargaFotos(){
   avisoFotos(algunaRespuesta&&Object.keys(out).length>0);
   Object.keys(out).forEach(id=>{if(porId[id]){pintaFotoSVG(porId[id]);if(window.ESPACIO3D)ESPACIO3D.foto(id);}});
   pintaGente();if(S.vista==="casos")pintaVistaCasos();
+  if(modoRed==="lista"&&lrMontado){$$("#lr-items .acc-b").forEach(b=>delete b.dataset.ok);pintaListaRed();}
   if(seleccion&&seleccion.tipo==="p"&&FOTOS[seleccion.id])abrirPersona(seleccion.id);
 }
 
 /* =====================================================================
-   ESPACIO 3D · la red filtrada flotando en el espacio. three.js r128 se
-   descarga solo al pulsar «3D». Cada partido ocupa una capa de profundidad.
+   ESPACIO 3D FLOTANTE · la red filtrada flotando en el espacio, con un leve
+   movimiento continuo de cada pieza (el «ecosistema»). three.js r128 se descarga
+   solo al elegir «3D flotante». Cada partido ocupa una capa de profundidad.
    ===================================================================== */
 let modo3D=false;
 const LIB3D=[
@@ -1493,27 +1593,46 @@ const LIB3D=[
   "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"
 ];
 const TITULO2D=$("#map-titulo").innerHTML;
-const TITULO3D='<span class="desk">Espacio 3D · arrastra para girar · rueda para acercar · clic derecho para desplazar</span><span class="movil">3D · un dedo gira · dos dedos acercan</span>';
+const TITULO3D='<span class="desk">3D flotante · arrastra para girar · rueda para acercar · clic derecho para desplazar</span><span class="movil">3D · un dedo gira · dos dedos acercan</span>';
 let promesa3D=null;
 function cargaScript(u){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>ko(new Error(u));document.head.appendChild(s);});}
 function carga3D(){if(!promesa3D)promesa3D=LIB3D.reduce((p,u)=>p.then(()=>cargaScript(u)),Promise.resolve());return promesa3D;}
 function webglOK(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){return false;}}
 
+/* ---------- modos de visualización de la red: 2D · 3D flotante · listado ---------- */
+let modoRed="2d";
+let flotar=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+async function ponModoRed(m){
+  modoRed=m;
+  $("#mapa-wrap").dataset.modo=m;
+  $$("#modos button").forEach(b=>{b.classList.toggle("on",b.dataset.m===m);b.setAttribute("aria-selected",String(b.dataset.m===m));});
+  if(typeof guardaHash==="function")guardaHash();
+  if(m==="lista"){if(modo3D)await cambia3D(false);pintaListaRed();return;}
+  await cambia3D(m==="3d");
+}
+$$("#modos button").forEach(b=>b.onclick=()=>ponModoRed(b.dataset.m));
+function pintaBotonAnimar(){
+  const b=$("#animar");b.textContent=flotar?"⏸":"▶";
+  b.title=flotar?"Pausar el movimiento":"Reanudar el movimiento";b.setAttribute("aria-pressed",String(flotar));
+}
+$("#animar").onclick=()=>{flotar=!flotar;pintaBotonAnimar();if(window.ESPACIO3D)ESPACIO3D.flota(flotar);};
+pintaBotonAnimar();
+function falla3D(msg){
+  const cont=$("#mapa3d");cont.innerHTML=`<div class="carga3d">${msg}</div>`;
+  setTimeout(()=>{if(modo3D&&!window.ESPACIO3D)ponModoRed("2d");},2600);
+}
 async function cambia3D(on){
-  const cont=$("#mapa3d"),b=$("#v3d");
+  const cont=$("#mapa3d");
   modo3D=on;
-  b.classList.toggle("on",on);b.textContent=on?"2D":"3D";
-  b.title=on?"Volver al mapa plano":"Ver la red en 3D";b.setAttribute("aria-pressed",String(on));
   svg.style.display=on?"none":"";cont.hidden=!on;
   $("#map-titulo").innerHTML=on?TITULO3D:TITULO2D;
   if(!on){if(window.ESPACIO3D)ESPACIO3D.pausa();return;}
   if(window.ESPACIO3D){ESPACIO3D.sigue();return;}
-  if(!webglOK()){cont.innerHTML='<div class="carga3d">Este dispositivo no admite gráficos 3D</div>';setTimeout(()=>{if(modo3D&&!window.ESPACIO3D)cambia3D(false);},2600);return;}
+  if(!webglOK()){falla3D("Este dispositivo no admite gráficos 3D");return;}
   cont.innerHTML='<div class="carga3d">Cargando espacio 3D…</div>';
   try{await carga3D();}
-  catch(e){promesa3D=null;cont.innerHTML='<div class="carga3d">No se pudo cargar el 3D · revisa la conexión</div>';
-    setTimeout(()=>{if(modo3D&&!window.ESPACIO3D)cambia3D(false);},2600);return;}
-  rehace3D();
+  catch(e){promesa3D=null;falla3D("No se pudo cargar el 3D · revisa la conexión");return;}
+  if(modo3D)rehace3D();
 }
 function rehace3D(){
   const cont=$("#mapa3d");
@@ -1524,7 +1643,6 @@ function rehace3D(){
   window.ESPACIO3D=creaEspacio3D(cont);
   if(!modo3D||S.vista!=="red")ESPACIO3D.pausa();
 }
-$("#v3d").onclick=()=>cambia3D(!modo3D);
 
 function creaEspacio3D(cont){
   const T=THREE;
@@ -1544,15 +1662,15 @@ function creaEspacio3D(cont){
   const tamZ=Math.max(VB.w,VB.h)*.6,anios=RED.casos.map(c=>c.d0),y0=Math.min(...anios),y1=Math.max(...anios);
   const capa=grupos.length>1?Math.max(120,Math.min(320,tamZ/grupos.length)):0;
   RED.casos.forEach((c,i)=>{
-    const P=RED.pos[c.id];let z;
+    const P=RED.pos[kC(c.id)];let z;
     if(c.cur&&grupos.length>1)z=capasZ[i%9]*.5+(grupos.indexOf(c.p[0])-(grupos.length-1)/2)*capa;
     else if(grupos.length>1)z=(grupos.indexOf(c.p[0])-(grupos.length-1)/2)*capa+azar()*140;
     else z=((c.d0-y0)/((y1-y0)||1)-.5)*tamZ+azar()*120;
-    pos[c.id]=new T.Vector3(P.x-CX,-(P.y-CY),z);
+    pos[kC(c.id)]=new T.Vector3(P.x-CX,-(P.y-CY),z);
   });
   RED.gente.forEach(p=>{
-    let z=0,n=0;p.casos.forEach(cid=>{if(pos[cid]){z+=pos[cid].z;n++;}});
-    const P=RED.pos[p.id];pos[p.id]=new T.Vector3(P.x-CX,-(P.y-CY),(n?z/n:0)+azar()*170);
+    let z=0,n=0;p.casos.forEach(cid=>{if(pos[kC(cid)]){z+=pos[kC(cid)].z;n++;}});
+    const P=RED.pos[kP(p.id)];pos[kP(p.id)]=new T.Vector3(P.x-CX,-(P.y-CY),(n?z/n:0)+azar()*170);
   });
   const ids=Object.keys(pos);
   for(let it=0;it<70;it++)for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
@@ -1560,6 +1678,12 @@ function creaEspacio3D(cont){
     if(d<135){const v=d>.01?a.clone().sub(b).multiplyScalar((135-d)/2/d):new T.Vector3(0,0,1);a.add(v);b.sub(v);}
   }
   const tam=Math.max(VB.w,VB.h);
+  /* movimiento flotante: cada pieza oscila suavemente alrededor de su sitio, con su propio ritmo */
+  const base={},ritmo={};
+  ids.forEach(id=>{base[id]=pos[id].clone();
+    ritmo[id]=[azar()*6.3,azar()*6.3,azar()*6.3,.26+Math.abs(azar())*.7,.22+Math.abs(azar())*.6,.24+Math.abs(azar())*.6];});
+  const AMP=Math.max(30,Math.min(120,tam*.02));
+  let flota=flotar&&!quieto,tFlota=0,tPrev=null,cuadro=0;
 
   /* --- escena --- */
   const escena=new T.Scene();
@@ -1574,9 +1698,9 @@ function creaEspacio3D(cont){
   ctl.minDistance=140;ctl.maxDistance=Math.max(4600,tam*4);ctl.screenSpacePanning=true;
   /* con muchas piezas, la cámara arranca más lejos para que los rótulos no se pisen */
   const kN=Math.min(2.3,Math.max(1,Math.sqrt((RED.casos.length+RED.gente.length)/40)));
-  let girar=!quieto,tGiro=null;ctl.autoRotateSpeed=.5;
+  let girar=flota,tGiro=null;ctl.autoRotateSpeed=.35;
   ctl.addEventListener("start",()=>{girar=false;clearTimeout(tGiro);});
-  ctl.addEventListener("end",()=>{clearTimeout(tGiro);if(!quieto)tGiro=setTimeout(()=>{girar=true;},14000);});
+  ctl.addEventListener("end",()=>{clearTimeout(tGiro);if(flota)tGiro=setTimeout(()=>{girar=true;},14000);});
 
   const nE=900,pe=new Float32Array(nE*3);
   for(let i=0;i<nE;i++){const v=new T.Vector3(azar(),azar(),azar()).normalize().multiplyScalar(tam*1.4+Math.abs(azar())*tam*3);pe.set([v.x,v.y,v.z],i*3);}
@@ -1587,36 +1711,36 @@ function creaEspacio3D(cont){
   /* --- causas: poliedro de alambre del color de su estado + rótulo --- */
   const etiquetas={},hubs=[];
   RED.casos.forEach(c=>{
-    const g=new T.Group();g.position.copy(pos[c.id]);
+    const g=new T.Group();g.position.copy(pos[kC(c.id)]);
     const alambre=new T.LineSegments(new T.EdgesGeometry(new T.IcosahedronGeometry(46,0)),new T.LineBasicMaterial({transparent:true,opacity:.85}));
     const nucleo=new T.Mesh(new T.IcosahedronGeometry(40,1),new T.MeshBasicMaterial({transparent:true,opacity:.13,depthWrite:false}));
     g.add(alambre,nucleo);escena.add(g);hubs.push({c,g,alambre,nucleo});
-    const el=document.createElement("div");el.className="e3 h3d";el.dataset.id=c.id;el.dataset.tipo="c";
+    const el=document.createElement("div");el.className="e3 h3d";el.dataset.id=c.id;el.dataset.k=kC(c.id);el.dataset.tipo="c";
     el.innerHTML=`<div class="in"><span class="cj">${esc(c.code)}</span><span class="cn">${esc(c.corto)}</span><span class="cf" style="color:${ST[c.st].c}">${ST[c.st].corto}</span><span class="cf" style="color:${colP(c.p[0])}">${c.p.map(sigP).join(" · ")}</span></div>`;
-    const o=new T.CSS2DObject(el);o.position.copy(pos[c.id]);escena.add(o);
-    etiquetas[c.id]={o,el,in:el.firstChild};
+    const o=new T.CSS2DObject(el);o.position.copy(pos[kC(c.id)]);escena.add(o);
+    etiquetas[kC(c.id)]={o,el,in:el.firstChild};
   });
 
-  function ava(p){return (FOTOS[p.id]?`<img src="${esc(FOTOS[p.id])}" alt="" draggable="false">`:`<b>${esc(p.ini)}</b>`)+(p.prision&&p.actual?'<span class="lock3">🔒</span>':"");}
+  function ava(p){return (FOTOS[p.id]?`<img src="${esc(FOTOS[p.id])}" alt="" draggable="false">`:`<b>${esc(p.ini)}</b>`)+candado(p,"lock3");}
   RED.gente.forEach(p=>{
-    const el=document.createElement("div");el.className="e3 p3";el.dataset.id=p.id;el.dataset.tipo="p";el.dataset.estado=p.st;
+    const el=document.createElement("div");el.className="e3 p3";el.dataset.id=p.id;el.dataset.k=kP(p.id);el.dataset.tipo="p";el.dataset.estado=p.st;
     el.innerHTML=`<div class="in"><div class="ava">${ava(p)}</div><div class="nm">${esc(p.nombre)}</div><div class="sb">${p.prision?(p.actual?"EN PRISIÓN · ":"PASÓ POR PRISIÓN · "):""}${(ESTADO_TXT[p.st]||"").toUpperCase()}</div></div>`;
-    const o=new T.CSS2DObject(el);o.position.copy(pos[p.id]);escena.add(o);
-    etiquetas[p.id]={o,el,in:el.firstChild};
+    const o=new T.CSS2DObject(el);o.position.copy(pos[kP(p.id)]);escena.add(o);
+    etiquetas[kP(p.id)]={o,el,in:el.firstChild};
   });
   const rotRel=RED.rels.map(r=>{
     const el=document.createElement("div");el.className="r3";el.textContent=r.t;
-    const o=new T.CSS2DObject(el);o.position.copy(pos[r.a]).add(pos[r.b]).multiplyScalar(.5);escena.add(o);
+    const o=new T.CSS2DObject(el);o.position.copy(pos[kP(r.a)]).add(pos[kP(r.b)]).multiplyScalar(.5);escena.add(o);
     return {r,el,o};
   });
 
   /* --- líneas --- */
   const aristas=[];
-  RED.gente.forEach(p=>p.casos.forEach(cid=>{if(pos[cid])aristas.push({a:p.id,b:cid,tipo:"eje"});}));
-  RED.rels.forEach(r=>aristas.push({a:r.a,b:r.b,tipo:"rel"}));
+  RED.gente.forEach(p=>p.casos.forEach(cid=>{if(pos[kC(cid)])aristas.push({a:kP(p.id),b:kC(cid),tipo:"eje"});}));
+  RED.rels.forEach(r=>aristas.push({a:kP(r.a),b:kP(r.b),tipo:"rel"}));
   const mat={eje:new T.LineBasicMaterial({transparent:true}),rel:new T.LineDashedMaterial({dashSize:10,gapSize:8,transparent:true}),
              ejeH:new T.LineBasicMaterial({transparent:true}),relH:new T.LineDashedMaterial({dashSize:10,gapSize:8,transparent:true})};
-  const visible=id=>!porId[id]||pasaFiltro(porId[id]);
+  const visible=k=>{const p=personaDeClave(k);return !p||pasaFiltro(p);};
   let lineas=[],focoId=null;
   function geom(lista){const v=[];lista.forEach(e=>{const A=pos[e.a],B=pos[e.b];v.push(A.x,A.y,A.z,B.x,B.y,B.z);});
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));return g;}
@@ -1626,7 +1750,9 @@ function creaEspacio3D(cont){
     const caliente=e=>focoId&&(e.a===focoId||e.b===focoId);
     [["eje",e=>e.tipo==="eje"&&!caliente(e)],["rel",e=>e.tipo==="rel"&&!caliente(e)],
      ["ejeH",e=>e.tipo==="eje"&&caliente(e)],["relH",e=>e.tipo==="rel"&&caliente(e)]].forEach(([k,f])=>{
-      const l=new T.LineSegments(geom(vis.filter(f)),mat[k]);if(k.startsWith("rel"))l.computeLineDistances();
+      const lista=vis.filter(f);
+      const l=new T.LineSegments(geom(lista),mat[k]);if(k.startsWith("rel"))l.computeLineDistances();
+      l.userData={lista,dash:k.startsWith("rel")};l.frustumCulled=false;
       escena.add(l);lineas.push(l);
     });
     tema(true);
@@ -1646,12 +1772,12 @@ function creaEspacio3D(cont){
   function foco(id){
     focoId=id;cont.classList.add("enfocado");const set=RED.ady[id]||new Set();
     Object.entries(etiquetas).forEach(([k,e])=>e.el.classList.toggle("hot",k===id||set.has(k)));
-    rotRel.forEach(x=>x.el.classList.toggle("hot",x.r.a===id||x.r.b===id));
+    rotRel.forEach(x=>x.el.classList.toggle("hot",kP(x.r.a)===id||kP(x.r.b)===id));
     pintaAristas();
   }
   function desfoco(){focoId=null;cont.classList.remove("enfocado");cont.querySelectorAll(".hot").forEach(e=>e.classList.remove("hot"));pintaAristas();}
   Object.values(etiquetas).forEach(e=>{
-    e.el.addEventListener("mouseenter",ev=>{if(ev.pointerType!=="touch")foco(e.el.dataset.id);});
+    e.el.addEventListener("mouseenter",ev=>{if(ev.pointerType!=="touch")foco(e.el.dataset.k);});
     e.el.addEventListener("mouseleave",desfoco);
   });
   let toque=null;
@@ -1675,7 +1801,7 @@ function creaEspacio3D(cont){
   let vuelo=null;
   function vuela(destCam,destObj,dur=850){
     vuelo={c0:cam.position.clone(),o0:ctl.target.clone(),c1:destCam,o1:destObj,t0:performance.now(),dur};
-    girar=false;clearTimeout(tGiro);if(!quieto)tGiro=setTimeout(()=>{girar=true;},14000);
+    girar=false;clearTimeout(tGiro);if(flota)tGiro=setTimeout(()=>{girar=true;},14000);
   }
   function ir(id){
     const p=pos[id];if(!p)return;
@@ -1697,8 +1823,23 @@ function creaEspacio3D(cont){
   cam.position.copy(posInicial());ctl.target.set(0,0,0);ctl.update();
 
   let activo=true,vivo=true;const det=$("#detalle");
+  function mueve(seg){
+    ids.forEach(id=>{const b=base[id],r=ritmo[id];
+      pos[id].set(b.x+Math.sin(seg*r[3]+r[0])*AMP,b.y+Math.sin(seg*r[4]+r[1])*AMP*.85,b.z+Math.sin(seg*r[5]+r[2])*AMP*1.25);
+      const e=etiquetas[id];if(e)e.o.position.copy(pos[id]);});
+    hubs.forEach(h=>{const k=kC(h.c.id);h.g.position.copy(pos[k]);h.g.scale.setScalar(1+.06*Math.sin(seg*.9+ritmo[k][0]));});
+    rotRel.forEach(x=>x.o.position.copy(pos[kP(x.r.a)]).add(pos[kP(x.r.b)]).multiplyScalar(.5));
+    lineas.forEach(l=>{
+      const at=l.geometry.attributes.position;if(!at)return;const a=at.array;let i=0;
+      l.userData.lista.forEach(e=>{const A=pos[e.a],B=pos[e.b];a[i++]=A.x;a[i++]=A.y;a[i++]=A.z;a[i++]=B.x;a[i++]=B.y;a[i++]=B.z;});
+      at.needsUpdate=true;if(l.userData.dash&&cuadro%4===0)l.computeLineDistances();
+    });
+  }
   function frame(t){
     if(!activo||!vivo)return;requestAnimationFrame(frame);
+    cuadro++;
+    const dt=tPrev==null?0:Math.min(.1,(t-tPrev)/1000);tPrev=t;
+    if(flota){tFlota+=dt;mueve(tFlota);}
     if(vuelo){const k=Math.min(1,(t-vuelo.t0)/vuelo.dur),e=1-Math.pow(1-k,3);
       cam.position.lerpVectors(vuelo.c0,vuelo.c1,e);ctl.target.lerpVectors(vuelo.o0,vuelo.o1,e);if(k>=1)vuelo=null;}
     ctl.autoRotate=girar&&!vuelo&&!det.classList.contains("open");
@@ -1716,15 +1857,16 @@ function creaEspacio3D(cont){
   requestAnimationFrame(frame);
   function filtro(){
     Object.entries(etiquetas).forEach(([k,e])=>e.el.classList.toggle("off",!visible(k)));
-    rotRel.forEach(x=>x.el.classList.toggle("off",!(visible(x.r.a)&&visible(x.r.b))));
+    rotRel.forEach(x=>x.el.classList.toggle("off",!(visible(kP(x.r.a))&&visible(kP(x.r.b)))));
     pintaAristas();
   }
-  function foto(id){const e=etiquetas[id],p=porId[id];if(e&&p&&e.el.querySelector(".ava"))e.el.querySelector(".ava").innerHTML=ava(p);}
+  function foto(id){const e=etiquetas[kP(id)],p=porId[id];if(e&&p&&e.el.querySelector(".ava"))e.el.querySelector(".ava").innerHTML=ava(p);}
   tema();filtro();
   return {
     ir,zoom,reset,filtro,foto,tema:()=>tema(),
     pausa(){activo=false;},
-    sigue(){if(!activo&&vivo){activo=true;ajusta();requestAnimationFrame(frame);}},
+    sigue(){if(!activo&&vivo){activo=true;tPrev=null;ajusta();requestAnimationFrame(frame);}},
+    flota(on){flota=!!on&&!quieto;if(on&&!quieto){girar=true;clearTimeout(tGiro);}else{girar=false;}},
     destruye(){vivo=false;activo=false;ro.disconnect();window.removeEventListener("pointerup",alSubir);
       clearTimeout(tGiro);
       escena.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose&&o.material.dispose();});
@@ -1756,8 +1898,8 @@ function chipsCaso(ids){
 function chipsPartido(pids){return `<div class="chips">`+pids.map(pid=>`<button data-pp="${pid}"><span class="pt" style="background:${colP(pid)}"></span>${esc((PART[pid]||{}).n||pid)}</button>`).join("")+`</div>`;}
 function engancha(){
   const c=$("#det-cuerpo");
-  c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{abrirPersona(b.dataset.p);irA(b.dataset.p);});
-  c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{abrirCaso(b.dataset.c);irA(b.dataset.c);});
+  c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{abrirPersona(b.dataset.p);irA(b.dataset.p,"p");});
+  c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{abrirCaso(b.dataset.c);irA(b.dataset.c,"c");});
   c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{S.partido=b.dataset.pp;cierra();actualiza();});
 }
 const dato=(k,v)=>v?`<div class="hito"><span class="f">${k}</span><span class="t">${v}</span></div>`:"";
@@ -1768,13 +1910,13 @@ function abrirPersona(id){
   $("#det-titulo").textContent=p.nombre;
   $("#det-rol").textContent=p.rol;
   let b=`<span class="badge b-${p.st}">${ESTADO_TXT[p.st]||p.st}</span>`;
-  if(p.prision)b+=p.actual?`<span class="badge b-prision">🔒 en prisión</span>`:`<span class="badge b-preso">pasó por prisión</span>`;
+  if(p.prision)b+=p.actual?`<span class="badge b-prision">🔒 en prisión</span>`:`<span class="badge b-pasado">🔒 pasó por prisión</span>`;
   $("#det-badges").innerHTML=b;
   const av=$("#det-ava");
   if(FOTOS[p.id]){av.hidden=false;av.style.borderColor=COLOR[p.st]||"var(--gris)";av.innerHTML=`<img src="${esc(FOTOS[p.id])}" alt="${esc(p.nombre)}">`;}
   else{av.hidden=true;av.innerHTML="";}
   let h="";
-  if(p.res)h+=`<h3>Situación procesal</h3><p>${esc(p.res)}</p>`;
+  if(p.res)h+=`<h3>Situación procesal</h3><p>${esc(p.res)}${p.notaPrision?" "+esc(p.notaPrision):""}</p>`;
   else h+=`<h3>Situación procesal</h3><p>${esc(ESTADO_TXT[p.st]||"")}${p.casos.length?" en relación con "+p.casos.map(id=>casoPorId[id]?casoPorId[id].n:"").filter(Boolean).join(", "):""}.</p>`;
   if(p.fallo)h+=`<h3>Fallo · resumen de la condena</h3><div class="fallo">${esc(p.fallo)}</div>`;
   if(p.casos.length)h+=`<h3>Causas vinculadas</h3>${chipsCaso(p.casos)}`;
@@ -1853,6 +1995,88 @@ function pintaVistaCasos(){
         <span class="avas">${ps.slice(0,5).map(p=>avaHTML(p)).join("")}${ps.length>5?`<span class="mas">+${ps.length-5}</span>`:""}</span></div></div>`;
   }).join("")}</div>`;
   cuerpo.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>abrirCaso(el.dataset.c));
+}
+
+/* =====================================================================
+   RED · LISTADO DESPLEGABLE · una fila por causa; al abrirla, toda la ficha
+   ===================================================================== */
+let lrOrden="reciente",lrMontado=false;
+function cuerpoAcordeon(c){
+  const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
+  const dd=(k,v)=>v?`<div><span>${k}</span><b>${v}</b></div>`:"";
+  let h=`<h5>Resumen</h5><p>${esc(c.res)}</p>`;
+  if(c.cur&&c.cur.fallo)h+=`<h5>Fallo · resumen de la condena</h5><div class="fallo">${esc(c.cur.fallo)}</div>`;
+  if(c.del_&&c.del_.length)h+=`<h5>Delitos</h5><div class="chips">${c.del_.map(d=>`<span class="delito">${esc(d)}</span>`).join("")}</div>`;
+  h+=`<h5>Datos clave</h5><div class="acc-datos">`+dd("Estado",m.t)+dd("Hechos",c.d0+(c.d1&&c.d1!==c.d0?"–"+c.d1:""))+dd("Se destapa",c.y)+dd("Sentencia",c.ys)+
+    dd("Ámbito",(AMBITO[c.amb]||c.amb)+" · "+esc(c.t))+dd("Temática",esc(TEMAS[c.tema]||""))+
+    dd("Importe",c.imp?fmtE(c.imp):"")+dd("Ministerio",esc(c.min))+dd("Condenados",c.ncond?fmtN(c.ncond)+" personas":"")+`</div>`;
+  if(c.imp&&c.impT)h+=`<p style="font-family:var(--mono);font-size:10.5px;color:var(--apagado);margin-top:6px">Importe: ${esc(c.impT)}</p>`;
+  if(c.cur&&c.cur.hitos&&c.cur.hitos.length)h+=`<h5>Cronología</h5>`+c.cur.hitos.map(x=>`<div class="hito"><span class="f">${esc(x.f)}</span><span class="t">${esc(x.t)}</span></div>`).join("");
+  if(ps.length)h+=`<h5>Implicados (${ps.length})</h5><div class="acc-pers">${ps.map(p=>`<div class="pcard${pasaFiltro(p)?"":" atenua"}" data-p="${p.id}">${avaHTML(p)}<span class="p-tx"><b>${esc(p.nombre)}</b><span>${esc(p.rol)}</span><span style="color:${COLOR[p.st]}">${esc(ESTADO_TXT[p.st]||"")}${p.prision?(p.actual?" · en prisión":" · pasó por prisión"):""}</span></span></div>`).join("")}</div>`;
+  const w=wikiURL(c.w);
+  h+=`<div class="acc-acc">${c.p.map(pid=>`<button class="lr-btn" data-pp="${pid}">Ver todas las causas de ${esc(sigP(pid))}</button>`).join("")}
+    <button class="lr-btn" data-red="${c.id}">Situar en la red</button>${w?`<a class="lr-btn" href="${w}" target="_blank" rel="noopener">Wikipedia ↗</a>`:""}</div>`;
+  if(c.src)h+=`<p style="font-family:var(--mono);font-size:10px;color:var(--apagado);margin-top:10px">Fuente: ${esc(c.src)}</p>`;
+  return h;
+}
+function rellenaAcordeon(d){
+  const b=d.querySelector(".acc-b");if(!b||b.dataset.ok)return;
+  const c=casoPorId[d.dataset.c];if(!c)return;
+  b.innerHTML=cuerpoAcordeon(c);b.dataset.ok="1";
+  b.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>abrirPersona(el.dataset.p));
+  b.querySelectorAll("[data-pp]").forEach(el=>el.onclick=()=>{S.partido=el.dataset.pp;actualiza();});
+  b.querySelectorAll("[data-red]").forEach(el=>el.onclick=async()=>{await ponModoRed("2d");irA(el.dataset.red,"c");});
+}
+function montaListaRed(){
+  if(lrMontado)return;lrMontado=true;
+  $("#lista-red").innerHTML=`<div class="lr-bar"><input type="search" id="lr-q" placeholder="Buscar causa, persona, lugar o delito…" autocomplete="off">
+    <select class="selx" id="lr-orden" aria-label="Orden"><option value="reciente">Más recientes primero</option><option value="antiguo">Más antiguas primero</option><option value="importe">Mayor importe</option><option value="nombre">Por nombre</option></select>
+    <button class="lr-btn" id="lr-abre">Desplegar todo</button><button class="lr-btn" id="lr-cierra">Plegar todo</button><span class="lr-cuenta" id="lr-cuenta"></span></div><div id="lr-items"></div>`;
+  $("#lr-q").addEventListener("input",()=>pintaListaRed());
+  $("#lr-orden").onchange=e=>{lrOrden=e.target.value;pintaListaRed();};
+  $("#lr-abre").onclick=()=>$$("#lr-items .acc").forEach(d=>{d.open=true;rellenaAcordeon(d);});
+  $("#lr-cierra").onclick=()=>$$("#lr-items .acc").forEach(d=>d.open=false);
+}
+function pintaListaRed(){
+  montaListaRed();
+  const cont=$("#lr-items");
+  const abiertos=new Set($$("#lr-items .acc[open]").map(d=>d.dataset.c));
+  const q=norm($("#lr-q").value);
+  let lista=VIS.casos.filter(c=>{
+    if(S.estado!=="todos"&&!c.pers.some(id=>porId[id]&&pasaFiltro(porId[id])))return false;
+    if(q){const txt=norm([c.n,c.alias,c.t,c.res,(c.del_||[]).join(" "),c.pers.map(id=>porId[id]?porId[id].nombre:"").join(" ")].join(" "));if(!txt.includes(q))return false;}
+    return true;
+  });
+  const cmp={reciente:ordenCasos,antiguo:(a,b)=>a.d0-b.d0||a.d1-b.d1,importe:(a,b)=>(b.imp||0)-(a.imp||0),nombre:(a,b)=>a.n.localeCompare(b.n,"es")}[lrOrden];
+  lista.sort(cmp);
+  $("#lr-cuenta").textContent=`${lista.length} causas · ${lista.filter(conCondena).length} con condena`;
+  if(!lista.length){
+    const nom=S.partido==="todos"?"":(PART[S.partido]||{}).n;
+    cont.innerHTML=`<div class="vacio-msg">No hay causas${nom?" de <b>"+esc(nom)+"</b>":""} con estos filtros.<br>La base reúne los casos con más recorrido judicial y mediático; no es un censo completo.</div>`;
+    return;
+  }
+  cont.innerHTML=lista.map(c=>{
+    const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
+    const nombre=c.cur?c.cur.nombre.charAt(0)+c.cur.nombre.slice(1).toLowerCase()+(c.alias?" · "+c.alias:""):c.n;
+    return `<details class="acc" data-c="${c.id}"${abiertos.has(c.id)?" open":""}><summary>
+      <span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
+      <span class="acc-n"><b><span class="c-code">${esc(c.code)}</span>${esc(nombre)}</b><small>${c.p.map(sigP).join(" · ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(TEMAS[c.tema]||"")}</small></span>
+      <span class="acc-imp">${c.imp?fmtE(c.imp):""}</span>
+      <span class="acc-num"><span class="avas">${ps.slice(0,4).map(p=>avaHTML(p)).join("")}</span>${ps.length?ps.length+(ps.length===1?" implicado":" implicados"):""}</span>
+      <span class="pill ${m.cls}">${m.corto}</span><span class="chev">▶</span></summary><div class="acc-b"></div></details>`;
+  }).join("");
+  cont.querySelectorAll(".acc").forEach(d=>{
+    if(d.open)rellenaAcordeon(d);
+    d.addEventListener("toggle",()=>{if(d.open)rellenaAcordeon(d);});
+  });
+}
+/* abre en el listado la causa pedida (o la primera causa visible de una persona) */
+function abreEnLista(id,tipo){
+  const cid=tipo==="c"||(!tipo&&casoPorId[id])?id:(porId[id]?porId[id].casos.find(x=>VIS.cset.has(x)):null);
+  const d=cid&&document.querySelector(`#lr-items .acc[data-c="${cid}"]`);if(!d)return;
+  d.open=true;rellenaAcordeon(d);
+  d.scrollIntoView({block:"start",behavior:"smooth"});
+  d.classList.remove("destello");void d.offsetWidth;d.classList.add("destello");
 }
 
 /* =====================================================================
@@ -2123,7 +2347,7 @@ function pintaEL(){
 let sucio={red:true,casos:true,cm:true,el:true};
 function pintaVista(){
   const v=S.vista;if(!sucio[v])return;sucio[v]=false;
-  if(v==="red"){construyeRed();pintaGente();pintaCasos();pintaRelojes();}
+  if(v==="red"){construyeRed();pintaGente();pintaCasos();pintaRelojes();if(modoRed==="lista")pintaListaRed();}
   else if(v==="casos")pintaVistaCasos();
   else if(v==="cm")pintaCM();
   else pintaEL();
@@ -2142,10 +2366,12 @@ function actualiza(){
   pintaVista();guardaHash();
 }
 
+let modoInicial="2d";
 /* --- estado en la dirección (para compartir enlaces a una vista concreta) --- */
 function guardaHash(){
   const q=new URLSearchParams();
   if(S.vista!=="red")q.set("v",S.vista);
+  if(modoRed!=="2d")q.set("vm",modoRed);
   if(S.partido!=="todos")q.set("p",S.partido);
   if(S.modo!=="todo"){q.set("m",S.modo);
     if(S.modo==="anio")q.set("y",S.anio);
@@ -2159,6 +2385,7 @@ function guardaHash(){
 function leeHash(){
   const q=new URLSearchParams(location.hash.slice(1));
   const v=q.get("v");if(["red","casos","cm","el"].includes(v))S.vista=v;
+  const vm=q.get("vm");if(["3d","lista"].includes(vm))modoInicial=vm;
   const p=q.get("p");if(p&&PART[p])S.partido=p;
   const m=q.get("m");if(["anio","rango","pres","leg"].includes(m))S.modo=m;
   const y=+q.get("y");if(y>=1977&&y<=ANIO)S.anio=y;
@@ -2191,6 +2418,7 @@ leeHash();
 $("#app").dataset.vista=S.vista;
 $$(".sec,#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.vista));
 actualiza();
+if(modoInicial!=="2d")ponModoRed(modoInicial);
 cargaFotos();
 </script>
 </body>
