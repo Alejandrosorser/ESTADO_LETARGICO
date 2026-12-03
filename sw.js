@@ -3,8 +3,8 @@
      los robots) y, si no hay conexión, la copia guardada.
    - Librería 3D: se guarda la primera vez que se usa.
    - Fotos de Wikipedia: se sirven de la copia y se renuevan en segundo plano. */
-const VERSION = "el-app-1";
-const NUCLEO = ["./app.html", "./datos.js", "./historico.js", "./elecciones.js",
+const VERSION = "el-app-2";
+const NUCLEO = ["./app.html", "./datos.js", "./historico.js", "./elecciones.js", "./titulares.js", "./senalamientos.js",
   "./manifest.webmanifest", "./icono-180.png", "./icono-192.png", "./icono-512.png"];
 
 self.addEventListener("install", e => {
