@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<script>/* tema: el guardado; si no hay, el del iPhone */
+try{const t=localStorage.getItem("presoe-tema");
+  if(t==="light"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";}catch(e){}
+</script>
+<title>Estado Letárgico</title>
+<meta name="description" content="App de Estado Letárgico: corrupción política en España desde 1977, red de implicados, corruptómetro y elecciones.">
+<!-- App instalable (iPhone: Compartir → Añadir a pantalla de inicio) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Letárgico">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<!-- pantallas de arranque: iPhone 16 Pro Max · iPhone 15/14 Pro Max y Plus -->
+<link rel="apple-touch-startup-image" href="arranque-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="arranque-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="arranque-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="arranque-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<style>
+:root{
+  --bg0:#07090f;         /* fondo sala de máquinas */
+  --bg1:#0b101b;         /* paneles */
+  --bg2:#101725;         /* tarjetas */
+  --line:rgba(148,163,199,.14);
+  --line2:rgba(148,163,199,.26);
+  --tinta:#e9edf7;
+  --apagado:#8b96ad;
+  --rojo:#e4132b;        /* rojo de marca (logo) */
+  --carmin:#ff3b5c;      /* condenado */
+  --naranja:#ff8b3d;     /* a juicio */
+  --ambar:#f5c542;       /* investigado */
+  --gris:#8b96ad;        /* contexto */
+  --cian:#6fe3f2;        /* acentos técnicos */
+  --parc:#ffb08a;
+  --verde:#3ddc97;       /* absuelto */
+  --fuerte:#ffffff;      /* titulares y cifras */
+  --texto2:#cfd6e6;      /* párrafos del detalle */
+  --texto3:#c6cddd;
+  --fallo-tx:#f2d7dd;
+  --delito-tx:#dfc9ce;
+  --nodo:#0d1422;        /* relleno de nodos del mapa */
+  --vidrio:rgba(11,16,27,.9);
+  --vidrio2:rgba(11,16,27,.72);
+  --cabecera:linear-gradient(180deg, rgba(16,23,37,.9), rgba(11,16,27,.9));
+  --fondo:radial-gradient(1200px 700px at 70% -10%, rgba(228,19,43,.07), transparent 60%),radial-gradient(900px 600px at 0% 110%, rgba(111,227,242,.05), transparent 60%);
+  --rejilla:rgba(148,163,199,.05);
+  --eje:rgba(148,163,199,.30);
+  --rel:rgba(111,227,242,.42);
+  --rel-tx:rgba(111,227,242,.62);
+  --cian-borde:rgba(111,227,242,.3);
+  --brillo:rgba(228,19,43,.3);
+  --scan:rgba(255,255,255,.028);
+  --scrim:rgba(4,6,10,.5);
+  --sombra:rgba(0,0,0,.5);
+  --estrellas:#aab6d3;
+  --disp:'Chakra Petch',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+/* ---------- MODO CLARO ---------- */
+:root[data-theme="light"]{
+  --bg0:#eef1f6; --bg1:#ffffff; --bg2:#f4f6fa;
+  --line:rgba(30,41,66,.13); --line2:rgba(30,41,66,.26);
+  --tinta:#141a27; --apagado:#566176;
+  --carmin:#d0102c; --naranja:#c2570c; --ambar:#9a7000; --gris:#6b7489; --cian:#08798a; --parc:#b4531c; --verde:#0f8a5a;
+  --fuerte:#0a0f1c; --texto2:#28313f; --texto3:#323c4d; --fallo-tx:#5a0f1e; --delito-tx:#6b1f2d;
+  --nodo:#ffffff;
+  --vidrio:rgba(255,255,255,.93); --vidrio2:rgba(255,255,255,.8);
+  --cabecera:linear-gradient(180deg,#ffffff,#f6f8fb);
+  --fondo:radial-gradient(1200px 700px at 70% -10%, rgba(228,19,43,.06), transparent 60%),radial-gradient(900px 600px at 0% 110%, rgba(8,121,138,.06), transparent 60%);
+  --rejilla:rgba(30,41,66,.06);
+  --eje:rgba(55,68,96,.34); --rel:rgba(8,121,138,.55); --rel-tx:rgba(8,121,138,.9);
+  --cian-borde:rgba(8,121,138,.35); --brillo:transparent; --scan:transparent;
+  --scrim:rgba(20,26,40,.32); --sombra:rgba(20,30,50,.18); --estrellas:#7d8aa8;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--fondo),var(--bg0);
+  color:var(--tinta);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.5;
+  overflow:hidden;
+}
+body::after{ /* scanlines sutilísimas */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px);
+  mix-blend-mode:overlay;
+}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+/* ---------- CABECERA ---------- */
+header{
+  display:flex;align-items:center;gap:18px;
+  padding:10px 18px;border-bottom:1px solid var(--line);
+  background:var(--cabecera);
+  flex:0 0 auto;
+}
+.logo{display:flex;align-items:center;gap:14px;min-width:0}
+.brand h1{
+  font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:.12em;line-height:1;
+  color:var(--fuerte);text-shadow:0 0 22px var(--brillo);
+}
+.brand h1 span{color:var(--carmin)}
+.brand p{font-family:var(--mono);font-size:10.5px;color:var(--apagado);letter-spacing:.08em;margin-top:6px;text-transform:uppercase}
+.headstats{display:flex;gap:10px;margin-left:auto;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hs{border:1px solid var(--line);background:var(--bg1);border-radius:8px;padding:6px 12px;text-align:center;min-width:74px}
+.hs b{display:block;font-family:var(--disp);font-size:19px;line-height:1;color:var(--fuerte)}
+.hs span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--apagado);text-transform:uppercase}
+.hs.alerta b{color:var(--carmin)}
+.reloj{font-family:var(--mono);text-align:right;border-left:1px solid var(--line);padding-left:16px}
+.reloj b{font-size:19px;letter-spacing:.06em;color:var(--cian);font-weight:500}
+.reloj span{display:block;font-size:9.5px;color:var(--apagado);letter-spacing:.14em;text-transform:uppercase}
+.tema-btn{
+  flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--bg1);
+  color:var(--tinta);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s;
+}
+.tema-btn:hover{border-color:var(--cian);color:var(--cian)}
+.tema-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.tema-btn .sol{display:none}
+:root[data-theme="light"] .tema-btn .sol{display:block}
+:root[data-theme="light"] .tema-btn .luna{display:none}
+
+/* ---------- TICKER ---------- */
+.ticker{border-bottom:1px solid var(--line);background:rgba(228,19,43,.05);overflow:hidden;flex:0 0 auto}
+.ticker .tape{display:flex;width:max-content;animation:tape 70s linear infinite;padding:6px 0}
+.ticker:hover .tape{animation-play-state:paused}
+.tk{font-family:var(--mono);font-size:11px;color:var(--apagado);white-space:nowrap;padding:0 28px;display:flex;gap:9px;align-items:center}
+.tk b{color:var(--tinta);font-weight:500}
+.tk .d{color:var(--carmin);font-weight:600}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* ---------- FILTROS ---------- */
+.filtros{display:flex;gap:8px;align-items:center;padding:8px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;overflow-x:auto;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--apagado);text-transform:uppercase;flex:0 0 auto;margin-right:4px}
+.chip{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;cursor:pointer;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--apagado);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:transparent;
+  transition:all .15s;
+}
+.chip .pt{width:8px;height:8px;border-radius:50%;background:var(--gris)}
+.chip[data-f="condenado"] .pt{background:var(--carmin)}
+.chip[data-f="prision"]  .pt{background:var(--carmin);box-shadow:0 0 0 3px rgba(255,59,92,.25)}
+.chip[data-f="juicio"]   .pt{background:var(--naranja)}
+.chip[data-f="investigado"] .pt{background:var(--ambar)}
+.chip[data-f="contexto"] .pt{background:var(--gris)}
+.chip[data-f="libre"] .pt{background:var(--verde)}
+.chip:hover{border-color:var(--line2);color:var(--tinta)}
+.chip.on{border-color:var(--carmin);color:var(--fuerte);background:rgba(255,59,92,.09)}
+
+/* ---------- REJILLA PRINCIPAL ---------- */
+main{flex:1 1 auto;min-height:0;position:relative}
+.vista{position:absolute;inset:0;display:none}
+#app[data-vista="red"] .v-red{display:grid;grid-template-columns:274px 1fr 316px}
+#app[data-vista="casos"] .v-casos,#app[data-vista="cm"] .v-cm,#app[data-vista="el"] .v-el{display:block;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+aside{border-right:1px solid var(--line);background:var(--bg1);display:flex;flex-direction:column;min-height:0}
+aside.dcha{border-right:0;border-left:1px solid var(--line)}
+.pane-h{
+  font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--tinta);
+  padding:12px 14px 8px;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex:0 0 auto;
+}
+.pane-h::before{content:"";width:7px;height:7px;background:var(--carmin);display:inline-block;transform:rotate(45deg)}
+.pane-h small{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--apagado);letter-spacing:0}
+.buscar{padding:0 14px 10px;flex:0 0 auto}
+.buscar input{
+  width:100%;background:var(--bg0);border:1px solid var(--line);border-radius:8px;color:var(--tinta);
+  font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none;
+}
+.buscar input:focus{border-color:var(--cian)}
+.lista{overflow-y:auto;flex:1 1 auto;padding:2px 8px 14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.lista::-webkit-scrollbar{width:8px}.lista::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+
+.p-row{
+  display:flex;gap:10px;align-items:center;padding:8px 8px;border-radius:9px;cursor:pointer;
+  border:1px solid transparent;transition:background .12s,border-color .12s;
+}
+.p-row:hover{background:var(--bg2)}
+.p-row.sel{border-color:var(--carmin);background:rgba(255,59,92,.07)}
+.p-ava{width:30px;height:30px;border-radius:50%;flex:0 0 auto;position:relative;border:2px solid var(--gris);background:var(--bg0);display:flex;align-items:center;justify-content:center}
+.p-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.p-ava b{font-family:var(--mono);font-size:9px;color:var(--apagado);letter-spacing:.02em}
+.p-ava.condenado{border-color:var(--carmin)}
+.p-ava.juicio{border-color:var(--naranja)}
+.p-ava.investigado{border-color:var(--ambar)}
+.p-ava.contexto{border-color:var(--gris)}
+.p-ava.absuelto{border-color:var(--verde)}
+.p-ava.archivado{border-color:var(--gris);border-style:dashed}
+.p-ava .lock{position:absolute;top:-8px;right:-6px;font-size:10px}
+.p-tx{min-width:0}
+.p-tx b{display:block;font-size:12.6px;font-weight:600;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-tx span{display:block;font-family:var(--mono);font-size:9.6px;color:var(--apagado);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.p-est{margin-left:auto;font-family:var(--mono);font-size:8.4px;letter-spacing:.1em;color:var(--apagado);text-transform:uppercase;flex:0 0 auto}
+
+.c-row{padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin:0 6px 8px;cursor:pointer;background:var(--bg2);transition:border-color .12s}
+.c-row:hover{border-color:var(--line2)}
+.c-row.sel{border-color:var(--carmin)}
+.c-top{display:flex;align-items:center;gap:8px}
+.c-code{font-family:var(--mono);font-size:9.5px;color:var(--cian);letter-spacing:.08em;border:1px solid var(--cian-borde);border-radius:5px;padding:1px 6px}
+.c-top b{font-family:var(--disp);font-size:12.5px;font-weight:600;letter-spacing:.04em}
+.c-org{font-family:var(--mono);font-size:9.6px;color:var(--apagado);margin-top:4px}
+.pill{margin-left:auto;font-family:var(--mono);font-size:8.4px;letter-spacing:.1em;padding:2.5px 7px;border-radius:999px;text-transform:uppercase;flex:0 0 auto}
+.f-sent{background:rgba(255,59,92,.14);color:var(--carmin);border:1px solid rgba(255,59,92,.4)}
+.f-juicio{background:rgba(255,139,61,.13);color:var(--naranja);border:1px solid rgba(255,139,61,.4)}
+.f-inst{background:rgba(245,197,66,.11);color:var(--ambar);border:1px solid rgba(245,197,66,.35)}
+.f-parc{background:linear-gradient(90deg,rgba(255,59,92,.15),rgba(255,139,61,.15));color:var(--parc);border:1px solid rgba(255,139,61,.4)}
+.f-abs{background:color-mix(in srgb,var(--verde) 12%,transparent);color:var(--verde);border:1px solid color-mix(in srgb,var(--verde) 40%,transparent)}
+.f-arch{background:transparent;color:var(--gris);border:1px solid var(--line2)}
+.f-sanc{background:color-mix(in srgb,var(--cian) 10%,transparent);color:var(--cian);border:1px solid var(--cian-borde)}
+
+/* ---------- RELOJES ---------- */
+.reloj-card{border:1px solid var(--line);border-radius:10px;margin:0 6px 8px;padding:10px 12px;background:linear-gradient(180deg,var(--bg2),var(--bg1))}
+.rc-t{display:flex;align-items:center;gap:8px}
+.rc-t b{font-size:12px;font-weight:600}
+.rc-t .c-code{font-size:8.6px}
+.rc-sub{font-family:var(--mono);font-size:9.6px;color:var(--apagado);margin:3px 0 8px;line-height:1.45}
+.digits{font-family:var(--mono);font-weight:600;font-size:19px;letter-spacing:.04em;color:var(--cian);display:flex;gap:2px;align-items:baseline}
+.digits.abajo{color:var(--carmin)}
+.digits.arriba{color:var(--ambar)}
+.digits small{font-size:8.6px;color:var(--apagado);letter-spacing:.08em;margin-right:7px;text-transform:uppercase}
+.standby{font-family:var(--mono);font-size:15px;letter-spacing:.12em;color:var(--apagado)}
+.standby .blink{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--naranja);margin-right:9px;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* ---------- MAPA ---------- */
+.mapa-wrap{position:relative;min-width:0;min-height:0;background:
+  linear-gradient(var(--rejilla) 1px, transparent 1px),
+  linear-gradient(90deg, var(--rejilla) 1px, transparent 1px);
+  background-size:44px 44px;background-position:center;
+}
+#mapa{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#mapa.arrastre{cursor:grabbing}
+.map-ctl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.map-ctl button{
+  width:34px;height:34px;border-radius:8px;border:1px solid var(--line2);background:var(--vidrio);
+  color:var(--tinta);font-family:var(--mono);font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.map-ctl button:hover{border-color:var(--cian);color:var(--cian)}
+.map-ctl button.b3d{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.04em;margin-bottom:4px}
+.map-ctl button.b3d.on{border-color:var(--carmin);color:var(--carmin);background:var(--vidrio)}
+.map-titulo .movil{display:none}
+.map-leyenda{
+  position:absolute;left:12px;bottom:12px;z-index:5;font-family:var(--mono);font-size:9.6px;color:var(--apagado);
+  background:var(--vidrio);border:1px solid var(--line);border-radius:8px;padding:7px 11px;line-height:1.9;
+}
+.map-leyenda .l1{border-bottom:2px solid var(--eje);padding:0 12px;margin-right:6px}
+.map-leyenda .l2{border-bottom:2px dashed var(--rel);padding:0 12px;margin-right:6px}
+.map-aviso{position:absolute;right:12px;bottom:12px;z-index:5;max-width:300px;font-family:var(--mono);font-size:9.6px;line-height:1.6;color:var(--ambar);background:var(--vidrio);border:1px solid rgba(245,197,66,.4);border-radius:8px;padding:7px 11px}
+.map-titulo{
+  position:absolute;top:12px;left:14px;z-index:5;font-family:var(--mono);font-size:9.6px;letter-spacing:.16em;
+  color:var(--apagado);text-transform:uppercase;background:var(--vidrio2);padding:5px 9px;border-radius:6px;border:1px solid var(--line);
+}
+
+/* nodos svg */
+.eje{stroke:var(--eje);stroke-width:1.1}
+.rel{stroke:var(--rel);stroke-width:1.1;stroke-dasharray:5 5}
+.rel-tx{font-family:var(--mono);font-size:9.5px;fill:var(--rel-tx);paint-order:stroke;stroke:var(--bg0);stroke-width:3px}
+.hub-poly{fill:var(--nodo);stroke:var(--eje);stroke-width:1.3}
+.hub-code{font-family:var(--mono);font-size:10.5px;fill:var(--cian);text-anchor:middle;letter-spacing:.08em}
+.hub-nom{font-family:'Chakra Petch';font-weight:600;font-size:12.5px;fill:var(--tinta);text-anchor:middle;letter-spacing:.1em}
+.hub-fase{font-family:var(--mono);font-size:8.6px;text-anchor:middle;letter-spacing:.12em}
+.n{cursor:pointer}
+.n .halo{opacity:.16}
+.n .core{fill:var(--nodo);stroke-width:2.4}
+.n .anillo2{fill:none;stroke-width:1;opacity:.75}
+.n .ini{font-family:'Chakra Petch';font-weight:700;font-size:12.5px;fill:var(--fuerte);text-anchor:middle;letter-spacing:.03em}
+.n .nom{font-family:var(--sans);font-weight:600;font-size:11.6px;fill:var(--tinta);text-anchor:middle;paint-order:stroke;stroke:var(--bg0);stroke-width:4px}
+.n .sub{font-family:var(--mono);font-size:8.4px;fill:var(--apagado);text-anchor:middle;letter-spacing:.06em;paint-order:stroke;stroke:var(--bg0);stroke-width:3px}
+.n:hover .core{stroke-width:3.4}
+.badge-lock circle{fill:var(--carmin)}
+.badge-lock path{stroke:#fff;stroke-width:1.6;fill:none}
+.badge-lock rect{fill:#fff}
+svg.enfocado .n:not(.hot),svg.enfocado .hub:not(.hot){opacity:.13}
+svg.enfocado .eje:not(.hot),svg.enfocado .rel:not(.hot),svg.enfocado .rel-tx:not(.hot){opacity:.06}
+.n.off,.eje.off,.rel.off{opacity:.10;pointer-events:none}
+.pulso{animation:pulso 2.2s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:.16}50%{opacity:.42}}
+
+/* ---------- ESPACIO 3D ---------- */
+#mapa3d{position:absolute;inset:0;overflow:hidden;z-index:1;isolation:isolate}
+#mapa3d[hidden]{display:none}
+#mapa3d canvas{display:block}
+#mapa3d .capa-et{position:absolute;inset:0;touch-action:none;cursor:grab}
+#mapa3d .capa-et:active{cursor:grabbing}
+.carga3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--apagado);text-transform:uppercase;pointer-events:none}
+.e3{pointer-events:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.e3 .ava,.e3 .nm,.h3d .in>span{pointer-events:auto}
+.e3 .in{display:flex;flex-direction:column;align-items:center}
+.p3 .in{padding-top:31px;transform-origin:50% 53px}
+.p3 .ava{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--gris);background:var(--nodo);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 6px color-mix(in srgb, currentColor 16%, transparent)}
+.p3 .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.p3 .ava b{font-family:var(--disp);font-weight:700;font-size:13px;color:var(--fuerte)}
+.p3 .lock3{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--carmin);color:#fff;font-size:8.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--nodo)}
+.p3 .nm{margin-top:5px;font-weight:600;font-size:11.6px;color:var(--tinta);white-space:nowrap;text-shadow:0 0 4px var(--bg0),0 0 4px var(--bg0),0 0 2px var(--bg0)}
+.p3 .sb{font-family:var(--mono);font-size:8.2px;letter-spacing:.06em;color:var(--apagado);white-space:nowrap;text-shadow:0 0 4px var(--bg0),0 0 2px var(--bg0)}
+.p3[data-estado="condenado"]{color:var(--carmin)} .p3[data-estado="condenado"] .ava{border-color:var(--carmin)}
+.p3[data-estado="juicio"]{color:var(--naranja)} .p3[data-estado="juicio"] .ava{border-color:var(--naranja)}
+.p3[data-estado="investigado"]{color:var(--ambar)} .p3[data-estado="investigado"] .ava{border-color:var(--ambar)}
+.p3[data-estado="contexto"],.p3[data-estado="archivado"]{color:var(--gris)}
+.p3[data-estado="absuelto"]{color:var(--verde)} .p3[data-estado="absuelto"] .ava{border-color:var(--verde)}
+.h3d .in{transform-origin:50% 50%}
+.h3d .cj{font-family:var(--mono);font-size:10px;color:var(--cian);letter-spacing:.08em}
+.h3d .cn{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--fuerte);white-space:nowrap;text-shadow:0 0 5px var(--bg0),0 0 3px var(--bg0)}
+.h3d .cf{font-family:var(--mono);font-size:8.4px;letter-spacing:.12em}
+.r3{font-family:var(--mono);font-size:9px;color:var(--rel-tx);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--bg0),0 0 3px var(--bg0)}
+#mapa3d.enfocado .e3:not(.hot) .in,#mapa3d.enfocado .r3:not(.hot){opacity:.12!important}
+#mapa3d .e3.off .in,#mapa3d .r3.off{opacity:.08!important;pointer-events:none}
+#mapa3d .e3.off{pointer-events:none}
+.e3:hover .ava{border-width:3.5px}
+
+/* ---------- PANEL DE DETALLE ---------- */
+.scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.scrim.open{opacity:1;pointer-events:auto}
+.detalle{
+  position:fixed;top:0;right:0;height:100%;width:min(480px,100%);z-index:90;background:var(--bg1);
+  border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .25s ease;
+  display:flex;flex-direction:column;box-shadow:-30px 0 60px var(--sombra);
+}
+.detalle.open{transform:translateX(0)}
+.det-h{padding:16px 96px 12px 18px;position:relative;border-bottom:1px solid var(--line);flex:0 0 auto}
+.det-kicker{font-family:var(--mono);font-size:9.6px;letter-spacing:.18em;color:var(--cian);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.det-h h2{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.03em;margin-top:5px;line-height:1.2}
+.det-h .rolx{font-family:var(--mono);font-size:11px;color:var(--apagado);margin-top:4px}
+.det-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid}
+.b-condenado{color:var(--carmin);border-color:rgba(255,59,92,.5);background:rgba(255,59,92,.09)}
+.b-juicio{color:var(--naranja);border-color:rgba(255,139,61,.5);background:rgba(255,139,61,.09)}
+.b-investigado{color:var(--ambar);border-color:rgba(245,197,66,.45);background:rgba(245,197,66,.08)}
+.b-contexto,.b-archivado{color:var(--gris);border-color:rgba(139,150,173,.45)}
+.b-absuelto{color:var(--verde);border-color:color-mix(in srgb,var(--verde) 50%,transparent);background:color-mix(in srgb,var(--verde) 9%,transparent)}
+.b-preso{color:var(--carmin);border-color:rgba(255,59,92,.5)}
+.b-prision{color:#fff;border-color:var(--carmin);background:var(--carmin);animation:blink 2s infinite}
+.det-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--tinta);font-size:15px;cursor:pointer}
+.det-x:hover{border-color:var(--carmin);color:var(--carmin)}
+.det-ava{position:absolute;top:50px;right:16px;width:60px;height:60px;border-radius:50%;border:2.5px solid var(--gris);overflow:hidden;background:var(--bg0)}
+.det-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.det-b{overflow-y:auto;padding:16px 18px 28px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.det-b h3{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--apagado);text-transform:uppercase;margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+.det-b h3::after{content:"";height:1px;background:var(--line);flex:1}
+.det-b h3:first-child{margin-top:0}
+.det-b p{font-size:13.4px;color:var(--texto2);line-height:1.65}
+.fallo{border-left:3px solid var(--carmin);background:rgba(255,59,92,.06);border-radius:0 9px 9px 0;padding:11px 13px;font-size:13px;color:var(--fallo-tx);line-height:1.6}
+.hito{display:flex;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.hito:last-child{border-bottom:0}
+.hito .f{font-family:var(--mono);font-size:10.6px;color:var(--cian);flex:0 0 84px;padding-top:2px}
+.hito .t{font-size:12.8px;color:var(--texto3);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{
+  font-family:var(--mono);font-size:10.4px;color:var(--tinta);background:var(--bg2);border:1px solid var(--line);
+  border-radius:7px;padding:5px 9px;cursor:pointer;display:flex;align-items:center;gap:7px;
+}
+.chips button:hover{border-color:var(--cian)}
+.chips .pt{width:7px;height:7px;border-radius:50%}
+.delito{font-family:var(--mono);font-size:10px;color:var(--delito-tx);border:1px dashed rgba(255,59,92,.45);border-radius:6px;padding:3px 8px}
+
+/* ---------- PIE ---------- */
+footer{
+  flex:0 0 auto;border-top:1px solid var(--line);padding:7px 18px;display:flex;gap:16px;align-items:center;
+  font-family:var(--mono);font-size:9.6px;color:var(--apagado);background:var(--bg1);flex-wrap:wrap;line-height:1.5;
+}
+footer .ley{color:var(--ambar)}
+footer .src{margin-left:auto;text-align:right}
+
+/* ---------- MÓVIL ---------- */
+.tabbar{display:none}
+@media (max-width:1060px){
+  #app[data-vista="red"] .v-red{grid-template-columns:1fr}
+  .v-red aside{display:none}
+  .mapa-wrap{position:relative;height:100%}
+  header{flex-wrap:wrap;gap:10px;padding:10px 12px}
+  .headstats{margin-left:0;order:3;width:100%;justify-content:flex-start}
+  .reloj{margin-left:auto;border:0;padding:0}
+  .tabbar{
+    display:flex;flex:0 0 auto;border-top:1px solid var(--line);background:var(--bg1);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tabbar button{
+    flex:1;background:none;border:0;color:var(--apagado);font-family:var(--mono);font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;padding:11px 0;cursor:pointer;border-top:2px solid transparent;
+  }
+  .tabbar button.on{color:var(--carmin);border-top-color:var(--carmin)}
+  footer{padding:5px 12px;font-size:8.6px}
+  footer .src, footer span:nth-child(2){display:none}
+}
+/* teléfonos */
+@media (max-width:640px){
+  body{font-size:13.5px}
+  header{padding:8px 12px 8px;gap:8px 10px;padding-top:max(8px, env(safe-area-inset-top))}
+  .logo{flex:1 1 0;min-width:0}
+  .brand{min-width:0}
+  .brand h1{font-size:23px;letter-spacing:.1em}
+  .brand p{font-size:8.6px;letter-spacing:.04em;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reloj{order:2;margin-left:0}
+  .reloj b{font-size:15px}
+  .reloj span{font-size:8px;letter-spacing:.08em}
+  .tema-btn{order:2;width:34px;height:34px}
+  .headstats{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 -12px;padding:0 12px;width:calc(100% + 24px)}
+  .headstats::-webkit-scrollbar{display:none}
+  .hs{min-width:0;flex:0 0 auto;padding:4px 9px;display:flex;align-items:baseline;gap:6px;border-radius:7px}
+  .hs b{font-size:15px;display:inline}
+  .hs span{font-size:8.4px;letter-spacing:.08em}
+  .ticker .tape{padding:4px 0}
+  .tk{font-size:10px;padding:0 18px}
+  .filtros{padding:7px 12px;gap:6px}
+  .filtros .tag{display:none}
+  .chip{font-size:10px;padding:5px 10px}
+  .map-titulo{top:8px;left:8px;font-size:8.6px;letter-spacing:.1em;padding:4px 8px;max-width:calc(100% - 64px)}
+  .map-titulo .desk{display:none}
+  .map-titulo .movil{display:inline}
+  .map-ctl{top:8px;right:8px;gap:5px}
+  .map-ctl button{width:38px;height:38px}
+  .map-leyenda{left:8px;bottom:8px;font-size:8.4px;padding:4px 8px;line-height:1.7}
+  .map-leyenda .l1,.map-leyenda .l2{padding:0 8px;margin-right:4px}
+  .map-aviso{left:8px;right:8px;bottom:40px;max-width:none;font-size:8.6px;padding:5px 8px}
+  .pane-h{padding:11px 12px 7px}
+  .p-row{padding:9px 8px}
+  .p-tx b{font-size:13.4px}
+  .p-tx span{font-size:10px}
+  .c-row{padding:11px 11px}
+  .c-org{font-size:10.2px}
+  .reloj-card{padding:11px 12px}
+  .digits{font-size:17px}
+  .rc-t b{font-size:12.6px}
+  .detalle{width:100%;border-left:0}
+  .det-h{padding:14px 84px 12px 14px;padding-top:max(14px, env(safe-area-inset-top))}
+  .det-h h2{font-size:19px}
+  .det-ava{width:52px;height:52px;top:52px;right:14px}
+  .det-x{width:38px;height:38px;top:max(10px, env(safe-area-inset-top));right:10px}
+  .det-b{padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+  .det-b p{font-size:14px}
+  .hito{flex-direction:column;gap:2px}
+  .hito .f{flex:none;padding:0}
+  .hito .t{font-size:13.6px}
+  .chips button{font-size:11px;padding:7px 10px}
+  footer{padding:5px 12px;font-size:8.2px}
+  .p3 .ava{width:36px;height:36px}
+  .p3 .in{padding-top:19px;transform-origin:50% 37px}
+  .p3 .nm{font-size:10.6px}
+  .p3 .sb{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker .tape{animation:none}
+  .pulso,.standby .blink,.b-prision{animation:none}
+  .detalle{transition:none}
+}
+/* tema: transición suave al cambiar */
+:root.cambiando-tema *{transition:background-color .25s,color .25s,border-color .25s,fill .25s,stroke .25s!important}
+
+/* =====================================================================
+   ESTADO LETÁRGICO · añadidos sobre el diseño original
+   ===================================================================== */
+.brand h1{font-size:27px;letter-spacing:.1em}
+
+/* ---------- PESTAÑAS DE PARTIDO ---------- */
+.partidos{display:flex;gap:6px;align-items:center;padding:8px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;overflow-x:auto;scrollbar-width:none;background:var(--bg1)}
+.partidos::-webkit-scrollbar{display:none}
+.partidos .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--apagado);text-transform:uppercase;flex:0 0 auto;margin-right:4px}
+.ptab{flex:0 0 auto;display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.06em;
+  color:var(--apagado);border:1px solid var(--line);border-radius:8px;padding:5px 10px 5px 8px;background:transparent;transition:all .15s;white-space:nowrap}
+.ptab i{width:10px;height:10px;border-radius:3px;background:var(--pc,var(--gris));flex:0 0 auto}
+.ptab b{font-family:var(--mono);font-weight:500;font-size:9.6px;color:var(--apagado);letter-spacing:0;border-left:1px solid var(--line);padding-left:7px}
+.ptab:hover{border-color:var(--line2);color:var(--tinta)}
+.ptab.on{color:var(--fuerte);border-color:var(--pc,var(--carmin));background:color-mix(in srgb,var(--pc,var(--carmin)) 14%,transparent);box-shadow:inset 0 -2px 0 var(--pc,var(--carmin))}
+.ptab.on b{color:var(--tinta)}
+.ptab.vacio{opacity:.5}
+.ptab.todos i{background:conic-gradient(#e30613 0 25%,#1d84ce 0 50%,#5ac035 0 75%,#6b2e68 0)}
+
+/* ---------- BARRA DE SECCIÓN + PERIODO ---------- */
+.nav{display:flex;align-items:center;gap:14px;padding:7px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;flex-wrap:wrap;background:var(--cabecera)}
+.secciones{display:flex;gap:4px}
+.sec{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--apagado);background:none;border:1px solid transparent;border-radius:8px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sec svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sec:hover{color:var(--tinta)}
+.sec.on{color:var(--fuerte);border-color:var(--line2);background:var(--bg2);box-shadow:inset 0 -2px 0 var(--carmin)}
+.periodo{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.periodo .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--apagado);text-transform:uppercase}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:10.4px;letter-spacing:.04em;color:var(--apagado);background:none;border:0;border-right:1px solid var(--line);padding:5px 9px;cursor:pointer;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--tinta)}
+.seg button.on{background:color-mix(in srgb,var(--carmin) 13%,transparent);color:var(--fuerte)}
+.selx{font-family:var(--mono);font-size:11px;color:var(--tinta);background:var(--bg0);border:1px solid var(--line);border-radius:8px;padding:5px 8px;outline:none;max-width:260px}
+.selx:focus{border-color:var(--cian)}
+.per-extra{display:flex;align-items:center;gap:6px}
+.per-extra[hidden]{display:none}
+.per-lab{font-family:var(--mono);font-size:10px;color:var(--apagado);letter-spacing:.04em}
+.per-res{font-family:var(--mono);font-size:10px;color:var(--cian);letter-spacing:.04em;white-space:nowrap}
+#app[data-vista="cm"] .filtros,#app[data-vista="el"] .filtros{display:none}
+
+/* ---------- candados: rojo = en prisión ahora · gris = pasó por prisión ---------- */
+.lock.pasado,.lk.pasado{filter:grayscale(1);opacity:.75}
+.badge-lock.pasado circle{fill:var(--gris)}
+.p3 .lock3.pasado{background:var(--gris)}
+.b-pasado{color:var(--tinta);border-color:var(--line2);background:color-mix(in srgb,var(--gris) 14%,transparent)}
+.chip[data-f="paso"] .pt{background:var(--gris);box-shadow:0 0 0 2px color-mix(in srgb,var(--carmin) 40%,transparent)}
+.lk{font-size:10px}
+
+/* ---------- RED: panel derecho y rótulos de partido ---------- */
+#lista-casos{flex:1 1 60%;min-height:120px}
+.bloque-relojes{display:flex;flex-direction:column;flex:0 1 auto;max-height:42%;min-height:0}
+.bloque-relojes[hidden]{display:none}
+.bloque-relojes .lista{flex:1 1 auto;min-height:0}
+.hub-ptag rect{stroke:none}
+.hub-ptag text{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.06em;text-anchor:middle;fill:#fff}
+.pdot{stroke:var(--nodo);stroke-width:2}
+.map-vacio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--apagado);pointer-events:none;line-height:1.8}
+.map-vacio[hidden]{display:none}
+.c-meta{display:flex;gap:6px;align-items:center;margin-top:5px;flex-wrap:wrap}
+.pmini{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--tinta);border:1px solid var(--line);border-radius:5px;padding:0 5px 0 3px;line-height:16px}
+.pmini i{width:8px;height:8px;border-radius:2px;background:var(--pc)}
+.c-yr{font-family:var(--mono);font-size:9.4px;color:var(--apagado)}
+
+/* ---------- VISTA CAUSAS ---------- */
+.cz{max-width:1500px;margin:0 auto;padding:16px 18px 40px}
+.cz-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cz-bar input[type=search]{flex:1 1 220px;max-width:360px;background:var(--bg0);border:1px solid var(--line);border-radius:8px;color:var(--tinta);font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none}
+.cz-bar input[type=search]:focus{border-color:var(--cian)}
+.cz-cuenta{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--apagado)}
+.titulo-sec{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--fuerte);display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.titulo-sec::before{content:"";width:8px;height:8px;background:var(--carmin);transform:rotate(45deg)}
+.titulo-sec small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.04em;color:var(--apagado);text-transform:none}
+.rejilla-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ccard{border:1px solid var(--line);border-radius:12px;background:var(--bg1);padding:12px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .12s,transform .12s;display:flex;flex-direction:column;gap:6px}
+.ccard:hover{border-color:var(--line2);transform:translateY(-1px)}
+.ccard .franja{position:absolute;left:0;top:0;bottom:0;width:4px;display:flex;flex-direction:column}
+.ccard .franja i{flex:1}
+.cc-top{display:flex;align-items:flex-start;gap:8px}
+.cc-top h4{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em;line-height:1.25;color:var(--fuerte)}
+.cc-top .pill{margin-top:2px}
+.cc-sub{font-family:var(--mono);font-size:10px;color:var(--apagado);line-height:1.5}
+.cc-res{font-size:12.6px;color:var(--texto2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cc-pie{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.cc-imp{font-family:var(--disp);font-weight:700;font-size:13px;color:var(--carmin)}
+.cc-tema{font-family:var(--mono);font-size:9.2px;letter-spacing:.06em;text-transform:uppercase;color:var(--cian)}
+.avas{display:flex;margin-left:auto}
+.avas .p-ava{width:24px;height:24px;margin-left:-6px;border-width:1.5px}
+.avas .p-ava b{font-size:7.5px}
+.avas .mas{font-family:var(--mono);font-size:9px;color:var(--apagado);margin-left:4px;align-self:center}
+.rejilla-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pcard{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg1);padding:9px 10px;cursor:pointer}
+.pcard:hover{border-color:var(--line2)}
+.pcard .p-ava{width:40px;height:40px}
+.vacio-msg{border:1px dashed var(--line2);border-radius:12px;padding:26px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--apagado);line-height:1.8}
+
+/* ---------- CORRUPTÓMETRO ---------- */
+.cmw{max-width:1500px;margin:0 auto;padding:16px 18px 40px}
+.cm-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.cm-ctl .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--apagado);text-transform:uppercase}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.pod{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 16%,var(--bg1)),var(--bg1) 60%);position:relative;overflow:hidden;cursor:pointer}
+.pod:hover{border-color:var(--pc)}
+.pod .pos{font-family:var(--disp);font-weight:700;font-size:44px;line-height:1;color:var(--pc);opacity:.9;position:absolute;right:16px;top:10px}
+.pod .pn{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--fuerte)}
+.pod .pl{font-family:var(--mono);font-size:10px;color:var(--apagado);margin-bottom:12px}
+.pod .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pod .cifras div{border-top:1px solid var(--line);padding-top:6px}
+.pod .cifras b{display:block;font-family:var(--disp);font-size:20px;line-height:1.1;color:var(--fuerte)}
+.pod .cifras span{font-family:var(--mono);font-size:8.8px;letter-spacing:.08em;color:var(--apagado);text-transform:uppercase}
+.pod .eur{margin-top:12px;font-family:var(--disp);font-weight:700;font-size:26px;color:var(--carmin)}
+.pod .eur small{display:block;font-family:var(--mono);font-weight:400;font-size:9.6px;letter-spacing:.06em;color:var(--apagado)}
+.pod.vacio{opacity:.45;cursor:default}
+.cm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg1);padding:14px 16px;min-width:0}
+.card.ancho{grid-column:1/-1}
+.card h3{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card h3::before{content:"";width:7px;height:7px;background:var(--carmin);transform:rotate(45deg)}
+.card .exp{font-family:var(--mono);font-size:10px;color:var(--apagado);margin-bottom:12px;line-height:1.55}
+.barra{display:grid;grid-template-columns:110px 1fr 92px;gap:10px;align-items:center;padding:4px 0;cursor:pointer;border-radius:6px}
+.barra:hover{background:var(--bg2)}
+.barra.sel{background:color-mix(in srgb,var(--pc) 12%,transparent)}
+.barra .bn{display:flex;align-items:center;gap:7px;font-family:var(--disp);font-weight:600;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .bn i{width:10px;height:10px;border-radius:3px;background:var(--pc);flex:0 0 auto}
+.barra .bt{height:16px;background:var(--bg2);border-radius:4px;overflow:hidden;position:relative}
+.barra .bt span{position:absolute;left:0;top:0;bottom:0;background:var(--pc);border-radius:4px;opacity:.85}
+.barra .bt em{position:absolute;left:0;top:0;bottom:0;background:var(--pc);opacity:.3;border-radius:4px}
+.barra .bv{font-family:var(--mono);font-size:11px;color:var(--tinta);text-align:right;white-space:nowrap}
+.mapa-calor{overflow-x:auto}
+.mapa-calor table{border-collapse:separate;border-spacing:3px;font-family:var(--mono);font-size:10px;min-width:100%}
+.mapa-calor th{font-weight:500;color:var(--apagado);text-align:left;padding:2px 6px;white-space:nowrap}
+.mapa-calor thead th{text-align:center;font-family:var(--disp);font-weight:700;font-size:10.5px;letter-spacing:.04em}
+.mapa-calor thead th i{display:block;height:3px;border-radius:2px;margin-top:3px}
+.mapa-calor td{text-align:center;border-radius:5px;padding:5px 4px;color:var(--tinta);min-width:34px;cursor:pointer}
+.mapa-calor td.cero{color:var(--line2);cursor:default}
+.mapa-calor td.lider{outline:2px solid var(--fuerte);outline-offset:-2px;font-weight:600}
+.mapa-calor th.lid{color:var(--tinta)}
+.lid-p{font-family:var(--disp);font-weight:700}
+.lista-min .fila{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.lista-min .fila:last-child{border-bottom:0}
+.lista-min .fila b{font-family:var(--disp);font-size:13.5px;letter-spacing:.03em}
+.lista-min .fila span{font-family:var(--mono);font-size:10px;color:var(--apagado)}
+.lista-min .fila .der{text-align:right}
+.lista-min .fila .der b{color:var(--carmin)}
+.legis{display:flex;flex-direction:column;gap:5px}
+.lg{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;cursor:pointer;border-radius:6px;padding:1px 0}
+.lg:hover{background:var(--bg2)}
+.lg .ln{font-family:var(--mono);font-size:10px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg .ln small{color:var(--apagado)}
+.lg .lb{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--bg2)}
+.lg .lb i{height:100%}
+.lg .lv{font-family:var(--mono);font-size:10.5px;text-align:right}
+.tabla{width:100%;border-collapse:collapse;font-size:12.4px}
+.tabla th{font-family:var(--mono);font-weight:500;font-size:9.4px;letter-spacing:.1em;text-transform:uppercase;color:var(--apagado);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line2)}
+.tabla th:first-child,.tabla td:first-child{text-align:left}
+.tabla td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:11.4px}
+.tabla td:first-child{font-family:var(--disp);font-weight:600;font-size:12.6px;letter-spacing:.03em}
+.tabla tr.sel td{background:color-mix(in srgb,var(--pc) 12%,transparent)}
+.tabla .sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pc);margin-right:7px;vertical-align:-1px}
+.metodo p,.metodo li{font-size:12.6px;color:var(--texto2);line-height:1.65}
+.metodo ul{padding-left:18px;margin:6px 0}
+.metodo b{color:var(--tinta)}
+.aviso-cm{border-left:3px solid var(--ambar);background:color-mix(in srgb,var(--ambar) 8%,transparent);border-radius:0 10px 10px 0;padding:10px 13px;font-size:12.4px;color:var(--texto2);line-height:1.6;margin-bottom:14px}
+.ficha-p{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid var(--pc);border-radius:14px;padding:12px 16px;margin-bottom:14px;background:color-mix(in srgb,var(--pc) 8%,var(--bg1))}
+.ficha-p .fp-n{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:.06em}
+.ficha-p .fp-n small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--apagado);letter-spacing:.02em}
+.ficha-p .fp-c{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.ficha-p .fp-c div b{display:block;font-family:var(--disp);font-size:20px;line-height:1.1;color:var(--fuerte)}
+.ficha-p .fp-c div span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--apagado);text-transform:uppercase}
+
+/* ---------- ELECCIONES ---------- */
+.elw{max-width:1500px;margin:0 auto;padding:16px 18px 40px}
+.el-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tl{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.tl button{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:var(--apagado);background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}
+.tl button i{width:100%;height:3px;border-radius:2px;background:var(--pc,var(--gris))}
+.tl button:hover{color:var(--tinta);border-color:var(--line2)}
+.tl button.on{color:var(--fuerte);border-color:var(--carmin);background:color-mix(in srgb,var(--carmin) 10%,var(--bg1))}
+.el-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+.el-tit{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:.04em;color:var(--fuerte);line-height:1.2}
+.el-sub{font-family:var(--mono);font-size:10.5px;color:var(--apagado);margin:4px 0 8px}
+.hemi{width:100%;max-width:620px;display:block;margin:4px auto 0}
+.hemi circle{stroke:var(--bg1);stroke-width:.6}
+.hemi circle.atenua{opacity:.18}
+.hemi .mayo{font-family:var(--mono);font-size:11px;fill:var(--apagado);text-anchor:middle}
+.hemi .tot{font-family:var(--disp);font-weight:700;font-size:28px;fill:var(--fuerte);text-anchor:middle}
+.gob{border-left:3px solid var(--pc,var(--cian));background:color-mix(in srgb,var(--pc,var(--cian)) 8%,transparent);border-radius:0 10px 10px 0;padding:10px 13px;margin-top:10px}
+.gob .k{font-family:var(--mono);font-size:9.4px;letter-spacing:.16em;color:var(--apagado);text-transform:uppercase}
+.gob p{font-size:13px;color:var(--texto2);line-height:1.6;margin-top:3px}
+.prov{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ambar);border:1px solid color-mix(in srgb,var(--ambar) 45%,transparent);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:3px}
+.evol svg{width:100%;height:auto;display:block}
+.evol .ax{stroke:var(--line);stroke-width:1}
+.evol .axt{font-family:var(--mono);font-size:10px;fill:var(--apagado)}
+.evol .ser{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.evol .ser.fino{stroke-width:1.4;opacity:.55}
+.evol .ser.grueso{stroke-width:3.4}
+.evol .pt{stroke:var(--bg1);stroke-width:1.2}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.leyenda span{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--tinta);cursor:pointer}
+.leyenda i{width:12px;height:4px;border-radius:2px;background:var(--pc)}
+.gobs{overflow-x:auto}
+.gobs table{border-collapse:separate;border-spacing:1px;font-family:var(--mono);font-size:9.6px}
+.gobs th{font-weight:500;color:var(--apagado);text-align:left;padding:0 8px 0 0;white-space:nowrap}
+.gobs thead th{text-align:center;padding:0;font-size:8.6px;writing-mode:vertical-rl;transform:rotate(180deg);height:34px}
+.gobs td{width:15px;min-width:15px;height:18px;border-radius:2px;cursor:pointer;padding:0}
+.gobs td.nada{background:var(--bg2);cursor:default}
+.gobs td.elec{box-shadow:inset 2px 0 0 var(--fuerte)}
+.gobs td.atenua{opacity:.22}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:1060px){
+  .nav{padding:7px 12px;gap:8px}
+  .secciones{display:none}
+  .periodo{margin-left:0;width:100%}
+  .partidos{padding:7px 12px}
+  .el-grid,.cm-grid{grid-template-columns:1fr}
+  .podio{grid-template-columns:1fr}
+  .tabbar button{font-size:9.4px;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 9px}
+  .tabbar button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .vista-movil{display:flex!important}
+}
+.vista-movil{display:none}
+@media (max-width:640px){
+  .brand h1{font-size:19px;letter-spacing:.06em;white-space:nowrap}
+  .reloj{display:none}
+  .partidos .tag,.periodo>.tag{display:none}
+  .ptab{font-size:11px;padding:5px 8px 5px 7px}
+  .seg button{font-size:10px;padding:5px 7px}
+  .selx{font-size:10.6px;max-width:100%}
+  .periodo{gap:6px}
+  .cz,.cmw,.elw{padding:12px 12px 30px}
+  .rejilla-c{grid-template-columns:1fr}
+  .barra{grid-template-columns:84px 1fr 78px;gap:7px}
+  .lg{grid-template-columns:96px 1fr 30px}
+  .pod .cifras b{font-size:17px}
+  .el-tit{font-size:17px}
+  .filtros{display:none}
+  #app[data-vista="casos"] .filtros{display:flex}
+}
+
+/* ---------- MODOS DE VISUALIZACIÓN (red 2D · 3D flotante · listado) ---------- */
+.modos{position:absolute;top:12px;left:14px;z-index:6;display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--vidrio2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modos button{font-family:var(--disp);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--apagado);background:none;border:0;border-right:1px solid var(--line);padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.modos button:last-child{border-right:0}
+.modos button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modos button:hover{color:var(--tinta)}
+.modos button.on{color:var(--fuerte);background:color-mix(in srgb,var(--carmin) 16%,transparent);box-shadow:inset 0 -2px 0 var(--carmin)}
+.mapa-wrap .map-titulo{top:56px}
+.mapa-wrap:not([data-modo="3d"]) #animar{display:none}
+.mapa-wrap[data-modo="lista"] #mapa,.mapa-wrap[data-modo="lista"] #mapa3d,.mapa-wrap[data-modo="lista"] .map-ctl,.mapa-wrap[data-modo="lista"] .map-leyenda,
+.mapa-wrap[data-modo="lista"] .map-titulo,.mapa-wrap[data-modo="lista"] .map-aviso,.mapa-wrap[data-modo="lista"] .map-vacio{display:none!important}
+.lista-red{display:none;position:absolute;inset:0;overflow-y:auto;padding:62px 16px 30px;z-index:4;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.mapa-wrap[data-modo="lista"] .lista-red{display:block}
+.lr-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lr-bar input[type=search]{flex:1 1 200px;max-width:340px;background:var(--bg0);border:1px solid var(--line);border-radius:8px;color:var(--tinta);font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none}
+.lr-bar input[type=search]:focus{border-color:var(--cian)}
+.lr-btn{font-family:var(--mono);font-size:10.5px;color:var(--tinta);background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.lr-btn:hover{border-color:var(--cian);color:var(--cian)}
+.lr-cuenta{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--apagado)}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--bg1);margin-bottom:8px;overflow:hidden;position:relative;transition:border-color .15s}
+.acc[open]{border-color:var(--line2);background:color-mix(in srgb,var(--bg1) 70%,var(--bg2))}
+.acc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto 16px;gap:14px;align-items:center;padding:11px 14px 11px 18px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover{background:var(--bg2)}
+.acc .franja{position:absolute;left:0;top:0;bottom:0;width:4px;display:flex;flex-direction:column}
+.acc .franja i{flex:1}
+.acc-n{min-width:0}
+.acc-n b{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--fuerte);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-n small{display:block;font-family:var(--mono);font-size:10px;color:var(--apagado);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-n .c-code{margin-right:7px}
+.acc-imp{font-family:var(--disp);font-weight:700;color:var(--carmin);font-size:13.5px;white-space:nowrap}
+.acc-num{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--apagado);white-space:nowrap}
+.acc-num .avas{margin-left:0}
+.acc .chev{color:var(--apagado);transition:transform .2s;font-size:12px}
+.acc[open] .chev{transform:rotate(90deg);color:var(--carmin)}
+.acc-b{padding:6px 18px 18px;border-top:1px dashed var(--line)}
+.acc-b h5{font-family:var(--mono);font-weight:500;font-size:9.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--apagado);margin:14px 0 7px}
+.acc-b p{font-size:13.2px;color:var(--texto2);line-height:1.65;max-width:900px}
+.acc-datos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.acc-datos div{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--bg1)}
+.acc-datos span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--apagado)}
+.acc-datos b{font-family:var(--disp);font-size:13.5px;color:var(--fuerte);letter-spacing:.02em}
+.acc-pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.acc-pers .pcard.atenua{opacity:.35}
+.acc-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acc.destello{animation:destello 1.4s ease-out}
+@keyframes destello{0%{box-shadow:0 0 0 3px var(--carmin)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:640px){
+  .modos{top:8px;left:8px}
+  .modos button{font-size:9.8px;letter-spacing:.06em;padding:7px 8px;gap:5px}
+  .modos button svg{width:13px;height:13px}
+  .mapa-wrap .map-titulo{top:48px}
+  .lista-red{padding:52px 10px 24px}
+  .acc>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;padding:10px 12px 10px 15px}
+  .acc-imp,.acc-num{display:none}
+  .acc-b{padding:4px 12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.acc.destello{animation:none}}
+
+/* ---------- aviso de la app en iPhone (solo web) ---------- */
+.aviso-app{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;
+  background:var(--vidrio);border:1px solid var(--line2);box-shadow:0 10px 30px var(--sombra);text-decoration:none;color:var(--tinta);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.aviso-app[hidden]{display:none}
+.aviso-app img{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.aviso-app span{flex:1;font-size:12.5px;color:var(--apagado);line-height:1.35}
+.aviso-app b{display:block;font-family:var(--disp);font-size:14px;color:var(--fuerte);letter-spacing:.03em}
+.aviso-app button{background:none;border:0;color:var(--apagado);font-size:14px;padding:6px;cursor:pointer}
+
+/* =====================================================================
+   ESTADO LETÁRGICO · APP PARA IPHONE
+   Misma lógica y mismos datos que la web; capa visual limpia, estilo iOS.
+   ===================================================================== */
+:root{
+  --bg0:#050507; --bg1:#141417; --bg2:#1c1c20;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
+  --tinta:#f2f2f7; --apagado:#8e8e96; --fuerte:#ffffff; --texto2:#d6d6dc; --texto3:#cfcfd6;
+  --nodo:#16161a; --vidrio:rgba(22,22,26,.92); --vidrio2:rgba(22,22,26,.78);
+  --cabecera:rgba(8,8,10,.78);
+  --fondo:radial-gradient(900px 600px at 80% -10%, rgba(228,19,43,.08), transparent 60%);
+  --rejilla:rgba(255,255,255,.03); --scan:transparent;
+  --material:rgba(20,20,24,.72);
+}
+:root[data-theme="light"]{
+  --bg0:#f2f2f7; --bg1:#ffffff; --bg2:#f7f7fa;
+  --line:rgba(60,60,67,.12); --line2:rgba(60,60,67,.22);
+  --tinta:#1c1c1e; --apagado:#6c6c72; --fuerte:#000000; --texto2:#2c2c30; --texto3:#3a3a3f;
+  --nodo:#ffffff; --vidrio:rgba(255,255,255,.94); --vidrio2:rgba(255,255,255,.82);
+  --cabecera:rgba(249,249,251,.82);
+  --fondo:radial-gradient(900px 600px at 80% -10%, rgba(228,19,43,.05), transparent 60%);
+  --rejilla:rgba(60,60,67,.05);
+  --material:rgba(255,255,255,.78);
+}
+.es-app{
+  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  /* en la app todo va en la fuente del sistema (más limpio); las cifras, con ancho fijo */
+  --mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  font-size:15px;
+}
+.es-app::after{display:none}
+.es-app button,.es-app select,.es-app a{touch-action:manipulation}
+.es-app #app{max-width:560px;margin:0 auto;position:relative;box-shadow:0 0 0 1px var(--line)}
+
+/* ---------- cabecera ---------- */
+.ap-top{flex:0 0 auto;padding:max(10px,env(safe-area-inset-top)) 16px 8px;background:var(--cabecera);
+  backdrop-filter:saturate(1.6) blur(20px);-webkit-backdrop-filter:saturate(1.6) blur(20px);border-bottom:.5px solid var(--line2);position:relative;z-index:30}
+.ap-fila{display:flex;align-items:center;gap:12px}
+.ap-marca{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.ap-logo{width:32px;height:32px;border-radius:8px;flex:0 0 auto;background:url("icono-180.png") center/cover;box-shadow:0 0 0 .5px var(--line2)}
+.ap-logo.grande{width:72px;height:72px;border-radius:17px}
+.ap-marca h1{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:.005em;line-height:1.05;color:var(--fuerte)}
+.ap-marca small{display:block;font-size:11.5px;color:var(--apagado);font-weight:500;letter-spacing:.02em}
+.es-app .tema-btn{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg2)}
+.ap-pills{display:flex;gap:8px;margin-top:10px}
+.ap-pill{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 auto;font-family:var(--sans);font-weight:600;font-size:14px;color:var(--tinta);
+  background:var(--bg2);border:0;border-radius:999px;padding:7px 12px 7px 11px;cursor:pointer}
+.ap-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.ap-pill i{width:11px;height:11px;border-radius:50%;background:var(--pc,conic-gradient(#e30613 0 25%,#1d84ce 0 50%,#5ac035 0 75%,#6b2e68 0));flex:0 0 auto}
+.ap-pill svg{width:15px;height:15px;stroke:var(--apagado);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ap-pill svg.ic{stroke:var(--tinta);stroke-width:1.8}
+.ap-pill:active{opacity:.6}
+.es-app .headstats{display:flex;flex-wrap:nowrap;gap:16px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;width:auto;order:0}
+.es-app .headstats::-webkit-scrollbar{display:none}
+.es-app .hs{border:0;background:none;padding:0;min-width:0;text-align:left;flex:0 0 auto}
+.es-app .hs b{font-family:var(--disp);font-size:17px;font-weight:700;display:inline;color:var(--fuerte)}
+.es-app .hs.alerta b{color:var(--carmin)}
+.es-app .hs span{font-family:var(--sans);font-size:12px;letter-spacing:0;text-transform:none;margin-left:4px;color:var(--apagado)}
+
+/* ---------- filtros de implicados ---------- */
+.es-app .filtros{display:flex!important;padding:8px 16px;gap:7px;border-bottom:.5px solid var(--line);background:var(--bg0);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.es-app .filtros::-webkit-scrollbar{display:none}
+.es-app #app[data-vista="cm"] .filtros,.es-app #app[data-vista="el"] .filtros{display:none!important}
+.es-app .filtros .tag{display:none}
+.es-app .chip{font-family:var(--sans);font-size:13px;letter-spacing:0;border-radius:999px;padding:5px 11px;white-space:nowrap;border:0;background:var(--bg2);color:var(--tinta)}
+.es-app .chip b{font-family:var(--sans);font-weight:600;color:var(--apagado)}
+.es-app .chip.on{background:var(--tinta);color:var(--bg0)}
+.es-app .chip.on b{color:var(--bg0);opacity:.7}
+
+/* ---------- vistas: siempre en una columna ---------- */
+.es-app #app[data-vista="red"] .v-red{grid-template-columns:1fr!important}
+.es-app .v-red aside{display:none!important}
+.es-app .mapa-wrap{height:100%}
+.es-app .map-titulo{display:none}
+.es-app .modos{left:50%;transform:translateX(-50%);top:10px;border-radius:10px;background:var(--material);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:0;box-shadow:0 2px 14px rgba(0,0,0,.18);padding:2px}
+.es-app .modos button{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;border:0;border-radius:8px;padding:6px 11px}
+.es-app .modos button svg{display:none}
+.es-app .modos button.on{background:var(--bg1);box-shadow:0 1px 4px rgba(0,0,0,.2);color:var(--fuerte)}
+.es-app .map-ctl{top:58px;right:10px}
+.es-app .map-ctl button{border-radius:50%;width:40px;height:40px;background:var(--material);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.es-app .map-leyenda{left:10px;bottom:10px;border-radius:10px;border:0;background:var(--material);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-family:var(--sans);font-size:10.5px;letter-spacing:0;text-transform:none}
+.es-app .map-aviso{border-radius:10px}
+.es-app .lista-red{padding:60px 12px 24px}
+
+/* ---------- tipografía más limpia ---------- */
+/* el título grande ya está en la cabecera: aquí solo queda el subtítulo */
+.es-app .titulo-sec{font-size:0;letter-spacing:0;text-transform:none;margin:2px 0 12px}
+.es-app .titulo-sec::before{display:none}
+.es-app .titulo-sec small{font-family:var(--sans);font-size:13px}
+.es-app .card{border:0;border-radius:16px;background:var(--bg1);padding:16px}
+.es-app .card h3{font-family:var(--disp);font-size:17px;letter-spacing:0;text-transform:none;color:var(--fuerte)}
+.es-app .card h3::before{display:none}
+.es-app .card .exp{font-family:var(--sans);font-size:12.5px}
+.es-app .ccard,.es-app .acc,.es-app .pcard,.es-app .pod{border:0;border-radius:16px}
+.es-app .ccard{background:var(--bg1)}
+.es-app .cc-top h4{font-family:var(--disp);font-size:16.5px;letter-spacing:0}
+.es-app .cc-sub,.es-app .acc-n small{font-family:var(--sans);font-size:12px}
+.es-app .cc-res{font-size:13.5px}
+.es-app .acc-n b{font-family:var(--disp);font-size:16px;letter-spacing:0}
+.es-app .acc-b h5{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.es-app .pill{font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.02em;border-radius:999px}
+.es-app .selx{font-family:var(--sans);font-size:14px;border:0;background:var(--bg2);border-radius:10px;padding:8px 10px;color:var(--tinta)}
+.es-app .seg{border:0;background:var(--bg2);border-radius:10px;padding:2px;gap:2px}
+.es-app .seg button{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;border:0;border-radius:8px;padding:6px 10px;color:var(--tinta)}
+.es-app .seg button.on{background:var(--bg1);color:var(--fuerte);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.es-app .cz-bar input[type=search],.es-app .lr-bar input[type=search]{font-family:var(--sans);font-size:15px;border:0;background:var(--bg2);border-radius:10px;padding:9px 12px;flex:1 1 100%;max-width:none}
+.es-app .lr-btn{font-family:var(--sans);font-size:13px;border:0;background:var(--bg2);border-radius:10px;padding:7px 12px}
+.es-app .cz-cuenta,.es-app .lr-cuenta{font-family:var(--sans);font-size:12px;margin-left:0;width:100%}
+.es-app .cz,.es-app .cmw,.es-app .elw{padding:14px 12px 28px}
+.es-app .rejilla-c{grid-template-columns:1fr;gap:10px}
+.es-app .aviso-cm{font-size:13px;border-radius:0 14px 14px 0}
+.es-app .barra .bn{font-family:var(--sans);font-weight:600;font-size:13px}
+.es-app .barra .bv,.es-app .lg .ln,.es-app .lg .lv{font-family:var(--sans)}
+.es-app .pod .pn{font-family:var(--disp);letter-spacing:0}
+.es-app .pod .cifras span,.es-app .pod .eur small{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:11px}
+.es-app .tl button{font-family:var(--sans);font-weight:600;border:0;background:var(--bg1);border-radius:10px}
+.es-app .tl button.on{background:var(--tinta);color:var(--bg0)}
+.es-app .el-tit{font-family:var(--disp);letter-spacing:0}
+.es-app .el-sub,.es-app .tabla td,.es-app .gob p{font-family:var(--sans)}
+.es-app .tabla th{font-family:var(--sans);letter-spacing:.02em}
+.es-app .gob .k{font-family:var(--sans);letter-spacing:.04em}
+
+/* ---------- barra de pestañas iOS ---------- */
+.es-app .tabbar{display:flex!important;flex:0 0 auto;border-top:.5px solid var(--line2);background:var(--material);
+  backdrop-filter:saturate(1.6) blur(20px);-webkit-backdrop-filter:saturate(1.6) blur(20px);padding-bottom:max(6px,env(safe-area-inset-bottom));z-index:30}
+.es-app .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;border-top:0;
+  font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:0;text-transform:none;color:var(--apagado);padding:7px 0 4px;cursor:pointer}
+.es-app .tabbar button svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.es-app .tabbar button.on{color:var(--carmin)}
+
+/* ---------- hojas inferiores ---------- */
+.hoja-velo{position:fixed;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+.hoja-velo.open{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:50%;bottom:0;width:min(560px,100%);max-height:88vh;max-height:88dvh;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  z-index:85;background:var(--bg1);border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom)}
+.hoja.open{transform:translate(-50%,0)}
+.hoja-asa,.det-asa{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:7px auto 0;flex:0 0 auto}
+.hoja-h{display:flex;align-items:center;padding:10px 16px 8px;flex:0 0 auto}
+.hoja-h h2{font-family:var(--disp);font-weight:700;font-size:20px;flex:1;color:var(--fuerte)}
+.hoja-ok{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--carmin);background:none;border:0;cursor:pointer;padding:4px 2px}
+.hoja-b{overflow-y:auto;padding:4px 16px 18px;-webkit-overflow-scrolling:touch}
+.hoja .partidos{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;background:none;overflow:visible}
+.hoja .partidos .tag{display:none}
+.hoja .ptab{font-family:var(--sans);font-weight:600;font-size:14.5px;letter-spacing:0;border:0;background:var(--bg2);border-radius:12px;padding:12px 12px;justify-content:flex-start}
+.hoja .ptab i{width:13px;height:13px;border-radius:50%}
+.hoja .ptab b{margin-left:auto;font-family:var(--sans);font-size:13px;border:0}
+.hoja .ptab.on{background:color-mix(in srgb,var(--pc,var(--carmin)) 20%,var(--bg2));box-shadow:inset 0 0 0 2px var(--pc,var(--carmin))}
+.hoja .ptab.todos{grid-column:1/-1}
+.hoja .periodo{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0;width:100%}
+.hoja .periodo>.tag{display:none}
+.hoja .periodo .seg{display:grid;grid-template-columns:repeat(5,auto)}
+.hoja .periodo .seg button{padding:8px 4px;font-size:12.5px}
+.hoja .per-extra{display:flex;gap:8px;align-items:center}
+.hoja .per-extra[hidden]{display:none}
+.hoja .per-extra .selx{flex:1;max-width:none}
+.hoja .per-lab{font-family:var(--sans);font-size:13px;color:var(--apagado)}
+.hoja #per-ref{max-width:none}
+.hoja .per-res{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--carmin)}
+.hoja-nota{font-size:12.5px;color:var(--apagado);line-height:1.5;margin-top:10px}
+.mas-reloj{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}
+.mas-reloj b{font-family:var(--mono);font-size:26px;color:var(--fuerte)}
+.mas-reloj span{font-size:12px;color:var(--apagado)}
+.mas-t{font-family:var(--sans);font-weight:600;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--apagado);margin:16px 0 6px}
+.mas-ticker{background:var(--bg2);border-radius:12px;overflow:hidden}
+.mas-ticker div{padding:10px 12px;border-bottom:.5px solid var(--line);font-size:13.5px;line-height:1.4;color:var(--tinta)}
+.mas-ticker div:last-child{border-bottom:0}
+.mas-ticker small{display:block;font-size:11px;color:var(--carmin);font-weight:600;margin-bottom:2px}
+.mas-grupo{background:var(--bg2);border-radius:12px;overflow:hidden}
+.mas-fila{display:flex;align-items:center;width:100%;padding:13px 14px;border:0;border-bottom:.5px solid var(--line);background:none;color:var(--tinta);font-family:var(--sans);font-size:15px;text-decoration:none;text-align:left;cursor:pointer}
+.mas-fila:last-child{border-bottom:0}
+.mas-fila span{margin-left:auto;color:var(--apagado);font-size:17px}
+.mas-legal{font-size:12px;color:var(--apagado);line-height:1.55;margin-top:12px}
+
+/* ---------- ficha de detalle como hoja inferior ---------- */
+.es-app .scrim{z-index:88}
+.es-app .detalle{left:50%;right:auto;top:auto;bottom:0;width:min(560px,100%);height:92vh;height:92dvh;transform:translate(-50%,104%);
+  border:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:90}
+.es-app .detalle.open{transform:translate(-50%,0)}
+.es-app .det-h{padding:6px 16px 12px;border-bottom:.5px solid var(--line)}
+.es-app .det-x{top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:0;background:var(--bg2);font-size:13px}
+.es-app .det-kicker{font-family:var(--sans);font-size:12px;letter-spacing:.02em;margin-top:8px}
+.es-app .detalle h2{font-family:var(--disp);font-size:24px;letter-spacing:0;padding-right:40px}
+.es-app .det-b h3{font-family:var(--sans);font-weight:600;font-size:12.5px;letter-spacing:.03em}
+.es-app .det-b{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+
+/* ---------- guía de instalación ---------- */
+.instala{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.instala[hidden]{display:none}
+.instala-c{width:min(420px,100%);background:var(--bg1);border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.instala-c .ap-logo{margin:0 auto 12px;display:block}
+.instala-c h2{font-family:var(--disp);font-size:21px;color:var(--fuerte);margin-bottom:12px}
+.instala-c ol{text-align:left;padding-left:22px;font-size:15px;line-height:1.6;color:var(--tinta)}
+.instala-c li{margin-bottom:6px}
+.instala-c li svg{width:18px;height:18px;stroke:#0a84ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.instala-ok{margin-top:14px;width:100%;font-family:var(--sans);font-weight:600;font-size:16px;color:#fff;background:var(--carmin);border:0;border-radius:12px;padding:12px}
+
+/* app instalada: sin márgenes de escritorio */
+@media (display-mode: standalone){.es-app #app{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.hoja,.es-app .detalle{transition:none}}
+</style>
+</head>
+<body class="es-app">
+<div id="app" data-vista="red">
+
+<div class="ap-top">
+  <div class="ap-fila">
+    <div class="ap-marca"><span class="ap-logo" aria-hidden="true"></span><div><h1 id="ap-titulo">Red</h1><small>Estado Letárgico</small></div></div>
+  <button class="tema-btn" id="tema" type="button" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+    <svg class="luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </button>
+  </div>
+  <div class="ap-pills">
+    <button class="ap-pill" id="ap-partido" type="button"><i></i><span>Todos</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="ap-pill" id="ap-periodo" type="button"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>1977–hoy</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div class="headstats" id="headstats"></div>
+</div>
+
+<div class="filtros" id="filtros">
+  <span class="tag">Implicados</span>
+  <button class="chip on" data-f="todos"><span class="pt" style="background:var(--cian)"></span>Todos <b id="n-todos"></b></button>
+  <button class="chip" data-f="condenado"><span class="pt"></span>Condenados <b id="n-condenado"></b></button>
+  <button class="chip" data-f="prision"><span class="pt"></span>En prisión <b id="n-prision"></b></button>
+  <button class="chip" data-f="paso"><span class="pt"></span>Han pasado por prisión <b id="n-paso"></b></button>
+  <button class="chip" data-f="juicio"><span class="pt"></span>A la espera de juicio <b id="n-juicio"></b></button>
+  <button class="chip" data-f="investigado"><span class="pt"></span>Investigados <b id="n-investigado"></b></button>
+  <button class="chip" data-f="libre"><span class="pt"></span>Absueltos o archivados <b id="n-libre"></b></button>
+  <button class="chip" data-f="contexto"><span class="pt"></span>Contexto <b id="n-contexto"></b></button>
+</div>
+
+<main id="main">
+
+  <!-- ================= RED ================= -->
+  <section class="vista v-red">
+    <aside class="izq">
+      <div class="pane-h">Implicados <small id="cuenta-gente"></small></div>
+      <div class="buscar"><input id="buscador" type="search" placeholder="Buscar persona…" autocomplete="off"></div>
+      <div class="lista" id="lista-gente"></div>
+    </aside>
+
+    <section class="mapa-wrap" id="mapa-wrap" data-modo="2d">
+      <div class="modos" id="modos" role="tablist" aria-label="Tipo de visualización">
+        <button data-m="2d" class="on" role="tab"><svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7h10M6.5 9l4.3 7.2M17.5 9l-4.3 7.2"/></svg>Red 2D</button>
+        <button data-m="3d" role="tab"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D flotante</button>
+        <button data-m="lista" role="tab"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 5l1.5 1-1.5 1M3.5 11l1.5 1-1.5 1M3.5 17l1.5 1-1.5 1"/></svg>Listado</button>
+      </div>
+      <div class="map-titulo" id="map-titulo"><span class="desk">Red de conexiones · arrastra para mover · rueda para zoom</span><span class="movil">Red · arrastra · pellizca para zoom</span></div>
+      <div id="mapa3d" hidden></div>
+      <svg id="mapa" viewBox="0 0 1700 1160" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Red de conexiones"></svg>
+      <div class="lista-red" id="lista-red"></div>
+      <div class="map-vacio" id="map-vacio" hidden>No hay causas de este partido en el periodo elegido.<br>Prueba con otro periodo o con «Todos».</div>
+      <div class="map-ctl">
+        <button id="animar" title="Pausar el movimiento" aria-pressed="true">⏸</button>
+        <button id="z-mas" title="Acercar">+</button>
+        <button id="z-menos" title="Alejar">−</button>
+        <button id="z-reset" title="Vista general">⤾</button>
+      </div>
+      <div class="map-leyenda">
+        <span class="l1"></span>vínculo con la causa &nbsp;&nbsp; <span class="l2"></span>relación personal / orgánica &nbsp;&nbsp; <span class="lk">🔒</span> en prisión &nbsp; <span class="lk pasado">🔒</span> pasó por prisión
+      </div>
+      <div class="map-aviso" id="aviso-fotos" hidden>⚠ Retratos no cargados: sin acceso a la API de Wikipedia (vista aislada o sin conexión). En la web publicada o abriendo el archivo con internet aparecerán solos.</div>
+    </section>
+
+    <aside class="dcha">
+      <div class="pane-h">Causas <small id="cuenta-casos"></small></div>
+      <div class="lista" id="lista-casos"></div>
+      <div id="bloque-relojes" class="bloque-relojes">
+        <div class="pane-h" style="border-top:1px solid var(--line)">Señalamientos · relojes</div>
+        <div class="lista" id="lista-relojes"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================= CAUSAS ================= -->
+  <section class="vista v-casos">
+    <div class="cz">
+      <div class="cz-bar">
+        <div class="seg" id="cz-modo"><button data-m="causas" class="on">Causas</button><button data-m="gente">Implicados</button></div>
+        <input type="search" id="cz-q" placeholder="Buscar causa, persona, lugar, delito o año (2010-2012)…" autocomplete="off">
+        <select class="selx" id="cz-estado" aria-label="Estado judicial">
+          <option value="todos">Cualquier estado</option>
+          <option value="cond">Con condena</option>
+          <option value="pend">Pendientes (instrucción o juicio)</option>
+          <option value="sin">Sin condena (absolución, archivo…)</option>
+        </select>
+        <select class="selx" id="cz-tema" aria-label="Temática"></select>
+        <select class="selx" id="cz-amb" aria-label="Ámbito">
+          <option value="todos">Todos los ámbitos</option>
+          <option value="estatal">Estatal</option>
+          <option value="autonomico">Autonómico</option>
+          <option value="local">Local</option>
+          <option value="partido">Partido</option>
+        </select>
+        <select class="selx" id="cz-orden" aria-label="Orden">
+          <option value="reciente">Más recientes primero</option>
+          <option value="antiguo">Más antiguas primero</option>
+          <option value="importe">Mayor importe</option>
+          <option value="nombre">Por nombre</option>
+        </select>
+        <span class="cz-cuenta" id="cz-cuenta"></span>
+      </div>
+      <div id="cz-cuerpo"></div>
+    </div>
+  </section>
+
+  <!-- ================= CORRUPTÓMETRO ================= -->
+  <section class="vista v-cm"><div class="cmw" id="cm"></div></section>
+
+  <!-- ================= ELECCIONES ================= -->
+  <section class="vista v-el"><div class="elw" id="el"></div></section>
+
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-v="red" class="on"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l10 0M6.5 8l4.3 8.2M17.6 9l-4.4 7.4"/></svg>Red</button>
+  <button data-v="casos"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>Causas</button>
+  <button data-v="cm"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-6"/></svg>Corruptómetro</button>
+  <button data-v="el"><svg viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M8 18a4 4 0 0 1 8 0"/></svg>Elecciones</button>
+  <button id="ap-mas" type="button"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>Más</button>
+</nav>
+</div>
+
+<!-- hojas inferiores -->
+<div class="hoja-velo" id="hoja-velo"></div>
+<section class="hoja" id="hoja-partido" aria-label="Elegir partido">
+  <div class="hoja-asa"></div>
+  <div class="hoja-h"><h2>Partido</h2><button class="hoja-ok" type="button">Listo</button></div>
+  <div class="hoja-b"><nav class="partidos" id="partidos" aria-label="Partidos"></nav></div>
+</section>
+<section class="hoja" id="hoja-periodo" aria-label="Elegir periodo">
+  <div class="hoja-asa"></div>
+  <div class="hoja-h"><h2>Periodo</h2><button class="hoja-ok" type="button">Listo</button></div>
+  <div class="hoja-b">
+  <div class="periodo" id="periodo">
+    <span class="tag">Periodo</span>
+    <div class="seg" id="per-modo">
+      <button data-m="todo" class="on">Todo</button>
+      <button data-m="anio">Año</button>
+      <button data-m="rango">Rango</button>
+      <button data-m="pres">Presidente</button>
+      <button data-m="leg">Legislatura</button>
+    </div>
+    <span class="per-extra" id="pe-anio" hidden><select class="selx" id="per-anio" aria-label="Año"></select></span>
+    <span class="per-extra" id="pe-rango" hidden><label class="per-lab" for="per-a">Desde</label><select class="selx" id="per-a" aria-label="Desde"></select><label class="per-lab" for="per-b">hasta</label><select class="selx" id="per-b" aria-label="Hasta"></select></span>
+    <span class="per-extra" id="pe-pres" hidden><select class="selx" id="per-pres" aria-label="Presidente del Gobierno"></select></span>
+    <span class="per-extra" id="pe-leg" hidden><select class="selx" id="per-leg" aria-label="Legislatura"></select></span>
+    <select class="selx" id="per-ref" aria-label="Fecha de referencia" title="Qué fecha de cada causa se compara con el periodo">
+      <option value="hechos">por años de los hechos</option>
+      <option value="destape">por año de destape</option>
+      <option value="sentencia">por año de sentencia</option>
+    </select>
+    <span class="per-res" id="per-res"></span>
+  </div>
+    <p class="hoja-nota" id="hoja-periodo-nota"></p>
+  </div>
+</section>
+<section class="hoja" id="hoja-mas" aria-label="Más">
+  <div class="hoja-asa"></div>
+  <div class="hoja-h"><h2>Estado Letárgico</h2><button class="hoja-ok" type="button">Cerrar</button></div>
+  <div class="hoja-b">
+    <div class="mas-reloj"><b id="hora">--:--:--</b><span id="fecha">MADRID</span></div>
+    <h3 class="mas-t">Última hora</h3>
+    <div class="mas-ticker" id="mas-ticker"></div>
+    <div class="ticker" hidden><div class="tape" id="tape"></div></div>
+    <h3 class="mas-t">Sobre la app</h3>
+    <div class="mas-grupo">
+      <a class="mas-fila" href="index.html" target="_blank" rel="noopener">Abrir la web completa<span>›</span></a>
+      <button class="mas-fila" id="mas-instalar" type="button">Cómo instalarla en el iPhone<span>›</span></button>
+      <button class="mas-fila" id="mas-actualizar" type="button">Buscar datos nuevos<span>↻</span></button>
+    </div>
+    <p class="mas-legal">⚖ Presunción de inocencia: toda persona no condenada por sentencia firme es inocente. Las condenas recurribles no son firmes.</p>
+    <p class="mas-legal" id="stamp">Datos verificados: —</p>
+    <p class="mas-legal">Fuentes: resoluciones judiciales (CGPJ / Poder Judicial), informes UCO, Tribunal de Cuentas, hemeroteca y Wikipedia; resultados electorales de Wikipedia y del escrutinio oficial. Fotografías: Wikipedia / Wikimedia Commons (licencias CC). Sitio informativo no oficial, sin afiliación con ningún partido.</p>
+  </div>
+</section>
+
+<!-- guía de instalación (solo en Safari, fuera de la app instalada) -->
+<div class="instala" id="instala" hidden>
+  <div class="instala-c">
+    <span class="ap-logo grande" aria-hidden="true"></span>
+    <h2>Instala Estado Letárgico</h2>
+    <ol>
+      <li>Pulsa <b>Compartir</b> <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/></svg> en la barra de Safari.</li>
+      <li>Elige <b>«Añadir a pantalla de inicio»</b>.</li>
+      <li>Pulsa <b>Añadir</b>. Aparecerá el icono junto a tus apps.</li>
+    </ol>
+    <button class="instala-ok" id="instala-ok" type="button">Entendido</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="detalle" id="detalle" role="dialog" aria-modal="true" aria-labelledby="det-titulo">
+  <div class="det-h"><div class="det-asa"></div>
+    <button class="det-x" id="det-x" aria-label="Cerrar">✕</button>
+    <div class="det-ava" id="det-ava" hidden></div>
+    <div class="det-kicker" id="det-kicker"></div>
+    <h2 id="det-titulo"></h2>
+    <div class="rolx" id="det-rol"></div>
+    <div class="det-badges" id="det-badges"></div>
+  </div>
+  <div class="det-b" id="det-cuerpo"></div>
+</section>
+
+<script src="datos.js"></script>
+<script src="historico.js"></script>
+<script src="elecciones.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   ESTADO LETÁRGICO
+   Datos: datos.js (window.PRESOE_DATOS · causas 2018-hoy, mantenidas a diario
+   por el robot), historico.js (window.EL_HIST · causas de todos los partidos
+   desde 1977) y elecciones.js (window.EL_ELEC · generales y autonómicas).
+   ===================================================================== */
+const D=window.PRESOE_DATOS,H=window.EL_HIST,E=window.EL_ELEC;
+if(!D||!H||!E){
+  document.body.innerHTML="<div style=\"font-family:monospace;color:#ff3b5c;padding:40px;line-height:1.8\">ERROR: faltan archivos de datos junto a este HTML.<br>"
+    +(D?"":"· datos.js<br>")+(H?"":"· historico.js<br>")+(E?"":"· elecciones.js<br>")+"</div>";
+  throw new Error("datos ausentes");
+}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const HOY=new Date(),ANIO=HOY.getFullYear();
+const anioDe=f=>f?+String(f).slice(0,4):ANIO;
+const fmtN=n=>Number(n).toLocaleString("es-ES");
+function fmtE(e){
+  if(e==null||!isFinite(e)||e<=0)return "—";
+  if(e>=1e9)return (e/1e9).toLocaleString("es-ES",{maximumFractionDigits:1})+" mil M€";
+  if(e>=1e7)return Math.round(e/1e6).toLocaleString("es-ES")+" M€";
+  if(e>=1e6)return (e/1e6).toLocaleString("es-ES",{maximumFractionDigits:1})+" M€";
+  if(e>=1e3)return Math.round(e/1e3).toLocaleString("es-ES")+" mil €";
+  return Math.round(e)+" €";
+}
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fechaLarga=f=>{const [y,m,d]=f.split("-").map(Number);return `${d} de ${MESES[m-1]} de ${y}`;};
+
+/* ---------- partidos ---------- */
+const PARTIDOS=H.partidos;
+const PART=Object.fromEntries(PARTIDOS.map(p=>[p.id,p]));
+const colP=id=>(PART[id]&&PART[id].col)||"#7d8799";
+const sigP=id=>(PART[id]&&PART[id].s)||id;
+/* orden ideológico aproximado (izquierda → derecha) para hemiciclos */
+const ORDEN_IDEO=["bildu","erc","bng","podemos","sumar","iu","compromis","psoe","otros","pnv","cc","junts","pa","gil","um","par","cs","upyd","ucd","pp","upn","vox"];
+/* afiliación de las personas de datos.js con cargo orgánico conocido */
+const PARTIDO_PERSONA={sanchez:"psoe",abalos:"psoe",cerdan:"psoe",gallardo:"psoe",titoberni:"psoe",zapatero:"psoe",leire:"psoe"};
+/* personas de datos.js que estuvieron en prisión provisional y ya han salido
+   (datos.js solo marca quién está en prisión ahora) */
+const PASO_PRISION={cerdan:"Estuvo en prisión provisional en Soto del Real de junio a noviembre de 2025.",
+  aldama:"Estuvo en prisión provisional por el caso hidrocarburos en otoño de 2024."};
+
+/* ---------- estados ---------- */
+const ST={
+  cond:  {t:"Condena firme",corto:"CONDENA FIRME",c:"var(--carmin)",cls:"f-sent",g:"cond"},
+  condnf:{t:"Condena no firme",corto:"CONDENA NO FIRME",c:"var(--carmin)",cls:"f-sent",g:"cond"},
+  parc:  {t:"Condenas parciales",corto:"CONDENAS PARCIALES",c:"var(--parc)",cls:"f-parc",g:"cond"},
+  juicio:{t:"Pendiente de juicio o sentencia",corto:"A JUICIO",c:"var(--naranja)",cls:"f-juicio",g:"pend"},
+  inst:  {t:"En instrucción",corto:"INSTRUCCIÓN",c:"var(--ambar)",cls:"f-inst",g:"pend"},
+  abs:   {t:"Absolución",corto:"ABSOLUCIÓN",c:"var(--verde)",cls:"f-abs",g:"sin"},
+  arch:  {t:"Archivado o sobreseído",corto:"ARCHIVADO",c:"var(--gris)",cls:"f-arch",g:"sin"},
+  presc: {t:"Prescrito",corto:"PRESCRITO",c:"var(--gris)",cls:"f-arch",g:"sin"},
+  anul:  {t:"Anulado",corto:"ANULADO",c:"var(--gris)",cls:"f-arch",g:"sin"},
+  sanc:  {t:"Sanción administrativa",corto:"SANCIÓN ADM.",c:"var(--cian)",cls:"f-sanc",g:"sin"}
+};
+const VAR_ST={cond:"--carmin",condnf:"--carmin",parc:"--parc",juicio:"--naranja",inst:"--ambar",abs:"--verde",arch:"--gris",presc:"--gris",anul:"--gris",sanc:"--cian"};
+const conCondena=c=>ST[c.st]&&ST[c.st].g==="cond";
+const COLOR={condenado:"var(--carmin)",juicio:"var(--naranja)",investigado:"var(--ambar)",contexto:"var(--gris)",absuelto:"var(--verde)",archivado:"var(--gris)"};
+const ESTADO_TXT={condenado:"Condenado",juicio:"A la espera de juicio",investigado:"Investigado",contexto:"Sin causa",absuelto:"Absuelto",archivado:"Causa archivada"};
+const EST_CORTO={condenado:"cond.",juicio:"a juicio",investigado:"invest.",contexto:"—",absuelto:"absuelto",archivado:"archivado"};
+const FASE_META={
+  sent:{txt:"SENTENCIADO",cls:"f-sent",col:"var(--carmin)"},
+  juicio:{txt:"A JUICIO",cls:"f-juicio",col:"var(--naranja)"},
+  inst:{txt:"INSTRUCCIÓN",cls:"f-inst",col:"var(--ambar)"},
+  parc:{txt:"PARCIAL",cls:"f-parc",col:"var(--parc)"}
+};
+const TEMAS=H.temas;
+const AMBITO={estatal:"Estatal",autonomico:"Autonómico",local:"Local",partido:"Partido"};
+/* los ministerios cambian de nombre: se agrupan por linaje */
+const MIN_GRUPO={"Obras Públicas / Fomento":"Obras Públicas · Fomento · Transportes","Fomento":"Obras Públicas · Fomento · Transportes","Transportes":"Obras Públicas · Fomento · Transportes","Hacienda":"Hacienda (y SEPI)","Hacienda (SEPI)":"Hacienda (y SEPI)"};
+const grupoMin=m=>m?(MIN_GRUPO[m]||m):null;
+
+/* =====================================================================
+   UNIFICACIÓN DE DATOS
+   ===================================================================== */
+const KX=H.k_extra||{};
+function stDeFase(c,kx){
+  if(c.fase==="sent")return (kx.st==="cond"||kx.st==="condnf")?kx.st:"condnf";
+  if(c.fase==="parc")return "parc";
+  if(c.fase==="juicio")return "juicio";
+  return "inst";
+}
+/* rótulos cortos para el mapa cuando el nombre completo no cabe */
+const CORTO={votos2023:"COMPRA DE VOTOS 2023",mascarillasmadrid:"MASCARILLAS MADRID",fondosreservados:"FONDOS RESERVADOS",marey:"SECUESTRO DE MAREY",
+  cursosformacion:"CURSOS DE FORMACIÓN",financiacionpodemos:"FINANCIACIÓN EXTERIOR",voxtcu:"DONACIONES A VOX",voxmbh:"PRÉSTAMO HÚNGARO",
+  voxbestard:"COCHES OFICIALES",colau:"SUBVENCIONES BCN",castellano:"BRIGADAS FORESTALES",campusjusticia:"CAMPUS DE LA JUSTICIA",
+  ratopatrimonio:"PATRIMONIO DE RATO",tarjetas:"TARJETAS BLACK",bankia:"SALIDA A BOLSA BANKIA",barcenas:"PAPELES DE BÁRCENAS",
+  mineria:"MINERÍA CYL",auditorio:"AUDITORIO LUMBRERAS",avalmadrid:"AVALMADRID",cajanavarra:"DIETAS CAJA NAVARRA",proces:"MALVERSACIÓN 1-O",
+  pacheco:"ASESORES DE JEREZ",borras:"LAURA BORRÀS",trespct:"EL 3 %",bitel:"BITEL Y SCALA",soller:"TÚNEL DE SÓLLER",bancacatalana:"BANCA CATALANA",
+  guerra:"JUAN GUERRA",candomenge:"CAN DOMENGE",teresitas:"LAS TERESITAS",demiguel:"DE MIGUEL",montoro:"MONTORO",atletico:"ATLÉTICO-MARBELLA"};
+function nombreCorto(n){
+  let s=n.replace(/^(Casos?|Operación)\s+/i,"").replace(/\s*\([^)]*\)/g,"").trim().toUpperCase();
+  if(s.length>20){const cut=s.slice(0,19);s=cut.slice(0,cut.lastIndexOf(" ")>8?cut.lastIndexOf(" "):19)+"…";}
+  return s;
+}
+/* «LEIRE DÍEZ» → «Leire Díez» (los nombres de datos.js vienen en mayúsculas) */
+const tituloCaso=s=>String(s).toLowerCase().replace(/(^|[\s·\-(«])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|El|Y|E|En|A)\b/g,(w,_,i)=>i?w.toLowerCase():w);
+const iniciales=n=>n.replace(/\b(de|del|la|los|las|y|i)\b/gi," ").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+
+const CASOS=[];
+D.casos.forEach(c=>{
+  const kx=KX[c.id]||{};
+  CASOS.push({id:c.id,code:c.code,n:c.alias?`${tituloCaso(c.nombre)} · ${c.alias}`:tituloCaso(c.nombre),
+    corto:c.nombre,alias:c.alias||"",p:kx.p||["psoe"],amb:kx.amb||"estatal",t:kx.t||"España",d0:kx.d0||2018,d1:kx.d1||ANIO,
+    y:kx.y||null,ys:kx.ys||null,st:stDeFase(c,kx),tema:kx.tema||"otr",del_:c.delitos||[],res:c.resumen||"",w:null,
+    imp:kx.imp??null,impT:kx.impT||null,min:kx.min||null,ncond:null,pers:[],cur:c});
+});
+H.casos.forEach(c=>{
+  CASOS.push({...c,code:`${sigP(c.p[0])} · ${c.y||c.d0}`,corto:CORTO[c.id]||nombreCorto(c.n),pers:[...(c.pers||[])],cur:null});
+});
+const casoPorId=Object.fromEntries(CASOS.map(c=>[c.id,c]));
+
+const GENTE=[],porId={};
+D.gente.forEach(p=>{
+  const paso=!p.prision&&PASO_PRISION[p.id];
+  const o={id:p.id,nombre:p.nombre,ini:p.ini,st:p.estado,prision:!!p.prision||!!paso,actual:!!p.prision,notaPrision:paso||"",rol:p.rol||"",res:p.resumen||"",
+    fallo:p.fallo||null,casos:[...(p.casos||[])],w:(D.fotos_wiki||{})[p.id]||null,p:PARTIDO_PERSONA[p.id]||null,x:p.x,y:p.y,cur:true};
+  GENTE.push(o);porId[o.id]=o;
+});
+H.personas.forEach(p=>{
+  if(porId[p.id]){p.casos.forEach(c=>{if(!porId[p.id].casos.includes(c))porId[p.id].casos.push(c)});return;}
+  const o={id:p.id,nombre:p.nombre,ini:iniciales(p.nombre),st:p.st,prision:!!p.pr,actual:false,rol:p.cargo||"",res:p.nota||"",
+    fallo:null,casos:[...p.casos],w:p.w||null,p:p.p&&p.p!=="otros"?p.p:null,cur:false};
+  GENTE.push(o);porId[o.id]=o;
+});
+CASOS.forEach(c=>{if(c.cur)c.pers=GENTE.filter(p=>p.casos.includes(c.id)).map(p=>p.id);});
+CASOS.forEach(c=>{c.pers=c.pers.filter(id=>porId[id]);});
+const RELACIONES=(D.relaciones||[]).filter(r=>porId[r.a]&&porId[r.b]);
+const PRESIDENTES=H.presidentes,LEGIS=H.legislaturas;
+const presPorId=Object.fromEntries(PRESIDENTES.map(p=>[p.id,p]));
+const legPorId=Object.fromEntries(LEGIS.map(l=>[l.id,l]));
+
+/* =====================================================================
+   ESTADO DE LA INTERFAZ Y FILTROS
+   ===================================================================== */
+const S={vista:"red",partido:"todos",modo:"todo",anio:ANIO,a:1977,b:ANIO,pres:"sanchez",leg:LEGIS[LEGIS.length-1].id,ref:"hechos",estado:"todos"};
+function rango(){
+  switch(S.modo){
+    case "anio":return [S.anio,S.anio];
+    case "rango":return [Math.min(S.a,S.b),Math.max(S.a,S.b)];
+    case "pres":{const p=presPorId[S.pres];return [anioDe(p.desde),anioDe(p.hasta)];}
+    case "leg":{const l=legPorId[S.leg];return [anioDe(l.desde),anioDe(l.hasta)];}
+    default:return [1970,ANIO];
+  }
+}
+function enPeriodo(c){
+  if(S.modo==="todo")return true;
+  const [A,B]=rango();let a,b;
+  if(S.ref==="destape"){a=b=c.y;}
+  else if(S.ref==="sentencia"){a=b=c.ys;}
+  else {a=c.d0;b=c.d1||c.d0;}
+  if(a==null)return false;
+  return a<=B&&b>=A;
+}
+const enPartido=(c,pid=S.partido)=>pid==="todos"||c.p.includes(pid);
+/* el buscador entiende años: «2010», «2010-2012», «2010 a 2012» */
+function aniosDeBusqueda(q){
+  const m=String(q||"").trim().match(/^((?:19|20)\d{2})(?:\s*(?:-|–|—|a|al|hasta)\s*((?:19|20)\d{2}))?$/i);
+  if(!m)return null;const a=+m[1],b=m[2]?+m[2]:a;return [Math.min(a,b),Math.max(a,b)];
+}
+function casaBusqueda(c,qOriginal){
+  const r=aniosDeBusqueda(qOriginal);
+  if(r){const [A,B]=r;return (c.d0<=B&&(c.d1||c.d0)>=A)||(c.y>=A&&c.y<=B)||(c.ys>=A&&c.ys<=B);}
+  const q=norm(qOriginal);
+  return norm([c.n,c.alias,c.t,c.res,(c.del_||[]).join(" "),c.pers.map(id=>porId[id]?porId[id].nombre:"").join(" ")].join(" ")).includes(q);
+}
+let VIS={casos:[],gente:[],cset:new Set(),pset:new Set()};
+function calculaVisibles(){
+  const casos=CASOS.filter(c=>enPartido(c)&&enPeriodo(c));
+  const cset=new Set(casos.map(c=>c.id));
+  const gente=GENTE.filter(p=>p.casos.some(id=>cset.has(id)));
+  const pset=new Set(gente.map(p=>p.id));
+  /* personas de contexto sin causa propia (p. ej. Pedro Sánchez) unidas por una relación */
+  RELACIONES.forEach(r=>[[r.a,r.b],[r.b,r.a]].forEach(([x,o])=>{
+    const p=porId[x];if(p&&!pset.has(x)&&!p.casos.length&&pset.has(o)){pset.add(x);gente.push(p);}
+  }));
+  VIS={casos,gente,cset,pset};
+}
+const textoPeriodo=()=>{
+  const [A,B]=rango();
+  switch(S.modo){
+    case "anio":return String(A);
+    case "rango":return `${A}–${B}`;
+    case "pres":{const p=presPorId[S.pres];return `${p.n} (${anioDe(p.desde)}–${p.hasta?anioDe(p.hasta):"hoy"})`;}
+    case "leg":{const l=legPorId[S.leg];return `${l.n} (${anioDe(l.desde)}–${l.hasta?anioDe(l.hasta):"hoy"})`;}
+    default:return "1977–hoy";
+  }
+};
+
+/* ---------- reloj de cabecera (hora de Madrid) ---------- */
+(function(){
+  const fh=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  const fd=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+  const tic=()=>{const d=new Date();$("#hora").textContent=fh.format(d);$("#fecha").textContent="MADRID · "+fd.format(d).toUpperCase().replace(/\./g,"");};
+  tic();setInterval(tic,1000);
+})();
+
+/* ---------- ticker ---------- */
+(function(){
+  const html=(D.ticker||[]).map(([d,t])=>`<span class="tk"><span class="d">▮ ${esc(d)}</span><b>${esc(t)}</b></span>`).join("");
+  $("#tape").innerHTML=html+html;
+})();
+
+/* ---------- cabecera: cifras del filtro activo ---------- */
+function pintaCabecera(){
+  const cs=VIS.casos,g=VIS.gente;
+  const cond=g.filter(p=>p.st==="condenado").length;
+  const presos=g.filter(p=>p.prision&&p.actual).length;
+  const conC=cs.filter(conCondena).length;
+  const eur=cs.filter(conCondena).reduce((s,c)=>s+(c.imp||0),0);
+  $("#headstats").innerHTML=
+    `<div class="hs"><b>${cs.length}</b><span>causas</span></div>`+
+    `<div class="hs alerta"><b>${conC}</b><span>con condena</span></div>`+
+    `<div class="hs"><b>${g.length}</b><span>implicados</span></div>`+
+    `<div class="hs alerta"><b>${cond}</b><span>condenados</span></div>`+
+    (presos?`<div class="hs alerta"><b>${presos}</b><span>en prisión</span></div>`:"")+
+    `<div class="hs"><b>${fmtE(eur)}</b><span>en condenas</span></div>`;
+}
+
+/* ---------- pestañas de partido ---------- */
+function pintaPartidos(){
+  const cuenta=pid=>CASOS.filter(c=>enPartido(c,pid)&&enPeriodo(c)).length;
+  let h=`<span class="tag">Partido</span><button class="ptab todos${S.partido==="todos"?" on":""}" data-p="todos"><i></i>Todos<b>${cuenta("todos")}</b></button>`;
+  PARTIDOS.forEach(p=>{
+    const n=cuenta(p.id);
+    h+=`<button class="ptab${S.partido===p.id?" on":""}${n?"":" vacio"}" data-p="${p.id}" style="--pc:${p.col}" title="${esc(p.n)}${p.nota?" · "+esc(p.nota):""}"><i></i>${esc(p.s)}<b>${n}</b></button>`;
+  });
+  const cont=$("#partidos");const sl=cont.scrollLeft;cont.innerHTML=h;cont.scrollLeft=sl;
+  cont.querySelectorAll(".ptab").forEach(b=>b.onclick=()=>{S.partido=b.dataset.p;actualiza();});
+}
+
+/* ---------- selector de periodo ---------- */
+(function(){
+  const anios=[];for(let y=ANIO;y>=1977;y--)anios.push(y);
+  const ops=(arr,sel)=>arr.map(([v,t])=>`<option value="${v}"${String(v)===String(sel)?" selected":""}>${esc(t)}</option>`).join("");
+  $("#per-anio").innerHTML=ops(anios.map(y=>[y,y]),S.anio);
+  $("#per-a").innerHTML=ops([...anios].reverse().map(y=>[y,y]),S.a);
+  $("#per-b").innerHTML=ops(anios.map(y=>[y,y]),S.b);
+  $("#per-pres").innerHTML=ops([...PRESIDENTES].reverse().map(p=>[p.id,`${p.n} (${anioDe(p.desde)}–${p.hasta?anioDe(p.hasta):"hoy"}) · ${sigP(p.p)}`]),S.pres);
+  $("#per-leg").innerHTML=ops([...LEGIS].reverse().map(l=>[l.id,`${l.n} (${anioDe(l.desde)}–${l.hasta?anioDe(l.hasta):"hoy"})`]),S.leg);
+  $("#cz-tema").innerHTML=`<option value="todos">Todas las temáticas</option>`+Object.entries(TEMAS).map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join("");
+  $$("#per-modo button").forEach(b=>b.onclick=()=>{S.modo=b.dataset.m;actualiza();});
+  $("#per-anio").onchange=e=>{S.anio=+e.target.value;actualiza();};
+  /* si «desde» queda después de «hasta», se intercambian para que el rango siempre se lea bien */
+  const ordenaRango=()=>{if(S.a>S.b){[S.a,S.b]=[S.b,S.a];$("#per-a").value=S.a;$("#per-b").value=S.b;}};
+  $("#per-a").onchange=e=>{S.a=+e.target.value;ordenaRango();actualiza();};
+  $("#per-b").onchange=e=>{S.b=+e.target.value;ordenaRango();actualiza();};
+  $("#per-pres").onchange=e=>{S.pres=e.target.value;actualiza();};
+  $("#per-leg").onchange=e=>{S.leg=e.target.value;actualiza();};
+  $("#per-ref").onchange=e=>{S.ref=e.target.value;actualiza();};
+})();
+function pintaPeriodo(){
+  $$("#per-modo button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.modo));
+  ["anio","rango","pres","leg"].forEach(m=>$("#pe-"+m).hidden=S.modo!==m);
+  $("#per-ref").hidden=S.modo==="todo";
+  $("#per-res").textContent=S.modo==="todo"?"":`· ${VIS.casos.length} causas`;
+  $("#per-res").title=S.ref==="hechos"?"Entran las causas cuyos hechos coinciden con el periodo en algún año":S.ref==="destape"?"Entran las causas que se destaparon en el periodo":"Entran las causas sentenciadas en el periodo";
+}
+
+/* =====================================================================
+   RED · listas laterales
+   ===================================================================== */
+let seleccion=null;
+function pasaFiltro(p){
+  if(S.estado==="todos")return true;
+  if(S.estado==="prision")return p.prision&&p.actual;
+  if(S.estado==="paso")return p.prision;
+  if(S.estado==="libre")return p.st==="absuelto"||p.st==="archivado";
+  return p.st===S.estado;
+}
+function avaHTML(p,cls=""){
+  const f=FOTOS[p.id];
+  return `<span class="p-ava ${p.st} ${cls}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:`<b>${esc(p.ini)}</b>`}${candado(p,"lock")}</span>`;
+}
+/* candado: rojo = en prisión ahora · gris = pasó por prisión */
+function candado(p,cls){
+  if(!p.prision)return "";
+  return `<span class="${cls}${p.actual?"":" pasado"}" title="${p.actual?"En prisión":"Pasó por prisión"}">🔒</span>`;
+}
+function pmini(pid){return `<span class="pmini" style="--pc:${colP(pid)}"><i></i>${esc(sigP(pid))}</span>`;}
+function ordenCasos(a,b){return (b.d1||b.d0)-(a.d1||a.d0)||(b.d0-a.d0);}
+
+function pintaGente(){
+  const q=norm($("#buscador").value);
+  const cont=$("#lista-gente");cont.innerHTML="";
+  const lista=[...VIS.gente].sort((a,b)=>(b.cur-a.cur)||a.nombre.localeCompare(b.nombre,"es"));
+  lista.forEach(p=>{
+    if(q&&!norm(p.nombre).includes(q))return;
+    if(!pasaFiltro(p))return;
+    const row=document.createElement("div");
+    row.className="p-row"+(seleccion&&seleccion.tipo==="p"&&seleccion.id===p.id?" sel":"");
+    row.innerHTML=`${avaHTML(p)}<span class="p-tx"><b>${esc(p.nombre)}</b><span>${esc(p.rol)}</span></span>
+      <span class="p-est">${p.prision&&p.actual?"prisión":EST_CORTO[p.st]||""}</span>`;
+    row.onclick=()=>{abrirPersona(p.id);irA(p.id,"p");};
+    cont.appendChild(row);
+  });
+  $("#cuenta-gente").textContent=cont.children.length+" / "+VIS.gente.length;
+}
+function pintaCasos(){
+  const cont=$("#lista-casos");cont.innerHTML="";
+  [...VIS.casos].sort(ordenCasos).forEach(c=>{
+    const m=ST[c.st];
+    const row=document.createElement("div");
+    row.className="c-row"+(seleccion&&seleccion.tipo==="c"&&seleccion.id===c.id?" sel":"");
+    row.innerHTML=`<div class="c-top"><span class="c-code">${esc(c.code)}</span><b>${esc(c.corto)}</b><span class="pill ${m.cls}">${m.corto}</span></div>
+      <div class="c-meta">${c.p.map(pmini).join("")}<span class="c-yr">${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)}</span></div>`;
+    row.onclick=()=>{if(modoRed==="lista"){seleccion={tipo:"c",id:c.id};pintaCasos();abreEnLista(c.id,"c");return;}abrirCaso(c.id);irA(c.id,"c");};
+    cont.appendChild(row);
+  });
+  $("#cuenta-casos").textContent=VIS.casos.length;
+}
+function contadoresEstado(){
+  const g=VIS.gente,n=f=>g.filter(p=>f(p)).length;
+  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+  set("#n-todos",g.length);
+  set("#n-condenado",n(p=>p.st==="condenado"));set("#n-prision",n(p=>p.prision&&p.actual));set("#n-paso",n(p=>p.prision));
+  set("#n-juicio",n(p=>p.st==="juicio"));set("#n-investigado",n(p=>p.st==="investigado"));
+  set("#n-libre",n(p=>p.st==="absuelto"||p.st==="archivado"));set("#n-contexto",n(p=>p.st==="contexto"));
+}
+
+/* ---------- relojes (solo causas visibles que tengan señalamientos) ---------- */
+const RELOJES=D.relojes||[];
+let relojTimer=null;
+function pintaRelojes(){
+  const codigos=new Set(VIS.casos.filter(c=>c.cur).map(c=>c.code));
+  /* una cuenta atrás vencida hace más de dos días ya no informa: se oculta hasta que el robot la actualice */
+  const limite=Date.now()-2*864e5;
+  const vis=RELOJES.map((r,i)=>({r,i})).filter(x=>codigos.has(x.r.caso)&&!(x.r.tipo==="countdown"&&new Date(x.r.objetivo).getTime()<limite));
+  $("#bloque-relojes").hidden=!vis.length;
+  const cont=$("#lista-relojes");cont.innerHTML="";
+  vis.forEach(({r,i})=>{
+    const card=document.createElement("div");card.className="reloj-card";
+    const cuerpo=r.tipo==="standby"?`<div class="standby"><span class="blink"></span>— —d : ——h : ——m · POR SEÑALAR</div>`
+      :`<div class="digits ${r.tipo==="countup"?"arriba":"abajo"}" id="rl-${i}">…</div>`;
+    card.innerHTML=`<div class="rc-t"><span class="c-code">${esc(r.caso)}</span><b>${esc(r.titulo)}</b></div><div class="rc-sub">${esc(r.sub)}</div>${cuerpo}`;
+    cont.appendChild(card);
+  });
+  function tic(){
+    const ahora=Date.now();
+    vis.forEach(({r,i})=>{
+      if(r.tipo==="standby")return;
+      const el=$("#rl-"+i);if(!el)return;
+      const ms=r.tipo==="countdown"?(new Date(r.objetivo)-ahora):(ahora-new Date(r.objetivo));
+      if(r.tipo==="countdown"&&ms<0){el.innerHTML='<small>plazo</small>VENCIDO';return;}
+      const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),pp=v=>String(v).padStart(2,"0");
+      el.innerHTML=`<small>${r.tipo==="countup"?"T+":"T−"}</small>${d}d : ${pp(h)}h : ${pp(m)}m : ${pp(s)}s`;
+    });
+  }
+  clearInterval(relojTimer);tic();relojTimer=setInterval(tic,1000);
+}
+
+/* claves de nodo: una causa y una persona pueden compartir identificador
+   (p. ej. «montoro»), así que en la red se distinguen con un prefijo */
+const kC=id=>"c:"+id,kP=id=>"p:"+id;
+const personaDeClave=k=>k&&k.startsWith("p:")?porId[k.slice(2)]:null;
+
+/* =====================================================================
+   RED · disposición automática (fuerzas) para cualquier filtro.
+   Las causas y personas del mapa original (2018-hoy) tiran hacia su sitio
+   de siempre; el resto se agrupa por partido alrededor.
+   ===================================================================== */
+const svg=$("#mapa");
+function crea(t,at){const e=document.createElementNS(NS,t);if(at)for(const k in at)e.setAttribute(k,at[k]);return e;}
+let RED={pos:{},casos:[],gente:[],rels:[],ady:{},vbTodo:{x:0,y:0,w:1700,h:1160}};
+
+function disposicion(cs,ps,rels){
+  let semilla=1234567;const azar=()=>{semilla=(semilla*16807)%2147483647;return semilla/2147483647-.5;};
+  /* el mapa original (2018-hoy) solo se respeta si aparecen al menos 3 de sus causas */
+  const curVis=cs.filter(c=>c.cur&&D.hub&&D.hub[c.id]);
+  const usaCur=curVis.length>=3;
+  const esCur=c=>usaCur&&!!(c.cur&&D.hub&&D.hub[c.id]);
+  /* grupos: partido principal de cada causa → «planetas» alrededor de un centro */
+  const grupo=c=>c.p[0];
+  const tam={};cs.forEach(c=>tam[grupo(c)]=(tam[grupo(c)]||0)+1);
+  ps.forEach(p=>{const c=p.casos.map(id=>casoPorId[id]).find(c=>c&&VIS.cset.has(c.id));if(c)tam[grupo(c)]=(tam[grupo(c)]||0)+1;});
+  const radio={};Object.keys(tam).forEach(g=>radio[g]=95*Math.sqrt(tam[g])+70);
+  const grupos=Object.keys(tam).sort((a,b)=>tam[b]-tam[a]);
+  const centro=usaCur?grupo(curVis[0]):grupos[0];
+  if(usaCur)radio[centro]=Math.max(radio[centro],980);
+  const anc={};anc[centro]={x:0,y:0};
+  const resto=grupos.filter(g=>g!==centro);
+  if(resto.length){
+    const R=radio[centro]+Math.max(...resto.map(g=>radio[g]))*.9+90;
+    const suma=resto.reduce((s,g)=>s+radio[g],0);let ang=-Math.PI/2;
+    resto.forEach(g=>{const w=radio[g]/suma*2*Math.PI;const a=ang+w/2;ang+=w;
+      const r=radio[centro]+radio[g]+90;anc[g]={x:Math.cos(a)*Math.min(R,r*1.05),y:Math.sin(a)*Math.min(R,r*1.05)*.8};});
+  }
+  const N=[],idx={};
+  cs.forEach(c=>{
+    const a=anc[grupo(c)]||{x:0,y:0},h=esCur(c)&&D.hub[c.id];
+    const fijo=h?{x:h[0]-850,y:h[1]-580}:null;
+    const n={id:kC(c.id),t:"c",x:fijo?fijo.x:a.x+azar()*radio[grupo(c)],y:fijo?fijo.y:a.y+azar()*radio[grupo(c)],vx:0,vy:0,r:74,ax:a.x,ay:a.y,fijo};
+    idx[kC(c.id)]=N.length;N.push(n);
+  });
+  ps.forEach(p=>{
+    const mis=p.casos.filter(id=>idx[kC(id)]!=null);
+    let x=0,y=0;mis.forEach(id=>{x+=N[idx[kC(id)]].x;y+=N[idx[kC(id)]].y;});
+    if(mis.length){x/=mis.length;y/=mis.length;}
+    const fijo=usaCur&&p.cur&&p.x!=null?{x:p.x-850,y:p.y-580}:null;
+    /* una persona con una sola causa arranca ya fuera del hexágono */
+    const ang=azar()*2*Math.PI,sep=mis.length===1?150:0;
+    const n={id:kP(p.id),t:"p",x:fijo?fijo.x:x+Math.cos(ang)*sep+azar()*120,y:fijo?fijo.y:y+Math.sin(ang)*sep+azar()*120,vx:0,vy:0,r:50,fijo};
+    idx[kP(p.id)]=N.length;N.push(n);
+  });
+  const L=[];
+  ps.forEach(p=>p.casos.forEach(id=>{if(idx[kC(id)]!=null)L.push([idx[kP(p.id)],idx[kC(id)],135,.07]);}));
+  rels.forEach(r=>{if(idx[kP(r.a)]!=null&&idx[kP(r.b)]!=null)L.push([idx[kP(r.a)],idx[kP(r.b)],150,.03]);});
+  const n=N.length,IT=n>140?280:360;
+  for(let it=0;it<IT;it++){
+    const temp=1-it/IT;
+    for(let i=0;i<n;i++){
+      const A=N[i];
+      for(let j=i+1;j<n;j++){
+        const B=N[j];let dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy;
+        if(d2>640000)continue;
+        if(d2<.01){dx=azar();dy=azar();d2=.01;}
+        const d=Math.sqrt(d2),min=A.r+B.r;
+        let f=15000/d2;if(d<min)f+=(min-d)*.5;
+        const fx=dx/d*f,fy=dy/d*f;A.vx+=fx;A.vy+=fy;B.vx-=fx;B.vy-=fy;
+      }
+    }
+    L.forEach(([a,b,len,k])=>{
+      const A=N[a],B=N[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-len)*k;
+      const fx=dx/d*f,fy=dy/d*f;A.vx+=fx;A.vy+=fy;B.vx-=fx;B.vy-=fy;
+    });
+    N.forEach(o=>{
+      if(o.fijo){o.vx+=(o.fijo.x-o.x)*.25;o.vy+=(o.fijo.y-o.y)*.25;}
+      else if(o.t==="c"){o.vx+=(o.ax-o.x)*.02;o.vy+=(o.ay-o.y)*.02;}
+      o.vx-=o.x*.002;o.vy-=o.y*.002;
+      const v=Math.hypot(o.vx,o.vy),lim=36*temp+3;
+      if(v>lim){o.vx*=lim/v;o.vy*=lim/v;}
+      o.x+=o.vx;o.y+=o.vy;o.vx*=.55;o.vy*=.55;
+    });
+  }
+  const pos={};let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  N.forEach(o=>{pos[o.id]={x:o.x,y:o.y};x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x);y1=Math.max(y1,o.y);});
+  if(!N.length){x0=y0=-500;x1=y1=500;}
+  const pad=130;let w=x1-x0+pad*2,h=y1-y0+pad*2;x0-=pad;y0-=pad;
+  const asp=1700/1160;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw;}else{const nh=w/asp;y0-=(nh-h)/2;h=nh;}
+  /* encuadre inicial legible: como mucho ~2,3 veces el mapa original, centrado en el grupo central */
+  const c0=anc[centro]||{x:0,y:0};let ini={x:x0,y:y0,w,h};
+  const maxW=window.innerWidth<640?(document.body.classList.contains("es-app")?820:1150):2400;
+  if(w>maxW){const iw=maxW,ih=iw/asp;ini={x:Math.max(x0,Math.min(x0+w-iw,c0.x-iw/2)),y:Math.max(y0,Math.min(y0+h-ih,c0.y-ih/2)),w:iw,h:ih};}
+  return {pos,vb:{x:x0,y:y0,w,h},ini};
+}
+
+/* =====================================================================
+   RED · dibujo SVG
+   ===================================================================== */
+const defs=crea("defs");svg.appendChild(defs);
+const capa={ejes:crea("g"),rels:crea("g"),hubs:crea("g"),nodos:crea("g")};
+Object.values(capa).forEach(g=>svg.appendChild(g));
+function hexPath(cx,cy,r){let d="";for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;d+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1);}return d+"Z";}
+
+function construyeRed(){
+  const cs=VIS.casos,ps=VIS.gente,ids=new Set(ps.map(p=>p.id));
+  const rels=RELACIONES.filter(r=>ids.has(r.a)&&ids.has(r.b));
+  const {pos,vb,ini}=disposicion(cs,ps,rels);
+  const ady={};const conecta=(a,b)=>{(ady[a]=ady[a]||new Set()).add(b);(ady[b]=ady[b]||new Set()).add(a);};
+  RED={pos,casos:cs,gente:ps,rels,ady,vbTodo:vb,vbIni:ini};
+  Object.values(capa).forEach(g=>g.innerHTML="");defs.innerHTML="";
+  const cset=new Set(cs.map(c=>c.id));
+  ps.forEach(p=>p.casos.forEach(cid=>{
+    if(!cset.has(cid))return;const A=pos[kP(p.id)],B=pos[kC(cid)];
+    capa.ejes.appendChild(crea("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:"eje","data-a":kP(p.id),"data-b":kC(cid)}));conecta(kP(p.id),kC(cid));
+  }));
+  rels.forEach(r=>{
+    const A=pos[kP(r.a)],B=pos[kP(r.b)];
+    capa.rels.appendChild(crea("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:"rel","data-a":kP(r.a),"data-b":kP(r.b)}));
+    const tx=crea("text",{x:(A.x+B.x)/2,y:(A.y+B.y)/2-5,class:"rel-tx","text-anchor":"middle","data-a":kP(r.a),"data-b":kP(r.b)});
+    tx.textContent=r.t;capa.rels.appendChild(tx);conecta(kP(r.a),kP(r.b));
+  });
+  cs.forEach(c=>{
+    const {x:cx,y:cy}=pos[kC(c.id)],m=ST[c.st];
+    const g=crea("g",{class:"hub n","data-id":kC(c.id)});
+    const halo=crea("path",{d:hexPath(cx,cy,56),class:"halo"+(c.st==="juicio"?" pulso":"")});halo.style.fill=m.c;
+    const cuerpo=crea("path",{d:hexPath(cx,cy,46),class:"hub-poly"});cuerpo.style.stroke=m.c;
+    const t1=crea("text",{x:cx,y:cy-8,class:"hub-code"});t1.textContent=c.code;
+    const t2=crea("text",{x:cx,y:cy+9,class:"hub-nom"});t2.textContent=c.corto;
+    if(c.corto.length>13)t2.style.fontSize=(c.corto.length>17?"9.6px":"10.8px");
+    const t3=crea("text",{x:cx,y:cy+24,class:"hub-fase"});t3.textContent=m.corto;t3.style.fill=m.c;
+    g.append(halo,cuerpo,t1,t2,t3);
+    /* rótulo de partido(s) bajo el hexágono */
+    const tag=crea("g",{class:"hub-ptag"});const anch=30,tot=c.p.length*anch+(c.p.length-1)*3;
+    c.p.forEach((pid,i)=>{const x=cx-tot/2+i*(anch+3);
+      const rc=crea("rect",{x,y:cy+50,width:anch,height:13,rx:3});rc.style.fill=colP(pid);
+      const tt=crea("text",{x:x+anch/2,y:cy+59.5});tt.textContent=sigP(pid).slice(0,6);tag.append(rc,tt);});
+    g.appendChild(tag);
+    g.addEventListener("click",e=>{e.stopPropagation();abrirCaso(c.id);});
+    g.addEventListener("mouseenter",()=>foco(kC(c.id)));g.addEventListener("mouseleave",desfoco);
+    capa.hubs.appendChild(g);
+  });
+  ps.forEach(p=>{
+    const {x,y}=pos[kP(p.id)],col=COLOR[p.st]||"var(--gris)";
+    const g=crea("g",{class:"n nodo","data-id":kP(p.id),"data-estado":p.st,tabindex:"0"});
+    const halo=crea("circle",{cx:x,cy:y,r:34,class:"halo"+(p.prision&&p.actual?" pulso":"")});halo.style.fill=col;g.appendChild(halo);
+    if(p.st==="condenado"){const a2=crea("circle",{cx:x,cy:y,r:29,class:"anillo2"});a2.style.stroke=col;g.appendChild(a2);}
+    const core=crea("circle",{cx:x,cy:y,r:23,class:"core"});core.style.stroke=col;if(p.st==="archivado")core.style.strokeDasharray="4 3";g.appendChild(core);
+    const ini=crea("text",{x,y:y+4.5,class:"ini"});ini.textContent=p.ini;g.appendChild(ini);
+    const nom=crea("text",{x,y:y+42,class:"nom"});nom.textContent=p.nombre;g.appendChild(nom);
+    const sub=crea("text",{x,y:y+55,class:"sub"});
+    sub.textContent=(p.prision?(p.actual?"⬛ EN PRISIÓN · ":"PASÓ POR PRISIÓN · "):"")+(ESTADO_TXT[p.st]||"").toUpperCase();g.appendChild(sub);
+    if(p.p){const d=crea("circle",{cx:x-17,cy:y+17,r:6,class:"pdot"});d.style.fill=colP(p.p);g.appendChild(d);}
+    if(p.prision){
+      const b=crea("g",{class:"badge-lock"+(p.actual?"":" pasado")});
+      const tt=crea("title");tt.textContent=p.actual?"En prisión":"Pasó por prisión";b.appendChild(tt);
+      b.appendChild(crea("circle",{cx:x+18,cy:y-18,r:9.5}));
+      b.appendChild(crea("path",{d:`M ${x+15} ${y-19} v-2.4 a3 3 0 0 1 6 0 v2.4`}));
+      b.appendChild(crea("rect",{x:x+14,y:y-19,width:8,height:6.4,rx:1.4}));
+      g.appendChild(b);
+    }
+    g.addEventListener("click",e=>{e.stopPropagation();abrirPersona(p.id);});
+    g.addEventListener("keydown",e=>{if(e.key==="Enter")abrirPersona(p.id);});
+    g.addEventListener("mouseenter",()=>foco(kP(p.id)));g.addEventListener("mouseleave",desfoco);
+    capa.nodos.appendChild(g);
+    if(FOTOS[p.id])pintaFotoSVG(p);
+  });
+  $("#map-vacio").hidden=!!cs.length;
+  if(!cs.length){const nom=S.partido==="todos"?"":(PART[S.partido]||{}).n;
+    $("#map-vacio").innerHTML=S.modo==="todo"?`No hay causas${nom?" de "+esc(nom):""} en esta base de datos.<br>Reúne los casos con más recorrido judicial y mediático; no es un censo completo.`
+      :`No hay causas${nom?" de "+esc(nom):""} en el periodo elegido.<br>Prueba con otro periodo o con «Todos».`;}
+  vbInicial();aplicaFiltro(true);
+  if(modo3D)rehace3D();else if(window.ESPACIO3D){ESPACIO3D.destruye();window.ESPACIO3D=null;}
+}
+
+function foco(id){
+  svg.classList.add("enfocado");const set=RED.ady[id]||new Set();
+  svg.querySelectorAll(".n").forEach(n=>n.classList.toggle("hot",n.dataset.id===id||set.has(n.dataset.id)));
+  svg.querySelectorAll(".eje,.rel,.rel-tx").forEach(l=>l.classList.toggle("hot",l.dataset.a===id||l.dataset.b===id));
+}
+function desfoco(){svg.classList.remove("enfocado");svg.querySelectorAll(".hot").forEach(e=>e.classList.remove("hot"));}
+
+function aplicaFiltro(sinListas){
+  svg.querySelectorAll(".nodo").forEach(n=>n.classList.toggle("off",!pasaFiltro(personaDeClave(n.dataset.id))));
+  svg.querySelectorAll(".eje,.rel").forEach(l=>{
+    const A=personaDeClave(l.dataset.a),B=personaDeClave(l.dataset.b);
+    l.classList.toggle("off",!((!A||pasaFiltro(A))&&(!B||pasaFiltro(B))));
+  });
+  if(!sinListas)pintaGente();
+  if(window.ESPACIO3D)ESPACIO3D.filtro();
+  if(S.vista==="casos")pintaVistaCasos();
+  if(S.vista==="red"&&modoRed==="lista")pintaListaRed();
+}
+$$("#filtros .chip").forEach(ch=>ch.addEventListener("click",()=>{
+  $$("#filtros .chip").forEach(c=>c.classList.remove("on"));ch.classList.add("on");S.estado=ch.dataset.f;aplicaFiltro();
+}));
+$("#buscador").addEventListener("input",()=>pintaGente());
+
+/* ---------- encuadre, zoom y arrastre ---------- */
+let VB0={x:0,y:0,w:1700,h:1160},vb={...VB0};
+function vbInicial(){VB0={...RED.vbIni};vb={...VB0};aplicaVB();}
+function aplicaVB(){svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);}
+function tween(dest){
+  const ini={...vb},t0=performance.now(),dur=320;
+  (function paso(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    vb={x:ini.x+(dest.x-ini.x)*e,y:ini.y+(dest.y-ini.y)*e,w:ini.w+(dest.w-ini.w)*e,h:ini.h+(dest.h-ini.h)*e};
+    aplicaVB();if(k<1)requestAnimationFrame(paso);})(t0);
+}
+/* tipo: "p" persona · "c" causa */
+function irA(id,tipo){
+  if(S.vista!=="red")return;
+  if(!tipo)tipo=casoPorId[id]&&!porId[id]?"c":"p";
+  if(modoRed==="lista"){abreEnLista(id,tipo);return;}
+  const k=tipo==="c"?kC(id):kP(id);
+  if(modo3D&&window.ESPACIO3D){ESPACIO3D.ir(k);return;}
+  const p=RED.pos[k];if(p)enfocar(p.x,p.y);
+}
+function enfocar(cx,cy){const w=Math.min(vb.w,860),h=w*(VB0.h/VB0.w);tween({x:cx-w/2,y:cy-h/2,w,h});}
+function zoom(f,px,py){
+  const max=Math.max(2600,RED.vbTodo.w*1.6);
+  const w=Math.max(420,Math.min(max,vb.w*f));if(w===vb.w)return;
+  const h=w*(vb.h/vb.w),kx=(px-vb.x)/vb.w,ky=(py-vb.y)/vb.h;
+  vb={x:px-kx*w,y:py-ky*h,w,h};aplicaVB();
+}
+function puntoSVG(e){const r=svg.getBoundingClientRect();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h];}
+svg.addEventListener("wheel",e=>{e.preventDefault();const [px,py]=puntoSVG(e);zoom(e.deltaY>0?1.12:.89,px,py);},{passive:false});
+let drag=null,pinza=null;const dedos=new Map();
+function datosPinza(){const [a,b]=[...dedos.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};}
+svg.addEventListener("pointerdown",e=>{
+  dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(dedos.size===2){drag=null;pinza=datosPinza();try{svg.setPointerCapture(e.pointerId);}catch(_){}return;}
+  if(e.target.closest(".n"))return;
+  drag={x:e.clientX,y:e.clientY,vb:{...vb}};svg.classList.add("arrastre");svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener("pointermove",e=>{
+  if(dedos.has(e.pointerId))dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinza&&dedos.size===2){
+    const q=datosPinza();if(q.d<10)return;
+    const [px,py]=puntoSVG({clientX:q.cx,clientY:q.cy});zoom(pinza.d/q.d,px,py);
+    const r=svg.getBoundingClientRect();vb.x-=(q.cx-pinza.cx)/r.width*vb.w;vb.y-=(q.cy-pinza.cy)/r.height*vb.h;aplicaVB();
+    pinza=q;return;
+  }
+  if(!drag)return;
+  const r=svg.getBoundingClientRect();
+  vb.x=drag.vb.x-(e.clientX-drag.x)/r.width*vb.w;vb.y=drag.vb.y-(e.clientY-drag.y)/r.height*vb.h;aplicaVB();
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>svg.addEventListener(ev,e=>{
+  dedos.delete(e.pointerId);if(dedos.size<2)pinza=null;drag=null;svg.classList.remove("arrastre");
+}));
+$("#z-mas").onclick=()=>{if(modo3D&&window.ESPACIO3D)ESPACIO3D.zoom(.75);else zoom(.8,vb.x+vb.w/2,vb.y+vb.h/2);};
+$("#z-menos").onclick=()=>{if(modo3D&&window.ESPACIO3D)ESPACIO3D.zoom(1.33);else zoom(1.25,vb.x+vb.w/2,vb.y+vb.h/2);};
+/* «vista general»: primer toque vuelve al encuadre inicial; si ya está ahí, muestra la red entera */
+$("#z-reset").onclick=()=>{if(modo3D&&window.ESPACIO3D){ESPACIO3D.reset();return;}
+  const enIni=Math.abs(vb.w-VB0.w)<1&&Math.abs(vb.x-VB0.x)<1;tween(enIni?{...RED.vbTodo}:{...VB0});};
+
+/* =====================================================================
+   FOTOGRAFÍAS · miniaturas de Wikipedia (licencias CC) con la API de consultas
+   (origin=* → CORS universal), en lotes de 50 títulos, resolviendo redirecciones
+   y descartando desambiguaciones. Sin artículo o sin foto: iniciales.
+   ===================================================================== */
+const FOTOS={};
+function avisoFotos(ok){const el=$("#aviso-fotos");if(el)el.hidden=!!ok;}
+function pintaFotoSVG(p){
+  const g=svg.querySelector('.nodo[data-id="'+kP(p.id)+'"]');const pp=RED.pos[kP(p.id)];
+  if(!g||!pp||g.querySelector("image"))return;
+  const cp=crea("clipPath",{id:"cp-"+p.id});cp.appendChild(crea("circle",{cx:pp.x,cy:pp.y,r:21.5}));defs.appendChild(cp);
+  const im=crea("image",{x:pp.x-21.5,y:pp.y-21.5,width:43,height:43,"clip-path":"url(#cp-"+p.id+")",preserveAspectRatio:"xMidYMid slice"});
+  im.setAttribute("href",FOTOS[p.id]);im.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",FOTOS[p.id]);
+  im.addEventListener("error",()=>im.remove());
+  g.insertBefore(im,g.querySelector(".nom"));
+}
+async function lotesFotos(personas){
+  const out={};let algunaRespuesta=false;
+  for(let i=0;i<personas.length;i+=50){
+    const lote=personas.slice(i,i+50);
+    const titulos=lote.map(p=>p.w.replace(/ /g,"_"));
+    const url="https://es.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*"
+      +"&redirects=1&prop=pageimages%7Cpageprops&piprop=thumbnail&pithumbsize=240&ppprop=disambiguation"
+      +"&titles="+encodeURIComponent(titulos.join("|"));
+    let datos=null;try{const r=await fetch(url);if(r.ok)datos=await r.json();}catch(e){}
+    if(!datos||!datos.query||!datos.query.pages)continue;
+    algunaRespuesta=true;
+    const q=datos.query,aPedido={};
+    (q.normalized||[]).forEach(n=>{aPedido[n.to]=n.from.replace(/_/g," ");});
+    (q.redirects||[]).forEach(rd=>{aPedido[rd.to]=aPedido[rd.from]||rd.from;});
+    const idsPorTitulo={};lote.forEach(p=>{(idsPorTitulo[p.w]=idsPorTitulo[p.w]||[]).push(p.id);});
+    q.pages.forEach(pg=>{
+      if(pg.missing||pg.invalid)return;
+      if(pg.pageprops&&Object.prototype.hasOwnProperty.call(pg.pageprops,"disambiguation"))return;
+      const pedido=(aPedido[pg.title]||pg.title).replace(/_/g," ");
+      if(!pg.thumbnail||!pg.thumbnail.source)return;
+      (idsPorTitulo[pedido]||[]).forEach(id=>{out[id]=pg.thumbnail.source;});
+    });
+  }
+  return {out,algunaRespuesta};
+}
+async function cargaFotos(){
+  const conTitulo=GENTE.filter(p=>p.w);
+  const {out,algunaRespuesta}=await lotesFotos(conTitulo);
+  Object.assign(FOTOS,out);
+  avisoFotos(algunaRespuesta&&Object.keys(out).length>0);
+  Object.keys(out).forEach(id=>{if(porId[id]){pintaFotoSVG(porId[id]);if(window.ESPACIO3D)ESPACIO3D.foto(id);}});
+  pintaGente();if(S.vista==="casos")pintaVistaCasos();
+  if(modoRed==="lista"&&lrMontado){$$("#lr-items .acc-b").forEach(b=>delete b.dataset.ok);pintaListaRed();}
+  if(seleccion&&seleccion.tipo==="p"&&FOTOS[seleccion.id])abrirPersona(seleccion.id);
+}
+
+/* =====================================================================
+   ESPACIO 3D FLOTANTE · la red filtrada flotando en el espacio, con un leve
+   movimiento continuo de cada pieza (el «ecosistema»). three.js r128 se descarga
+   solo al elegir «3D flotante». Cada partido ocupa una capa de profundidad.
+   ===================================================================== */
+let modo3D=false;
+const LIB3D=[
+  "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+  "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js",
+  "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"
+];
+const TITULO2D=$("#map-titulo").innerHTML;
+const TITULO3D='<span class="desk">3D flotante · arrastra para girar · rueda para acercar · clic derecho para desplazar</span><span class="movil">3D · un dedo gira · dos dedos acercan</span>';
+let promesa3D=null;
+function cargaScript(u){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>ko(new Error(u));document.head.appendChild(s);});}
+/* copia local en lib3d/ (la lleva la app nativa): primero en file://, si no como respaldo */
+function cargaLib(u){const l="lib3d/"+u.split("/").pop(),[a,b]=location.protocol==="file:"?[l,u]:[u,l];return cargaScript(a).catch(()=>cargaScript(b));}
+function carga3D(){if(!promesa3D)promesa3D=LIB3D.reduce((p,u)=>p.then(()=>cargaLib(u)),Promise.resolve());return promesa3D;}
+function webglOK(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){return false;}}
+
+/* ---------- modos de visualización de la red: 2D · 3D flotante · listado ---------- */
+let modoRed="2d";
+let flotar=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+async function ponModoRed(m){
+  modoRed=m;
+  $("#mapa-wrap").dataset.modo=m;
+  $$("#modos button").forEach(b=>{b.classList.toggle("on",b.dataset.m===m);b.setAttribute("aria-selected",String(b.dataset.m===m));});
+  if(typeof guardaHash==="function")guardaHash();
+  if(m==="lista"){if(modo3D)await cambia3D(false);pintaListaRed();return;}
+  await cambia3D(m==="3d");
+}
+$$("#modos button").forEach(b=>b.onclick=()=>ponModoRed(b.dataset.m));
+function pintaBotonAnimar(){
+  const b=$("#animar");b.textContent=flotar?"⏸":"▶";
+  b.title=flotar?"Pausar el movimiento":"Reanudar el movimiento";b.setAttribute("aria-pressed",String(flotar));
+}
+$("#animar").onclick=()=>{flotar=!flotar;pintaBotonAnimar();if(window.ESPACIO3D)ESPACIO3D.flota(flotar);};
+pintaBotonAnimar();
+function falla3D(msg){
+  const cont=$("#mapa3d");cont.innerHTML=`<div class="carga3d">${msg}</div>`;
+  setTimeout(()=>{if(modo3D&&!window.ESPACIO3D)ponModoRed("2d");},2600);
+}
+async function cambia3D(on){
+  const cont=$("#mapa3d");
+  modo3D=on;
+  svg.style.display=on?"none":"";cont.hidden=!on;
+  $("#map-titulo").innerHTML=on?TITULO3D:TITULO2D;
+  if(!on){if(window.ESPACIO3D)ESPACIO3D.pausa();return;}
+  if(window.ESPACIO3D){ESPACIO3D.sigue();return;}
+  if(!webglOK()){falla3D("Este dispositivo no admite gráficos 3D");return;}
+  cont.innerHTML='<div class="carga3d">Cargando espacio 3D…</div>';
+  try{await carga3D();}
+  catch(e){promesa3D=null;falla3D("No se pudo cargar el 3D · revisa la conexión");return;}
+  if(modo3D)rehace3D();
+}
+function rehace3D(){
+  const cont=$("#mapa3d");
+  if(window.ESPACIO3D){ESPACIO3D.destruye();window.ESPACIO3D=null;}
+  if(!window.THREE||!window.THREE.OrbitControls||!window.THREE.CSS2DRenderer)return;
+  cont.innerHTML="";
+  if(!RED.casos.length)return;
+  window.ESPACIO3D=creaEspacio3D(cont);
+  if(!modo3D||S.vista!=="red")ESPACIO3D.pausa();
+}
+
+function creaEspacio3D(cont){
+  const T=THREE;
+  const quieto=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const movil=()=>window.innerWidth<640;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function color(v){const m=v.match(/rgba?\(([^)]+)\)/);
+    if(m){const p=m[1].split(",").map(Number);return {c:new T.Color(p[0]/255,p[1]/255,p[2]/255),a:p.length>3?p[3]:1};}
+    return {c:new T.Color(v||"#888"),a:1};}
+
+  /* --- posiciones: el plano 2D de la red, con cada partido en una capa de profundidad --- */
+  const VB=RED.vbTodo,CX=VB.x+VB.w/2,CY=VB.y+VB.h/2,pos={};
+  const grupos=[...new Set(RED.casos.map(c=>c.p[0]))];
+  const capasZ=[-300,75,-225,150,-150,225,-75,300,0];
+  let semilla=11;const azar=()=>{semilla=(semilla*16807)%2147483647;return semilla/2147483647-.5;};
+  /* profundidad: con varios partidos, una capa por partido; con uno solo, el tiempo (lo antiguo, al fondo) */
+  const tamZ=Math.max(VB.w,VB.h)*.6,anios=RED.casos.map(c=>c.d0),y0=Math.min(...anios),y1=Math.max(...anios);
+  const capa=grupos.length>1?Math.max(120,Math.min(320,tamZ/grupos.length)):0;
+  RED.casos.forEach((c,i)=>{
+    const P=RED.pos[kC(c.id)];let z;
+    if(c.cur&&grupos.length>1)z=capasZ[i%9]*.5+(grupos.indexOf(c.p[0])-(grupos.length-1)/2)*capa;
+    else if(grupos.length>1)z=(grupos.indexOf(c.p[0])-(grupos.length-1)/2)*capa+azar()*140;
+    else z=((c.d0-y0)/((y1-y0)||1)-.5)*tamZ+azar()*120;
+    pos[kC(c.id)]=new T.Vector3(P.x-CX,-(P.y-CY),z);
+  });
+  RED.gente.forEach(p=>{
+    let z=0,n=0;p.casos.forEach(cid=>{if(pos[kC(cid)]){z+=pos[kC(cid)].z;n++;}});
+    const P=RED.pos[kP(p.id)];pos[kP(p.id)]=new T.Vector3(P.x-CX,-(P.y-CY),(n?z/n:0)+azar()*170);
+  });
+  const ids=Object.keys(pos);
+  for(let it=0;it<70;it++)for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+    const a=pos[ids[i]],b=pos[ids[j]],d=a.distanceTo(b);
+    if(d<135){const v=d>.01?a.clone().sub(b).multiplyScalar((135-d)/2/d):new T.Vector3(0,0,1);a.add(v);b.sub(v);}
+  }
+  const tam=Math.max(VB.w,VB.h);
+  /* movimiento flotante: cada pieza oscila suavemente alrededor de su sitio, con su propio ritmo */
+  const base={},ritmo={};
+  ids.forEach(id=>{base[id]=pos[id].clone();
+    ritmo[id]=[azar()*6.3,azar()*6.3,azar()*6.3,.26+Math.abs(azar())*.7,.22+Math.abs(azar())*.6,.24+Math.abs(azar())*.6];});
+  const AMP=Math.max(30,Math.min(120,tam*.02));
+  let flota=flotar&&!quieto,tFlota=0,tPrev=null,cuadro=0;
+
+  /* --- escena --- */
+  const escena=new T.Scene();
+  escena.fog=new T.Fog(0x000000,tam*1.1,tam*3.6);
+  const cam=new T.PerspectiveCamera(50,1,1,tam*9);
+  const rend=new T.WebGLRenderer({antialias:true});
+  rend.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  cont.appendChild(rend.domElement);
+  const etq=new T.CSS2DRenderer();etq.domElement.className="capa-et";cont.appendChild(etq.domElement);
+  const ctl=new T.OrbitControls(cam,etq.domElement);
+  ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.rotateSpeed=.65;ctl.zoomSpeed=.9;
+  ctl.minDistance=140;ctl.maxDistance=Math.max(4600,tam*4);ctl.screenSpacePanning=true;
+  /* con muchas piezas, la cámara arranca más lejos para que los rótulos no se pisen */
+  const kN=Math.min(2.3,Math.max(1,Math.sqrt((RED.casos.length+RED.gente.length)/40)));
+  let girar=flota,tGiro=null;ctl.autoRotateSpeed=.35;
+  ctl.addEventListener("start",()=>{girar=false;clearTimeout(tGiro);});
+  ctl.addEventListener("end",()=>{clearTimeout(tGiro);if(flota)tGiro=setTimeout(()=>{girar=true;},14000);});
+
+  const nE=900,pe=new Float32Array(nE*3);
+  for(let i=0;i<nE;i++){const v=new T.Vector3(azar(),azar(),azar()).normalize().multiplyScalar(tam*1.4+Math.abs(azar())*tam*3);pe.set([v.x,v.y,v.z],i*3);}
+  const gE=new T.BufferGeometry();gE.setAttribute("position",new T.Float32BufferAttribute(pe,3));
+  const matE=new T.PointsMaterial({size:1.7,sizeAttenuation:false,transparent:true,opacity:.7,depthWrite:false,fog:false});
+  escena.add(new T.Points(gE,matE));
+
+  /* --- causas: poliedro de alambre del color de su estado + rótulo --- */
+  const etiquetas={},hubs=[];
+  RED.casos.forEach(c=>{
+    const g=new T.Group();g.position.copy(pos[kC(c.id)]);
+    const alambre=new T.LineSegments(new T.EdgesGeometry(new T.IcosahedronGeometry(46,0)),new T.LineBasicMaterial({transparent:true,opacity:.85}));
+    const nucleo=new T.Mesh(new T.IcosahedronGeometry(40,1),new T.MeshBasicMaterial({transparent:true,opacity:.13,depthWrite:false}));
+    g.add(alambre,nucleo);escena.add(g);hubs.push({c,g,alambre,nucleo});
+    const el=document.createElement("div");el.className="e3 h3d";el.dataset.id=c.id;el.dataset.k=kC(c.id);el.dataset.tipo="c";
+    el.innerHTML=`<div class="in"><span class="cj">${esc(c.code)}</span><span class="cn">${esc(c.corto)}</span><span class="cf" style="color:${ST[c.st].c}">${ST[c.st].corto}</span><span class="cf" style="color:${colP(c.p[0])}">${c.p.map(sigP).join(" · ")}</span></div>`;
+    const o=new T.CSS2DObject(el);o.position.copy(pos[kC(c.id)]);escena.add(o);
+    etiquetas[kC(c.id)]={o,el,in:el.firstChild};
+  });
+
+  function ava(p){return (FOTOS[p.id]?`<img src="${esc(FOTOS[p.id])}" alt="" draggable="false">`:`<b>${esc(p.ini)}</b>`)+candado(p,"lock3");}
+  RED.gente.forEach(p=>{
+    const el=document.createElement("div");el.className="e3 p3";el.dataset.id=p.id;el.dataset.k=kP(p.id);el.dataset.tipo="p";el.dataset.estado=p.st;
+    el.innerHTML=`<div class="in"><div class="ava">${ava(p)}</div><div class="nm">${esc(p.nombre)}</div><div class="sb">${p.prision?(p.actual?"EN PRISIÓN · ":"PASÓ POR PRISIÓN · "):""}${(ESTADO_TXT[p.st]||"").toUpperCase()}</div></div>`;
+    const o=new T.CSS2DObject(el);o.position.copy(pos[kP(p.id)]);escena.add(o);
+    etiquetas[kP(p.id)]={o,el,in:el.firstChild};
+  });
+  const rotRel=RED.rels.map(r=>{
+    const el=document.createElement("div");el.className="r3";el.textContent=r.t;
+    const o=new T.CSS2DObject(el);o.position.copy(pos[kP(r.a)]).add(pos[kP(r.b)]).multiplyScalar(.5);escena.add(o);
+    return {r,el,o};
+  });
+
+  /* --- líneas --- */
+  const aristas=[];
+  RED.gente.forEach(p=>p.casos.forEach(cid=>{if(pos[kC(cid)])aristas.push({a:kP(p.id),b:kC(cid),tipo:"eje"});}));
+  RED.rels.forEach(r=>aristas.push({a:kP(r.a),b:kP(r.b),tipo:"rel"}));
+  const mat={eje:new T.LineBasicMaterial({transparent:true}),rel:new T.LineDashedMaterial({dashSize:10,gapSize:8,transparent:true}),
+             ejeH:new T.LineBasicMaterial({transparent:true}),relH:new T.LineDashedMaterial({dashSize:10,gapSize:8,transparent:true})};
+  const visible=k=>{const p=personaDeClave(k);return !p||pasaFiltro(p);};
+  let lineas=[],focoId=null;
+  function geom(lista){const v=[];lista.forEach(e=>{const A=pos[e.a],B=pos[e.b];v.push(A.x,A.y,A.z,B.x,B.y,B.z);});
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));return g;}
+  function pintaAristas(){
+    lineas.forEach(l=>{escena.remove(l);l.geometry.dispose();});lineas=[];
+    const vis=aristas.filter(e=>visible(e.a)&&visible(e.b));
+    const caliente=e=>focoId&&(e.a===focoId||e.b===focoId);
+    [["eje",e=>e.tipo==="eje"&&!caliente(e)],["rel",e=>e.tipo==="rel"&&!caliente(e)],
+     ["ejeH",e=>e.tipo==="eje"&&caliente(e)],["relH",e=>e.tipo==="rel"&&caliente(e)]].forEach(([k,f])=>{
+      const lista=vis.filter(f);
+      const l=new T.LineSegments(geom(lista),mat[k]);if(k.startsWith("rel"))l.computeLineDistances();
+      l.userData={lista,dash:k.startsWith("rel")};l.frustumCulled=false;
+      escena.add(l);lineas.push(l);
+    });
+    tema(true);
+  }
+  function tema(soloLineas){
+    const ej=color(css("--eje")),rl=color(css("--rel")),tn=color(css("--tinta")),f=focoId?.25:1;
+    mat.eje.color.copy(ej.c);mat.eje.opacity=Math.min(1,ej.a*1.5)*f;
+    mat.rel.color.copy(rl.c);mat.rel.opacity=Math.min(1,rl.a*1.4)*f;
+    mat.ejeH.color.copy(tn.c);mat.ejeH.opacity=.85;
+    mat.relH.color.copy(rl.c);mat.relH.opacity=1;
+    if(soloLineas===true)return;
+    const bg=color(css("--bg0"));
+    rend.setClearColor(bg.c,1);escena.fog.color.copy(bg.c);
+    matE.color.copy(color(css("--estrellas")).c);matE.opacity=document.documentElement.dataset.theme==="light"?.45:.75;
+    hubs.forEach(h=>{const c=color(css(VAR_ST[h.c.st]||"--gris")).c;h.alambre.material.color.copy(c);h.nucleo.material.color.copy(c);});
+  }
+  function foco(id){
+    focoId=id;cont.classList.add("enfocado");const set=RED.ady[id]||new Set();
+    Object.entries(etiquetas).forEach(([k,e])=>e.el.classList.toggle("hot",k===id||set.has(k)));
+    rotRel.forEach(x=>x.el.classList.toggle("hot",kP(x.r.a)===id||kP(x.r.b)===id));
+    pintaAristas();
+  }
+  function desfoco(){focoId=null;cont.classList.remove("enfocado");cont.querySelectorAll(".hot").forEach(e=>e.classList.remove("hot"));pintaAristas();}
+  Object.values(etiquetas).forEach(e=>{
+    e.el.addEventListener("mouseenter",ev=>{if(ev.pointerType!=="touch")foco(e.el.dataset.k);});
+    e.el.addEventListener("mouseleave",desfoco);
+  });
+  let toque=null;
+  const alBajar=e=>{const el=e.target.closest(".e3");toque=el&&e.isPrimary?{el,x:e.clientX,y:e.clientY,t:Date.now()}:null;};
+  const alSubir=e=>{
+    if(!toque)return;const t=toque;toque=null;
+    if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<8&&Date.now()-t.t<700){
+      if(t.el.dataset.tipo==="p")abrirPersona(t.el.dataset.id);else abrirCaso(t.el.dataset.id);
+    }
+  };
+  etq.domElement.addEventListener("pointerdown",alBajar,true);
+  window.addEventListener("pointerup",alSubir);
+
+  let ref=1500;
+  function encuadre(){
+    const a=cam.aspect||1.4,mitad=Math.max(VB.h*.42,VB.w*.42/a,500);
+    ref=Math.min(tam*2.4,mitad/Math.tan(T.MathUtils.degToRad(25))*1.15);
+    return ref;
+  }
+  function posInicial(){const d=encuadre()*kN,ang=.55;return new T.Vector3(Math.sin(ang)*d,d*.12,Math.cos(ang)*d);}
+  let vuelo=null;
+  function vuela(destCam,destObj,dur=850){
+    vuelo={c0:cam.position.clone(),o0:ctl.target.clone(),c1:destCam,o1:destObj,t0:performance.now(),dur};
+    girar=false;clearTimeout(tGiro);if(flota)tGiro=setTimeout(()=>{girar=true;},14000);
+  }
+  function ir(id){
+    const p=pos[id];if(!p)return;
+    const dir=cam.position.clone().sub(ctl.target).normalize();
+    vuela(p.clone().add(dir.multiplyScalar(movil()?520:430)),p.clone());
+    foco(id);setTimeout(()=>{if(focoId===id)desfoco();},2600);
+  }
+  function zoom(f){
+    const v=cam.position.clone().sub(ctl.target).multiplyScalar(f);
+    v.setLength(Math.max(ctl.minDistance,Math.min(ctl.maxDistance,v.length())));
+    vuela(ctl.target.clone().add(v),ctl.target.clone(),300);
+  }
+  function reset(){vuela(posInicial(),new T.Vector3(0,0,0));}
+  function ajusta(){
+    const w=cont.clientWidth,h=cont.clientHeight;if(!w||!h)return;
+    rend.setSize(w,h);etq.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();encuadre();
+  }
+  const ro=new ResizeObserver(ajusta);ro.observe(cont);ajusta();
+  cam.position.copy(posInicial());ctl.target.set(0,0,0);ctl.update();
+
+  let activo=true,vivo=true;const det=$("#detalle");
+  function mueve(seg){
+    ids.forEach(id=>{const b=base[id],r=ritmo[id];
+      pos[id].set(b.x+Math.sin(seg*r[3]+r[0])*AMP,b.y+Math.sin(seg*r[4]+r[1])*AMP*.85,b.z+Math.sin(seg*r[5]+r[2])*AMP*1.25);
+      const e=etiquetas[id];if(e)e.o.position.copy(pos[id]);});
+    hubs.forEach(h=>{const k=kC(h.c.id);h.g.position.copy(pos[k]);h.g.scale.setScalar(1+.06*Math.sin(seg*.9+ritmo[k][0]));});
+    rotRel.forEach(x=>x.o.position.copy(pos[kP(x.r.a)]).add(pos[kP(x.r.b)]).multiplyScalar(.5));
+    lineas.forEach(l=>{
+      const at=l.geometry.attributes.position;if(!at)return;const a=at.array;let i=0;
+      l.userData.lista.forEach(e=>{const A=pos[e.a],B=pos[e.b];a[i++]=A.x;a[i++]=A.y;a[i++]=A.z;a[i++]=B.x;a[i++]=B.y;a[i++]=B.z;});
+      at.needsUpdate=true;if(l.userData.dash&&cuadro%4===0)l.computeLineDistances();
+    });
+  }
+  function frame(t){
+    if(!activo||!vivo)return;requestAnimationFrame(frame);
+    cuadro++;
+    const dt=tPrev==null?0:Math.min(.1,(t-tPrev)/1000);tPrev=t;
+    if(flota){tFlota+=dt;mueve(tFlota);}
+    if(vuelo){const k=Math.min(1,(t-vuelo.t0)/vuelo.dur),e=1-Math.pow(1-k,3);
+      cam.position.lerpVectors(vuelo.c0,vuelo.c1,e);ctl.target.lerpVectors(vuelo.o0,vuelo.o1,e);if(k>=1)vuelo=null;}
+    ctl.autoRotate=girar&&!vuelo&&!det.classList.contains("open");
+    ctl.update();
+    if(!quieto)hubs.forEach((h,i)=>{h.g.rotation.y+=.004+(i%9)*.0004;h.g.rotation.x+=.0025;});
+    const escl=movil()?.7:1;
+    for(const k in etiquetas){
+      const e=etiquetas[k],d=cam.position.distanceTo(e.o.position);
+      const s=Math.max(.34,Math.min(1.75,ref/d))*escl,o=Math.max(.4,Math.min(1,1.35-(d/ref-.6)*.7));
+      e.in.style.transform=`scale(${s.toFixed(3)})`;e.in.style.opacity=o.toFixed(2);
+    }
+    rotRel.forEach(x=>{const d=cam.position.distanceTo(x.o.position);x.el.style.opacity=Math.max(0,Math.min(.9,1.15-d/ref*.8)).toFixed(2);});
+    rend.render(escena,cam);etq.render(escena,cam);
+  }
+  requestAnimationFrame(frame);
+  function filtro(){
+    Object.entries(etiquetas).forEach(([k,e])=>e.el.classList.toggle("off",!visible(k)));
+    rotRel.forEach(x=>x.el.classList.toggle("off",!(visible(kP(x.r.a))&&visible(kP(x.r.b)))));
+    pintaAristas();
+  }
+  function foto(id){const e=etiquetas[kP(id)],p=porId[id];if(e&&p&&e.el.querySelector(".ava"))e.el.querySelector(".ava").innerHTML=ava(p);}
+  tema();filtro();
+  return {
+    ir,zoom,reset,filtro,foto,tema:()=>tema(),
+    pausa(){activo=false;},
+    sigue(){if(!activo&&vivo){activo=true;tPrev=null;ajusta();requestAnimationFrame(frame);}},
+    flota(on){flota=!!on&&!quieto;if(on&&!quieto){girar=true;clearTimeout(tGiro);}else{girar=false;}},
+    destruye(){vivo=false;activo=false;ro.disconnect();window.removeEventListener("pointerup",alSubir);
+      clearTimeout(tGiro);
+      escena.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose&&o.material.dispose();});
+      lineas.forEach(l=>l.geometry.dispose());ctl.dispose();rend.dispose();cont.innerHTML="";}
+  };
+}
+
+/* =====================================================================
+   PANEL DE DETALLE
+   ===================================================================== */
+const det=$("#detalle"),scrim=$("#scrim");
+function abre(){det.classList.add("open");scrim.classList.add("open");}
+function cierra(){det.classList.remove("open");scrim.classList.remove("open");seleccion=null;pintaGente();pintaCasos();}
+$("#det-x").onclick=cierra;scrim.onclick=cierra;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cierra();});
+function wikiURL(t){
+  if(!t)return null;
+  const en=/Spanish|scandal|election/i.test(t);
+  return `https://${en?"en":"es"}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g,"_"))}`;
+}
+function chipsPersona(ids){
+  return `<div class="chips">`+ids.filter(id=>porId[id]).map(id=>{const p=porId[id];
+    return `<button data-p="${id}"><span class="pt" style="background:${COLOR[p.st]||"var(--gris)"}"></span>${esc(p.nombre)}${p.prision&&p.actual?" 🔒":""}</button>`;}).join("")+`</div>`;
+}
+function chipsCaso(ids){
+  return `<div class="chips">`+ids.filter(id=>casoPorId[id]).map(id=>{const c=casoPorId[id];
+    return `<button data-c="${id}"><span class="pt" style="background:${ST[c.st].c}"></span>${esc(c.corto)} · ${c.d0}</button>`;}).join("")+`</div>`;
+}
+function chipsPartido(pids){return `<div class="chips">`+pids.map(pid=>`<button data-pp="${pid}"><span class="pt" style="background:${colP(pid)}"></span>${esc((PART[pid]||{}).n||pid)}</button>`).join("")+`</div>`;}
+function engancha(){
+  const c=$("#det-cuerpo");
+  c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{abrirPersona(b.dataset.p);irA(b.dataset.p,"p");});
+  c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{abrirCaso(b.dataset.c);irA(b.dataset.c,"c");});
+  c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{S.partido=b.dataset.pp;cierra();actualiza();});
+}
+const dato=(k,v)=>v?`<div class="hito"><span class="f">${k}</span><span class="t">${v}</span></div>`:"";
+
+function abrirPersona(id){
+  const p=porId[id];if(!p)return;seleccion={tipo:"p",id};
+  $("#det-kicker").innerHTML=`EXPEDIENTE PERSONAL · ${esc(p.ini)}${p.p?` · <span style="color:${colP(p.p)}">${esc(sigP(p.p))}</span>`:""}`;
+  $("#det-titulo").textContent=p.nombre;
+  $("#det-rol").textContent=p.rol;
+  let b=`<span class="badge b-${p.st}">${ESTADO_TXT[p.st]||p.st}</span>`;
+  if(p.prision)b+=p.actual?`<span class="badge b-prision">🔒 en prisión</span>`:`<span class="badge b-pasado">🔒 pasó por prisión</span>`;
+  $("#det-badges").innerHTML=b;
+  const av=$("#det-ava");
+  if(FOTOS[p.id]){av.hidden=false;av.style.borderColor=COLOR[p.st]||"var(--gris)";av.innerHTML=`<img src="${esc(FOTOS[p.id])}" alt="${esc(p.nombre)}">`;}
+  else{av.hidden=true;av.innerHTML="";}
+  let h="";
+  if(p.res)h+=`<h3>Situación procesal</h3><p>${esc(p.res)}${p.notaPrision?" "+esc(p.notaPrision):""}</p>`;
+  else h+=`<h3>Situación procesal</h3><p>${esc(ESTADO_TXT[p.st]||"")}${p.casos.length?" en relación con "+p.casos.map(id=>casoPorId[id]?casoPorId[id].n:"").filter(Boolean).join(", "):""}.</p>`;
+  if(p.fallo)h+=`<h3>Fallo · resumen de la condena</h3><div class="fallo">${esc(p.fallo)}</div>`;
+  if(p.casos.length)h+=`<h3>Causas vinculadas</h3>${chipsCaso(p.casos)}`;
+  if(p.p)h+=`<h3>Partido</h3>${chipsPartido([p.p])}`;
+  const w=wikiURL(p.w);if(w)h+=`<h3>Más información</h3><p><a href="${w}" target="_blank" rel="noopener" style="color:var(--cian)">Wikipedia: ${esc(p.w)} ↗</a></p>`;
+  $("#det-cuerpo").innerHTML=h;$("#det-cuerpo").scrollTop=0;
+  engancha();pintaGente();pintaCasos();abre();
+}
+function abrirCaso(id){
+  const c=casoPorId[id];if(!c)return;seleccion={tipo:"c",id};
+  const m=ST[c.st];
+  $("#det-kicker").innerHTML=`CAUSA ${esc(c.code)} · ${c.p.map(pid=>`<span style="color:${colP(pid)}">${esc(sigP(pid))}</span>`).join(" · ")}`;
+  $("#det-ava").hidden=true;
+  $("#det-titulo").textContent=c.cur?c.cur.nombre:c.n;
+  $("#det-rol").textContent=(c.cur?(c.alias+" · "+c.cur.organo):(c.alias?c.alias+" · ":"")+c.t+" · "+(AMBITO[c.amb]||c.amb));
+  $("#det-badges").innerHTML=`<span class="pill ${m.cls}" style="margin-left:0">${m.corto}</span><span class="badge b-contexto">${esc(TEMAS[c.tema]||c.tema)}</span>`;
+  let h="";
+  if(c.del_&&c.del_.length)h+=`<h3>Delitos objeto de la causa</h3><div class="chips">${c.del_.map(d=>`<span class="delito">${esc(d)}</span>`).join("")}</div>`;
+  h+=`<h3>Resumen</h3><p>${esc(c.res)}</p>`;
+  if(c.cur&&c.cur.fallo)h+=`<h3>Fallo · resumen de la condena</h3><div class="fallo">${esc(c.cur.fallo)}</div>`;
+  h+=`<h3>Datos clave</h3>`+
+    dato("Hechos",c.d0+(c.d1&&c.d1!==c.d0?"–"+c.d1:""))+dato("Se destapa",c.y)+dato("Sentencia",c.ys)+
+    dato("Estado",m.t)+dato("Ámbito",(AMBITO[c.amb]||c.amb)+" · "+esc(c.t))+
+    dato("Importe",c.imp?`<b style="color:var(--carmin)">${fmtE(c.imp)}</b>${c.impT?" · "+esc(c.impT):""}`:"")+
+    dato("Ministerio",esc(c.min))+dato("Condenados",c.ncond?fmtN(c.ncond)+" personas":"");
+  h+=`<h3>Partidos</h3>${chipsPartido(c.p)}`;
+  if(c.cur&&c.cur.hitos&&c.cur.hitos.length)h+=`<h3>Cronología</h3>`+c.cur.hitos.map(x=>`<div class="hito"><span class="f">${esc(x.f)}</span><span class="t">${esc(x.t)}</span></div>`).join("");
+  if(c.pers.length)h+=`<h3>Implicados en esta causa</h3>${chipsPersona(c.pers)}`;
+  const w=wikiURL(c.w);
+  if(w||c.src)h+=`<h3>Fuentes</h3><p>${w?`<a href="${w}" target="_blank" rel="noopener" style="color:var(--cian)">Wikipedia: ${esc(c.w)} ↗</a><br>`:""}${c.src?esc(c.src):""}</p>`;
+  $("#det-cuerpo").innerHTML=h;$("#det-cuerpo").scrollTop=0;
+  engancha();pintaGente();pintaCasos();abre();
+}
+
+/* =====================================================================
+   VISTA CAUSAS · fichas
+   ===================================================================== */
+let czModo="causas";
+$$("#cz-modo button").forEach(b=>b.onclick=()=>{czModo=b.dataset.m;$$("#cz-modo button").forEach(x=>x.classList.toggle("on",x===b));pintaVistaCasos();});
+["#cz-q","#cz-estado","#cz-tema","#cz-amb","#cz-orden"].forEach(s=>$(s).addEventListener(s==="#cz-q"?"input":"change",()=>pintaVistaCasos()));
+function pintaVistaCasos(){
+  const q=norm($("#cz-q").value),fe=$("#cz-estado").value,ft=$("#cz-tema").value,fa=$("#cz-amb").value,ord=$("#cz-orden").value;
+  ["#cz-estado","#cz-tema","#cz-amb","#cz-orden"].forEach(s=>$(s).hidden=czModo!=="causas");
+  const cuerpo=$("#cz-cuerpo");
+  if(czModo==="gente"){
+    const lista=VIS.gente.filter(p=>pasaFiltro(p)&&(!q||norm(p.nombre+" "+p.rol).includes(q))).sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+    $("#cz-cuenta").textContent=`${lista.length} implicados · ${textoPeriodo()}`;
+    cuerpo.innerHTML=lista.length?`<div class="rejilla-p">${lista.map(p=>`<div class="pcard" data-p="${p.id}">${avaHTML(p)}<span class="p-tx"><b>${esc(p.nombre)}</b><span>${esc(p.rol)}</span><span style="color:${COLOR[p.st]}">${esc(ESTADO_TXT[p.st]||"")}${p.prision?(p.actual?" · en prisión":" · pasó por prisión"):""}</span></span></div>`).join("")}</div>`
+      :`<div class="vacio-msg">Nadie coincide con estos filtros.</div>`;
+    cuerpo.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>abrirPersona(el.dataset.p));
+    return;
+  }
+  let lista=VIS.casos.filter(c=>{
+    if(fe!=="todos"&&ST[c.st].g!==fe)return false;
+    if(ft!=="todos"&&c.tema!==ft)return false;
+    if(fa!=="todos"&&c.amb!==fa)return false;
+    if(q&&!casaBusqueda(c,$("#cz-q").value))return false;
+    return true;
+  });
+  const cmp={reciente:ordenCasos,antiguo:(a,b)=>a.d0-b.d0||a.d1-b.d1,importe:(a,b)=>(b.imp||0)-(a.imp||0),nombre:(a,b)=>a.n.localeCompare(b.n,"es")}[ord];
+  lista.sort(cmp);
+  const eur=lista.filter(conCondena).reduce((s,c)=>s+(c.imp||0),0);
+  $("#cz-cuenta").textContent=`${lista.length} causas · ${lista.filter(conCondena).length} con condena · ${fmtE(eur)} en condenas`;
+  if(!lista.length){
+    const nombre=S.partido==="todos"?"":(PART[S.partido]||{}).n;
+    cuerpo.innerHTML=`<div class="vacio-msg">${nombre?`No hay causas de <b>${esc(nombre)}</b> que cumplan estos filtros en esta base de datos.<br>`:"No hay causas que cumplan estos filtros.<br>"}La base reúne los casos con mayor recorrido judicial y mediático; no es un censo completo.</div>`;
+    return;
+  }
+  cuerpo.innerHTML=`<div class="rejilla-c">${lista.map(c=>{
+    const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
+    return `<div class="ccard" data-c="${c.id}"><span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
+      <div class="cc-top"><h4>${esc(c.cur?tituloCaso(c.cur.nombre):c.n)}</h4><span class="pill ${m.cls}">${m.corto}</span></div>
+      <div class="cc-sub">${c.p.map(pmini).join(" ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(AMBITO[c.amb]||"")}${c.alias&&!c.cur?" · «"+esc(c.alias)+"»":c.cur?" · "+esc(c.alias):""}</div>
+      <div class="cc-res">${esc(c.res)}</div>
+      <div class="cc-pie">${c.imp?`<span class="cc-imp">${fmtE(c.imp)}</span>`:""}<span class="cc-tema">${esc(TEMAS[c.tema]||"")}</span>
+        <span class="avas">${ps.slice(0,5).map(p=>avaHTML(p)).join("")}${ps.length>5?`<span class="mas">+${ps.length-5}</span>`:""}</span></div></div>`;
+  }).join("")}</div>`;
+  cuerpo.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>abrirCaso(el.dataset.c));
+}
+
+/* =====================================================================
+   RED · LISTADO DESPLEGABLE · una fila por causa; al abrirla, toda la ficha
+   ===================================================================== */
+let lrOrden="reciente",lrMontado=false;
+function cuerpoAcordeon(c){
+  const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
+  const dd=(k,v)=>v?`<div><span>${k}</span><b>${v}</b></div>`:"";
+  let h=`<h5>Resumen</h5><p>${esc(c.res)}</p>`;
+  if(c.cur&&c.cur.fallo)h+=`<h5>Fallo · resumen de la condena</h5><div class="fallo">${esc(c.cur.fallo)}</div>`;
+  if(c.del_&&c.del_.length)h+=`<h5>Delitos</h5><div class="chips">${c.del_.map(d=>`<span class="delito">${esc(d)}</span>`).join("")}</div>`;
+  h+=`<h5>Datos clave</h5><div class="acc-datos">`+dd("Estado",m.t)+dd("Hechos",c.d0+(c.d1&&c.d1!==c.d0?"–"+c.d1:""))+dd("Se destapa",c.y)+dd("Sentencia",c.ys)+
+    dd("Ámbito",(AMBITO[c.amb]||c.amb)+" · "+esc(c.t))+dd("Temática",esc(TEMAS[c.tema]||""))+
+    dd("Importe",c.imp?fmtE(c.imp):"")+dd("Ministerio",esc(c.min))+dd("Condenados",c.ncond?fmtN(c.ncond)+" personas":"")+`</div>`;
+  if(c.imp&&c.impT)h+=`<p style="font-family:var(--mono);font-size:10.5px;color:var(--apagado);margin-top:6px">Importe: ${esc(c.impT)}</p>`;
+  if(c.cur&&c.cur.hitos&&c.cur.hitos.length)h+=`<h5>Cronología</h5>`+c.cur.hitos.map(x=>`<div class="hito"><span class="f">${esc(x.f)}</span><span class="t">${esc(x.t)}</span></div>`).join("");
+  if(ps.length)h+=`<h5>Implicados (${ps.length})</h5><div class="acc-pers">${ps.map(p=>`<div class="pcard${pasaFiltro(p)?"":" atenua"}" data-p="${p.id}">${avaHTML(p)}<span class="p-tx"><b>${esc(p.nombre)}</b><span>${esc(p.rol)}</span><span style="color:${COLOR[p.st]}">${esc(ESTADO_TXT[p.st]||"")}${p.prision?(p.actual?" · en prisión":" · pasó por prisión"):""}</span></span></div>`).join("")}</div>`;
+  const w=wikiURL(c.w);
+  h+=`<div class="acc-acc">${c.p.map(pid=>`<button class="lr-btn" data-pp="${pid}">Ver todas las causas de ${esc(sigP(pid))}</button>`).join("")}
+    <button class="lr-btn" data-red="${c.id}">Situar en la red</button>${w?`<a class="lr-btn" href="${w}" target="_blank" rel="noopener">Wikipedia ↗</a>`:""}</div>`;
+  if(c.src)h+=`<p style="font-family:var(--mono);font-size:10px;color:var(--apagado);margin-top:10px">Fuente: ${esc(c.src)}</p>`;
+  return h;
+}
+function rellenaAcordeon(d){
+  const b=d.querySelector(".acc-b");if(!b||b.dataset.ok)return;
+  const c=casoPorId[d.dataset.c];if(!c)return;
+  b.innerHTML=cuerpoAcordeon(c);b.dataset.ok="1";
+  b.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>abrirPersona(el.dataset.p));
+  b.querySelectorAll("[data-pp]").forEach(el=>el.onclick=()=>{S.partido=el.dataset.pp;actualiza();});
+  b.querySelectorAll("[data-red]").forEach(el=>el.onclick=async()=>{await ponModoRed("2d");irA(el.dataset.red,"c");});
+}
+function montaListaRed(){
+  if(lrMontado)return;lrMontado=true;
+  $("#lista-red").innerHTML=`<div class="lr-bar"><input type="search" id="lr-q" placeholder="Buscar causa, persona, lugar, delito o año…" autocomplete="off">
+    <select class="selx" id="lr-orden" aria-label="Orden"><option value="reciente">Más recientes primero</option><option value="antiguo">Más antiguas primero</option><option value="importe">Mayor importe</option><option value="nombre">Por nombre</option></select>
+    <button class="lr-btn" id="lr-abre">Desplegar todo</button><button class="lr-btn" id="lr-cierra">Plegar todo</button><span class="lr-cuenta" id="lr-cuenta"></span></div><div id="lr-items"></div>`;
+  $("#lr-q").addEventListener("input",()=>pintaListaRed());
+  $("#lr-orden").onchange=e=>{lrOrden=e.target.value;pintaListaRed();};
+  $("#lr-abre").onclick=()=>$$("#lr-items .acc").forEach(d=>{d.open=true;rellenaAcordeon(d);});
+  $("#lr-cierra").onclick=()=>$$("#lr-items .acc").forEach(d=>d.open=false);
+}
+function pintaListaRed(){
+  montaListaRed();
+  const cont=$("#lr-items");
+  const abiertos=new Set($$("#lr-items .acc[open]").map(d=>d.dataset.c));
+  const q=norm($("#lr-q").value);
+  let lista=VIS.casos.filter(c=>{
+    if(S.estado!=="todos"&&!c.pers.some(id=>porId[id]&&pasaFiltro(porId[id])))return false;
+    if(q&&!casaBusqueda(c,$("#lr-q").value))return false;
+    return true;
+  });
+  const cmp={reciente:ordenCasos,antiguo:(a,b)=>a.d0-b.d0||a.d1-b.d1,importe:(a,b)=>(b.imp||0)-(a.imp||0),nombre:(a,b)=>a.n.localeCompare(b.n,"es")}[lrOrden];
+  lista.sort(cmp);
+  $("#lr-cuenta").textContent=`${lista.length} causas · ${lista.filter(conCondena).length} con condena`;
+  if(!lista.length){
+    const nom=S.partido==="todos"?"":(PART[S.partido]||{}).n;
+    cont.innerHTML=`<div class="vacio-msg">No hay causas${nom?" de <b>"+esc(nom)+"</b>":""} con estos filtros.<br>La base reúne los casos con más recorrido judicial y mediático; no es un censo completo.</div>`;
+    return;
+  }
+  cont.innerHTML=lista.map(c=>{
+    const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
+    const nombre=c.cur?tituloCaso(c.cur.nombre)+(c.alias?" · "+c.alias:""):c.n;
+    return `<details class="acc" data-c="${c.id}"${abiertos.has(c.id)?" open":""}><summary>
+      <span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
+      <span class="acc-n"><b><span class="c-code">${esc(c.code)}</span>${esc(nombre)}</b><small>${c.p.map(sigP).join(" · ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(TEMAS[c.tema]||"")}</small></span>
+      <span class="acc-imp">${c.imp?fmtE(c.imp):""}</span>
+      <span class="acc-num"><span class="avas">${ps.slice(0,4).map(p=>avaHTML(p)).join("")}</span>${ps.length?ps.length+(ps.length===1?" implicado":" implicados"):""}</span>
+      <span class="pill ${m.cls}">${m.corto}</span><span class="chev">▶</span></summary><div class="acc-b"></div></details>`;
+  }).join("");
+  cont.querySelectorAll(".acc").forEach(d=>{
+    if(d.open)rellenaAcordeon(d);
+    d.addEventListener("toggle",()=>{if(d.open)rellenaAcordeon(d);});
+  });
+}
+/* abre en el listado la causa pedida (o la primera causa visible de una persona) */
+function abreEnLista(id,tipo){
+  const cid=tipo==="c"||(!tipo&&casoPorId[id])?id:(porId[id]?porId[id].casos.find(x=>VIS.cset.has(x)):null);
+  const d=cid&&document.querySelector(`#lr-items .acc[data-c="${cid}"]`);if(!d)return;
+  d.open=true;rellenaAcordeon(d);
+  d.scrollIntoView({block:"start",behavior:"smooth"});
+  d.classList.remove("destello");void d.offsetWidth;d.classList.add("destello");
+}
+
+/* =====================================================================
+   CORRUPTÓMETRO
+   ===================================================================== */
+const CM={metrica:"cond",amb:"todos",agr:"leg"};
+const METRICAS={
+  cond:{t:"Causas con condena",corto:"causas con condena"},
+  pers:{t:"Personas condenadas",corto:"personas condenadas"},
+  eur:{t:"Importe estimado (condenas)",corto:"€ en causas con condena"},
+  todas:{t:"Todas las causas",corto:"causas (cualquier estado)"}
+};
+/* años en el Gobierno de España por partido dentro del periodo [A,B] */
+function aniosGobierno(A,B){
+  const out={};const ini=new Date(A,0,1),fin=new Date(Math.min(B,ANIO),11,31)>HOY?HOY:new Date(B,11,31);
+  PRESIDENTES.forEach(p=>{
+    const d=new Date(p.desde),h=p.hasta?new Date(p.hasta):HOY;
+    const a=Math.max(d,ini),b=Math.min(h,fin);
+    if(b>a)out[p.p]=(out[p.p]||0)+(b-a)/(365.25*864e5);
+  });
+  return out;
+}
+/* casos del corruptómetro: periodo + ámbito (el ranking compara TODOS los partidos) */
+function casosCM(){return CASOS.filter(c=>enPeriodo(c)&&(CM.amb==="todos"||c.amb===CM.amb));}
+function estadisticas(cs){
+  const st={};const s=pid=>st[pid]=st[pid]||{pid,cond:0,todas:0,pers:new Set(),eur:0,eurAb:0,temas:{},casos:[]};
+  cs.forEach(c=>{
+    const cc=conCondena(c),parte=(c.imp||0)/c.p.length;
+    c.p.forEach(pid=>{
+      const o=s(pid);o.todas++;o.casos.push(c);
+      if(cc){o.cond++;o.eur+=parte;}else if(ST[c.st].g==="pend")o.eurAb+=parte;
+      const k=CM.metrica==="todas"?1:(cc?1:0);
+      o.temas[c.tema]=(o.temas[c.tema]||0)+(CM.metrica==="eur"?(cc?parte:0):k);
+    });
+    c.pers.forEach(id=>{
+      const p=porId[id];if(!p||p.st!=="condenado")return;
+      if(p.p&&c.p.includes(p.p))s(p.p).pers.add(id);
+      else c.p.forEach(pid=>s(pid).pers.add(id));
+    });
+  });
+  Object.values(st).forEach(o=>o.npers=o.pers.size);
+  return st;
+}
+const valor=(o,m=CM.metrica)=>!o?0:m==="cond"?o.cond:m==="pers"?o.npers:m==="eur"?o.eur:o.todas;
+const fmtV=(v,m=CM.metrica)=>m==="eur"?fmtE(v):fmtN(Math.round(v));
+
+function pintaCM(){
+  const cs=casosCM(),st=estadisticas(cs);
+  const filas=PARTIDOS.map(p=>st[p.id]||{pid:p.id,cond:0,todas:0,npers:0,eur:0,eurAb:0,temas:{},casos:[]})
+    .filter(o=>o.todas>0).sort((a,b)=>valor(b)-valor(a)||b.todas-a.todas);
+  const [A,B]=rango();
+  const sel=S.partido!=="todos"?S.partido:null;
+  let h=`<div class="titulo-sec">Corruptómetro <small>${esc(textoPeriodo())} · ${cs.length} causas en la base</small></div>`;
+  h+=`<div class="cm-ctl"><span class="tag">Medir por</span><div class="seg" id="cm-met">${Object.entries(METRICAS).map(([k,m])=>`<button data-m="${k}"${CM.metrica===k?' class="on"':""}>${m.t}</button>`).join("")}</div>
+    <span class="tag">Ámbito</span><select class="selx" id="cm-amb">${[["todos","Todos los ámbitos"],["estatal","Estatal (Gobierno de España)"],["autonomico","Autonómico"],["local","Local"],["partido","Financiación y gestión del partido"]].map(([v,t])=>`<option value="${v}"${CM.amb===v?" selected":""}>${t}</option>`).join("")}</select></div>`;
+  h+=`<div class="aviso-cm">⚖ Comparativa orientativa sobre las <b>${CASOS.length} causas</b> de esta base, elegidas por su recorrido judicial y mediático. No es un censo: un estudio académico (Abreu, 2022) contabilizó 3.743 procedimientos por corrupción entre 2000 y 2020, con un 40,5 % vinculado al PP y un 38,3 % al PSOE. Los partidos que más tiempo han gobernado acumulan, lógicamente, más causas.</div>`;
+  if(sel){
+    const o=st[sel]||{cond:0,todas:0,npers:0,eur:0,eurAb:0,temas:{}};
+    const pos=filas.findIndex(f=>f.pid===sel);
+    const temaTop=Object.entries(o.temas||{}).sort((a,b)=>b[1]-a[1])[0];
+    h+=`<div class="ficha-p" style="--pc:${colP(sel)}"><div class="fp-n">${esc(PART[sel].n)}<small>${pos>=0?`Puesto ${pos+1} de ${filas.length} por ${METRICAS[CM.metrica].corto}`:"Sin causas en este periodo y ámbito"}${temaTop&&temaTop[1]?` · temática principal: ${esc(TEMAS[temaTop[0]])}`:""}</small></div>
+      <div class="fp-c"><div><b>${o.todas}</b><span>causas</span></div><div><b>${o.cond}</b><span>con condena</span></div><div><b>${o.npers}</b><span>condenados</span></div><div><b>${fmtE(o.eur)}</b><span>en condenas</span></div><div><b>${fmtE(o.eurAb)}</b><span>en causas abiertas</span></div></div></div>`;
+  }
+  /* podio */
+  const top=filas.filter(f=>valor(f)>0).slice(0,3);
+  h+=`<div class="podio">`+[0,1,2].map(i=>{
+    const o=top[i];if(!o)return `<div class="pod vacio" style="--pc:var(--gris)"><span class="pos">${i+1}</span><div class="pn">—</div><div class="pl">Sin datos suficientes</div></div>`;
+    return `<div class="pod" data-pp="${o.pid}" style="--pc:${colP(o.pid)}"><span class="pos">${i+1}</span><div class="pn">${esc(sigP(o.pid))}</div><div class="pl">${esc(PART[o.pid].n)}</div>
+      <div class="cifras"><div><b>${o.cond}</b><span>causas con condena</span></div><div><b>${o.npers}</b><span>condenados</span></div><div><b>${o.todas}</b><span>causas en total</span></div></div>
+      <div class="eur">≈ ${fmtE(o.eur)}<small>estimación económica de sus causas con condena${o.eurAb?` · ${fmtE(o.eurAb)} más en causas abiertas`:""}</small></div></div>`;
+  }).join("")+`</div>`;
+  h+=`<div class="cm-grid">`;
+  /* ranking */
+  const totDe=o=>CM.metrica==="eur"?o.eur+o.eurAb:CM.metrica==="pers"?valor(o):o.todas;
+  const maxTot=Math.max(1,...filas.map(totDe),...filas.map(o=>valor(o)));
+  h+=`<div class="card"><h3>Ranking de partidos</h3><div class="exp">${esc(METRICAS[CM.metrica].t)}.${CM.metrica==="pers"?"":CM.metrica==="eur"?" La barra clara suma el importe de las causas aún abiertas.":" La barra clara indica el total de causas del partido."}</div>`+
+    (filas.length?filas.map(o=>{const v=valor(o);
+      return `<div class="barra${sel===o.pid?" sel":""}" data-pp="${o.pid}" style="--pc:${colP(o.pid)}"><span class="bn"><i></i>${esc(sigP(o.pid))}</span>
+        <span class="bt"><em style="width:${totDe(o)/maxTot*100}%"></em><span style="width:${v/maxTot*100}%"></span></span>
+        <span class="bv">${fmtV(v)}${CM.metrica==="cond"?` / ${o.todas}`:""}</span></div>`;}).join(""):`<div class="vacio-msg">Sin causas en este periodo.</div>`)+`</div>`;
+  /* temáticas */
+  const partCols=filas.slice(0,10).map(f=>f.pid);if(sel&&!partCols.includes(sel)&&st[sel])partCols.push(sel);
+  const temaFilas=Object.keys(TEMAS).filter(t=>partCols.some(pid=>(st[pid]&&st[pid].temas[t])||0));
+  const maxT=Math.max(1,...temaFilas.flatMap(t=>partCols.map(pid=>(st[pid]&&st[pid].temas[t])||0)));
+  h+=`<div class="card"><h3>Por temática</h3><div class="exp">Qué partido acumula más ${esc(METRICAS[CM.metrica==="pers"?"cond":CM.metrica].corto)} en cada tipo de corrupción. Recuadro blanco: el más afectado de cada fila.</div>`+
+    (temaFilas.length?`<div class="mapa-calor"><table><thead><tr><th></th>${partCols.map(pid=>`<th>${esc(sigP(pid))}<i style="background:${colP(pid)}"></i></th>`).join("")}<th>Lidera</th></tr></thead><tbody>`+
+    temaFilas.map(t=>{const vals=partCols.map(pid=>(st[pid]&&st[pid].temas[t])||0),mx=Math.max(...vals),li=vals.indexOf(mx);
+      return `<tr><th class="lid">${esc(TEMAS[t])}</th>${vals.map((v,i)=>`<td data-pp="${partCols[i]}" data-t="${t}" class="${v?"":"cero"}${v&&i===li?" lider":""}" style="${v?`background:color-mix(in srgb,${colP(partCols[i])} ${Math.round(15+70*v/maxT)}%,transparent)`:""}">${v?(CM.metrica==="eur"?fmtE(v):fmtN(Math.round(v))):"·"}</td>`).join("")}<td><span class="lid-p" style="color:${colP(partCols[li])}">${mx?esc(sigP(partCols[li])):"—"}</span></td></tr>`;}).join("")+`</tbody></table></div>`
+    :`<div class="vacio-msg">Sin datos.</div>`)+`</div>`;
+  /* ministerios */
+  const mins={};cs.filter(c=>c.min).forEach(c=>{const g=grupoMin(c.min);const o=mins[g]=mins[g]||{n:g,casos:[],cond:0,eur:0,partidos:new Set()};o.casos.push(c);if(conCondena(c)){o.cond++;o.eur+=c.imp||0;}c.p.forEach(p=>o.partidos.add(p));});
+  const minL=Object.values(mins).sort((a,b)=>b.casos.length-a.casos.length||b.cond-a.cond||b.eur-a.eur);
+  h+=`<div class="card"><h3>Ministerios con más causas</h3><div class="exp">Causas por hechos cometidos desde un ministerio o un organismo que depende de él. Los ministerios que cambiaron de nombre se agrupan.</div>`+
+    (minL.length?`<div class="lista-min">${minL.map((o,i)=>`<div class="fila" data-min="${esc(o.n)}"><div><b>${i+1}. ${esc(o.n)}</b><br><span>${o.casos.map(c=>esc(c.corto)).join(" · ")}</span></div>
+      <div class="der"><b>${o.casos.length}</b><br><span>${o.cond} con condena${o.eur?" · "+fmtE(o.eur):""}</span><br><span>${[...o.partidos].map(sigP).join(" · ")}</span></div></div>`).join("")}</div>`
+    :`<div class="vacio-msg">Ninguna causa de este periodo afecta directamente a un ministerio.</div>`)+`</div>`;
+  /* legislaturas / presidentes */
+  const grupos=CM.agr==="leg"?LEGIS.map(l=>({id:l.id,n:l.n,sub:`${anioDe(l.desde)}–${l.hasta?anioDe(l.hasta):"hoy"}`,a:anioDe(l.desde),b:anioDe(l.hasta)}))
+    :PRESIDENTES.map(p=>({id:p.id,n:p.n,sub:`${anioDe(p.desde)}–${p.hasta?anioDe(p.hasta):"hoy"} · ${sigP(p.p)}`,a:anioDe(p.desde),b:anioDe(p.hasta),pp:p.p}));
+  const gVis=grupos.filter(g=>g.b>=A&&g.a<=B);
+  const cuentaG=gVis.map(g=>{const dentro=cs.filter(c=>c.d0<=g.b&&(c.d1||c.d0)>=g.a&&(CM.metrica==="todas"||conCondena(c)));
+    const porP={};dentro.forEach(c=>c.p.forEach(pid=>porP[pid]=(porP[pid]||0)+(CM.metrica==="eur"?(c.imp||0)/c.p.length:1)));return {g,porP,n:dentro.length,eur:dentro.reduce((s,c)=>s+(c.imp||0),0)};});
+  const maxG=Math.max(1,...cuentaG.map(x=>Object.values(x.porP).reduce((s,v)=>s+v,0)));
+  h+=`<div class="card"><h3>Por ${CM.agr==="leg"?"legislatura":"presidente del Gobierno"}</h3>
+    <div class="exp">Causas cuyos hechos coinciden con cada ${CM.agr==="leg"?"legislatura":"mandato"} (${CM.metrica==="todas"?"todas":"solo con condena"}), por partido. <span class="seg" id="cm-agr" style="display:inline-flex;vertical-align:middle;margin-left:6px"><button data-a="leg"${CM.agr==="leg"?' class="on"':""}>Legislaturas</button><button data-a="pres"${CM.agr==="pres"?' class="on"':""}>Presidentes</button></span></div>
+    <div class="legis">${cuentaG.map(x=>{const tot=Object.values(x.porP).reduce((s,v)=>s+v,0);
+      return `<div class="lg" data-g="${x.g.id}"><span class="ln">${esc(x.g.n)} <small>${esc(x.g.sub)}</small></span><span class="lb">${Object.entries(x.porP).sort((a,b)=>b[1]-a[1]).map(([pid,v])=>`<i title="${esc(sigP(pid))}: ${CM.metrica==="eur"?fmtE(v):v}" style="width:${v/maxG*100}%;background:${colP(pid)}"></i>`).join("")}</span><span class="lv">${CM.metrica==="eur"?fmtE(tot):Math.round(tot)}</span></div>`;}).join("")}</div></div>`;
+  /* intensidad por año de gobierno */
+  const ag=aniosGobierno(A,B);
+  const filasI=Object.entries(ag).filter(([pid,y])=>y>.2).map(([pid,y])=>{const o=st[pid]||{cond:0,todas:0,eur:0};const est=cs.filter(c=>c.amb==="estatal"&&c.p.includes(pid));
+    return {pid,y,cond:o.cond,todas:o.todas,est:est.length,estC:est.filter(conCondena).length,eur:o.eur};}).sort((a,b)=>b.estC/b.y-a.estC/a.y);
+  h+=`<div class="card"><h3>Intensidad · por año en el Gobierno de España</h3><div class="exp">Para comparar partidos que han gobernado distinto tiempo: causas estatales (desde el Gobierno central) por cada año en La Moncloa dentro del periodo elegido.</div>`+
+    (filasI.length?`<table class="tabla"><thead><tr><th>Partido</th><th>Años en el Gobierno</th><th>Causas estatales</th><th>Con condena</th><th>Con condena / año</th></tr></thead><tbody>${filasI.map(f=>`<tr class="${sel===f.pid?"sel":""}" style="--pc:${colP(f.pid)}"><td><span class="sw"></span>${esc(sigP(f.pid))}</td><td>${f.y.toLocaleString("es-ES",{maximumFractionDigits:1})}</td><td>${f.est}</td><td>${f.estC}</td><td>${(f.estC/f.y).toLocaleString("es-ES",{maximumFractionDigits:2})}</td></tr>`).join("")}</tbody></table>`
+    :`<div class="vacio-msg">Sin datos de gobierno en este periodo.</div>`)+`</div>`;
+  /* metodología */
+  h+=`<div class="card ancho metodo"><h3>Metodología</h3><ul>
+    <li><b>Qué cuenta como condena:</b> causas con sentencia condenatoria firme, no firme o con condenas parciales. Una causa abierta, archivada o con absolución no suma en las métricas de condena.</li>
+    <li><b>Causas compartidas:</b> si una causa afecta a varios partidos (p. ej. las tarjetas black), cuenta como una causa para cada uno y su importe se reparte a partes iguales.</li>
+    <li><b>Personas condenadas:</b> solo las que tienen ficha en esta base. Se asignan a su propio partido; los particulares (empresarios, intermediarios) se asignan a los partidos de la causa. Las sentencias suelen condenar a más personas: el número total aparece en cada causa cuando se conoce.</li>
+    <li><b>Estimación económica:</b> cifra de referencia de cada causa según la sentencia, la instrucción o la prensa (dinero desviado, comisiones, contratos amañados o perjuicio para el erario; se indica en cada ficha). Son órdenes de magnitud, no cifras contables.</li>
+    <li><b>Periodo:</b> por defecto, una causa entra en el periodo si sus hechos coinciden en algún año; se puede cambiar por el año en que se destapó o por el de la sentencia.</li>
+    <li><b>Presunción de inocencia:</b> las causas abiertas no prejuzgan la culpabilidad de nadie.</li></ul></div>`;
+  h+=`</div>`;
+  const cont=$("#cm");cont.innerHTML=h;
+  cont.querySelectorAll("#cm-met button").forEach(b=>b.onclick=()=>{CM.metrica=b.dataset.m;pintaCM();});
+  cont.querySelector("#cm-amb").onchange=e=>{CM.amb=e.target.value;pintaCM();};
+  cont.querySelectorAll("#cm-agr button").forEach(b=>b.onclick=()=>{CM.agr=b.dataset.a;pintaCM();});
+  cont.querySelectorAll("[data-pp]").forEach(el=>el.onclick=()=>{
+    S.partido=el.dataset.pp;
+    if(el.dataset.t){irACausas({tema:el.dataset.t});return;}
+    actualiza();
+  });
+  cont.querySelectorAll("[data-min]").forEach(el=>el.onclick=()=>{const g=el.dataset.min;const c=cs.filter(x=>grupoMin(x.min)===g);if(c.length===1)abrirCaso(c[0].id);else irACausas({q:""},c.map(x=>x.id));});
+  cont.querySelectorAll("[data-g]").forEach(el=>el.onclick=()=>{const id=el.dataset.g;if(CM.agr==="leg"){S.modo="leg";S.leg=id;}else{S.modo="pres";S.pres=id;}
+    $("#per-leg").value=S.leg;$("#per-pres").value=S.pres;actualiza();});
+}
+/* salta a la vista de causas con filtros preparados */
+function irACausas(f,ids){
+  if(f.tema){$("#cz-tema").value=f.tema;}
+  $("#cz-estado").value=CM.metrica==="todas"?"todos":"cond";
+  if(CM.amb!=="todos")$("#cz-amb").value=CM.amb;
+  ponVista("casos");actualiza();
+  if(ids&&ids.length){$("#cz-q").value="";const cards=$$("#cz-cuerpo .ccard");cards.forEach(c=>c.style.display=ids.includes(c.dataset.c)?"":"none");}
+}
+
+/* =====================================================================
+   ELECCIONES
+   ===================================================================== */
+const EL={tipo:"gen",ccaa:"and",id:null};
+const ideo=pid=>{const i=ORDEN_IDEO.indexOf(pid);return i<0?ORDEN_IDEO.indexOf("otros"):i;};
+const colR=r=>r.c||colP(r.p);
+const colG=e=>e.gc||(e.gp?colP(e.gp):null);
+function arena(){return EL.tipo==="gen"?E.generales:E.autonomicas.filter(e=>e.ccaa===EL.ccaa);}
+function enRangoE(e){if(S.modo==="todo")return true;const [A,B]=rango();return e.y>=A&&e.y<=B;}
+
+function hemiciclo(res,tot){
+  const W=600,Hh=318,cx=300,cy=300,RR=284;
+  const filas=tot>300?12:tot>120?8:tot>80?7:tot>55?6:tot>40?5:4;
+  const R0=.36,radios=[...Array(filas)].map((_,i)=>R0+(1-R0)*i/(filas-1));
+  const sumR=radios.reduce((a,b)=>a+b,0);
+  const cupos=radios.map(r=>Math.max(1,Math.round(tot*r/sumR)));
+  let dif=tot-cupos.reduce((a,b)=>a+b,0);for(let i=filas-1;dif!==0;i=(i-1+filas)%filas){cupos[i]+=Math.sign(dif);dif-=Math.sign(dif);}
+  const asientos=[];
+  radios.forEach((r,i)=>{const k=cupos[i];for(let j=0;j<k;j++){const a=Math.PI*(1-(k===1?.5:j/(k-1)));asientos.push({a,x:cx+Math.cos(a)*r*RR,y:cy-Math.sin(a)*r*RR});}});
+  asientos.sort((s1,s2)=>s2.a-s1.a||s1.y-s2.y);
+  const esp=Math.min((1-R0)/(filas-1),Math.PI*R0/Math.max(1,cupos[0]-1))*RR;
+  const rad=Math.max(2.2,Math.min(13,esp*.42));
+  const ord=[...res].sort((a,b)=>ideo(a.p)-ideo(b.p)||b.n-a.n);
+  let k=0,h=`<svg class="hemi" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Hemiciclo">`;
+  ord.forEach(r=>{for(let i=0;i<r.n&&k<asientos.length;i++,k++){const s=asientos[k];
+    const atenua=S.partido!=="todos"&&r.p!==S.partido;
+    h+=`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${colR(r)}"${atenua?' class="atenua"':""}><title>${esc(r.s)}: ${r.n}</title></circle>`;}});
+  h+=`<text class="tot" x="${cx}" y="${cy-18}">${tot}</text><text class="mayo" x="${cx}" y="${cy}">mayoría absoluta: ${Math.floor(tot/2)+1}</text></svg>`;
+  return h;
+}
+
+function evolucion(lista){
+  if(lista.length<2)return `<div class="vacio-msg">Hace falta más de una elección en el periodo para ver la evolución.</div>`;
+  const W=900,Hh=300,m={l:40,r:16,t:14,b:30};
+  const t0=new Date(lista[0].f).getTime(),t1=new Date(lista[lista.length-1].f).getTime();
+  const X=f=>m.l+(new Date(f).getTime()-t0)/Math.max(1,t1-t0)*(W-m.l-m.r);
+  const series={};
+  lista.forEach(e=>{const ag={};e.res.forEach(r=>{if(r.p==="otros")return;ag[r.p]=(ag[r.p]||0)+r.n;});
+    Object.entries(ag).forEach(([pid,n])=>{(series[pid]=series[pid]||[]).push({f:e.f,y:e.y,v:n/e.tot*100,n,tot:e.tot});});});
+  let pids=Object.keys(series).filter(pid=>Math.max(...series[pid].map(p=>p.v))>=4||pid===S.partido);
+  pids.sort((a,b)=>Math.max(...series[b].map(p=>p.v))-Math.max(...series[a].map(p=>p.v)));
+  const maxV=Math.min(100,Math.ceil(Math.max(10,...pids.flatMap(pid=>series[pid].map(p=>p.v)))/10)*10);
+  const Y=v=>Hh-m.b-v/maxV*(Hh-m.t-m.b);
+  let h=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Evolución de escaños">`;
+  for(let v=0;v<=maxV;v+=maxV>50?20:10)h+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axt" x="${m.l-6}" y="${Y(v)+3.5}" text-anchor="end">${v}%</text>`;
+  const paso=Math.ceil(lista.length/12);
+  lista.forEach((e,i)=>{if(i%paso===0||i===lista.length-1)h+=`<text class="axt" x="${X(e.f)}" y="${Hh-10}" text-anchor="middle">${e.y}</text>`;});
+  pids.forEach(pid=>{
+    const pts=series[pid].map(p=>`${X(p.f).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
+    const cls=S.partido==="todos"?"":(pid===S.partido?" grueso":" fino");
+    h+=`<polyline class="ser${cls}" points="${pts}" stroke="${colP(pid)}"/>`;
+    series[pid].forEach(p=>{h+=`<circle class="pt" cx="${X(p.f).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="${pid===S.partido?4.5:3.2}" fill="${colP(pid)}"><title>${esc(sigP(pid))} · ${p.y}: ${p.n} de ${p.tot} escaños (${p.v.toFixed(1)} %)</title></circle>`;});
+  });
+  h+=`</svg><div class="leyenda">${pids.map(pid=>`<span data-pp="${pid}" style="--pc:${colP(pid)}"><i></i>${esc(sigP(pid))}</span>`).join("")}</div>`;
+  return h;
+}
+
+function mapaGobiernos(){
+  const [A0,B0]=rango(),A=Math.max(1980,S.modo==="todo"?1980:A0),B=Math.min(ANIO,S.modo==="todo"?ANIO:B0);
+  const anios=[];for(let y=A;y<=B;y++)anios.push(y);
+  if(!anios.length)return "";
+  const ccaa=Object.entries(E.ccaa).sort((a,b)=>a[1].localeCompare(b[1],"es"));
+  let h=`<div class="gobs"><table><thead><tr><th></th>${anios.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody>`;
+  ccaa.forEach(([id,nom])=>{
+    const els=E.autonomicas.filter(e=>e.ccaa===id).sort((a,b)=>a.f.localeCompare(b.f));
+    h+=`<tr><th>${esc(nom)}</th>`;
+    anios.forEach(y=>{
+      let e=null;for(const x of els){if(x.y<=y)e=x;else break;}
+      if(!e){h+=`<td class="nada"></td>`;return;}
+      const elec=els.some(x=>x.y===y),gp=e.gp;
+      const at=S.partido!=="todos"&&gp!==S.partido;
+      h+=`<td data-el="${e.id}" class="${elec?"elec":""}${at?" atenua":""}" style="background:${colG(e)||"var(--line2)"}" title="${esc(nom)} ${y}: ${esc(e.gob)}"></td>`;
+    });
+    h+=`</tr>`;
+  });
+  return h+`</tbody></table></div>`;
+}
+function franjaPresidentes(){
+  const [A0,B0]=rango(),A=S.modo==="todo"?1977:A0,B=S.modo==="todo"?ANIO:B0;
+  const anios=[];for(let y=A;y<=B;y++)anios.push(y);
+  const presDe=y=>{let p=null;PRESIDENTES.forEach(x=>{if(anioDe(x.desde)<=y)p=x;});return p;};
+  return `<div class="gobs"><table><thead><tr><th></th>${anios.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody><tr><th>Presidencia</th>${anios.map(y=>{const p=presDe(y);
+    return p?`<td class="${S.partido!=="todos"&&p.p!==S.partido?"atenua":""}" style="background:${colP(p.p)}" title="${y}: ${esc(p.n)} (${esc(sigP(p.p))})"></td>`:`<td class="nada"></td>`;}).join("")}</tr></tbody></table></div>`;
+}
+
+function pintaEL(){
+  const todas=arena();
+  let lista=todas.filter(enRangoE),nota="";
+  if(!lista.length){lista=todas;nota=`<div class="aviso-cm">No hubo elecciones ${EL.tipo==="gen"?"generales":"en "+esc(E.ccaa[EL.ccaa])} en el periodo elegido (${esc(textoPeriodo())}). Se muestran todas.</div>`;}
+  let e=lista.find(x=>x.id===EL.id);if(!e){e=lista[lista.length-1];EL.id=e.id;}
+  const nombreArena=EL.tipo==="gen"?"Elecciones generales · Congreso de los Diputados":`Elecciones autonómicas · ${E.ccaa[EL.ccaa]}`;
+  let h=`<div class="titulo-sec">Resultados electorales <small>${esc(textoPeriodo())}</small></div>`;
+  h+=`<div class="el-ctl"><div class="seg" id="el-tipo"><button data-t="gen"${EL.tipo==="gen"?' class="on"':""}>Generales</button><button data-t="aut"${EL.tipo==="aut"?' class="on"':""}>Autonómicas</button></div>`+
+    (EL.tipo==="aut"?`<select class="selx" id="el-ccaa">${Object.entries(E.ccaa).sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${EL.ccaa===k?" selected":""}>${esc(v)}</option>`).join("")}</select>`:"")+`</div>`;
+  h+=nota;
+  h+=`<div class="tl" id="el-tl">${lista.map(x=>{const g=x.res[0];return `<button data-id="${x.id}"${x.id===e.id?' class="on"':""} style="--pc:${colG(x)||colR(g)}" title="${fechaLarga(x.f)}">${x.y}${lista.filter(z=>z.y===x.y).length>1?" · "+MESES[+x.f.slice(5,7)-1].slice(0,3):""}<i></i></button>`;}).join("")}</div>`;
+  const ord=[...e.res].sort((a,b)=>b.n-a.n||(b.v||0)-(a.v||0));
+  const maxN=Math.max(...ord.map(r=>r.n));
+  h+=`<div class="el-grid"><div class="card"><div class="el-tit">${esc(nombreArena)}${e.prov?'<span class="prov">ESCRUTINIO PROVISIONAL</span>':""}</div>
+    <div class="el-sub">${fechaLarga(e.f)} · ${e.tot} escaños${e.part?` · participación ${e.part.toLocaleString("es-ES")} %`:""}</div>
+    ${hemiciclo(e.res,e.tot)}
+    <div class="gob" style="--pc:${colG(e)||"var(--cian)"}"><div class="k">Gobierno y pactos</div><p>${esc(e.gob||"—")}</p></div></div>
+    <div class="card"><h3>Escaños por candidatura</h3><div class="exp">Solo candidaturas con representación. Los colores agrupan cada candidatura con su partido de referencia.</div>
+    <table class="tabla"><thead><tr><th>Candidatura</th><th>Escaños</th><th>% voto</th><th style="width:38%"></th></tr></thead><tbody>
+    ${ord.map(r=>`<tr class="${S.partido===r.p?"sel":""}" style="--pc:${colR(r)}"><td><span class="sw"></span>${esc(r.s)}${r.p!=="otros"&&sigP(r.p)!==r.s?` <small style="color:var(--apagado);font-family:var(--mono);font-weight:400">${esc(sigP(r.p))}</small>`:""}</td><td><b>${r.n}</b></td><td>${r.v!=null?r.v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2}):"—"}</td>
+      <td><span style="display:block;height:10px;border-radius:3px;background:${colR(r)};width:${r.n/maxN*100}%;opacity:.85"></span></td></tr>`).join("")}</tbody></table></div></div>`;
+  h+=`<div class="card ancho evol" style="margin-top:12px"><h3>Evolución · porcentaje de escaños</h3><div class="exp">${esc(nombreArena)}, ${lista.length} elecciones${S.partido!=="todos"?` · resaltado: ${esc(sigP(S.partido))}`:""}. Pasa el ratón por los puntos para ver los escaños.</div>${evolucion(lista)}</div>`;
+  if(EL.tipo==="aut")h+=`<div class="card ancho" style="margin-top:12px"><h3>Quién gobernaba cada comunidad</h3><div class="exp">Partido del presidente investido tras cada elección (borde blanco: año electoral). No recoge mociones de censura ni relevos a mitad de legislatura: están descritos en el texto de cada elección. Pulsa una casilla para verla.</div>${mapaGobiernos()}</div>`;
+  else h+=`<div class="card ancho" style="margin-top:12px"><h3>Presidencia del Gobierno de España</h3><div class="exp">Partido del presidente del Gobierno cada año.</div>${franjaPresidentes()}</div>`;
+  h+=`<p style="font-family:var(--mono);font-size:10px;color:var(--apagado);margin-top:14px;line-height:1.6">Fuente: ${esc(E.fuentes)} Ceuta y Melilla eligen sus asambleas en las municipales y no se incluyen.</p>`;
+  const cont=$("#el");cont.innerHTML=h;
+  cont.querySelectorAll("#el-tipo button").forEach(b=>b.onclick=()=>{EL.tipo=b.dataset.t;EL.id=null;pintaEL();});
+  const sc=cont.querySelector("#el-ccaa");if(sc)sc.onchange=ev=>{EL.ccaa=ev.target.value;EL.id=null;pintaEL();};
+  cont.querySelectorAll("#el-tl button").forEach(b=>b.onclick=()=>{EL.id=b.dataset.id;pintaEL();});
+  const tl=cont.querySelector("#el-tl .on");if(tl)tl.scrollIntoView({block:"nearest",inline:"center"});
+  cont.querySelectorAll("[data-el]").forEach(td=>td.onclick=()=>{const x=E.autonomicas.find(z=>z.id===td.dataset.el);if(x){EL.ccaa=x.ccaa;EL.id=x.id;pintaEL();}});
+  cont.querySelectorAll(".leyenda [data-pp]").forEach(el=>el.onclick=()=>{S.partido=S.partido===el.dataset.pp?"todos":el.dataset.pp;actualiza();});
+}
+
+/* =====================================================================
+   VISTAS, ACTUALIZACIÓN Y ARRANQUE
+   ===================================================================== */
+let sucio={red:true,casos:true,cm:true,el:true};
+function pintaVista(){
+  const v=S.vista;if(!sucio[v])return;sucio[v]=false;
+  if(v==="red"){construyeRed();pintaGente();pintaCasos();pintaRelojes();if(modoRed==="lista")pintaListaRed();}
+  else if(v==="casos")pintaVistaCasos();
+  else if(v==="cm")pintaCM();
+  else pintaEL();
+}
+function ponVista(v){
+  S.vista=v;$("#app").dataset.vista=v;
+  $$(".sec,#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(window.ESPACIO3D){if(v==="red"&&modo3D)ESPACIO3D.sigue();else ESPACIO3D.pausa();}
+  pintaVista();guardaHash();
+  const sc=$(".v-"+v);if(sc&&v!=="red")sc.scrollTop=0;
+}
+$$(".sec,#tabbar button").forEach(b=>b.onclick=()=>ponVista(b.dataset.v));
+function actualiza(){
+  calculaVisibles();pintaCabecera();pintaPartidos();pintaPeriodo();contadoresEstado();
+  sucio={red:true,casos:true,cm:true,el:true};
+  pintaVista();guardaHash();
+}
+
+let modoInicial="2d";
+/* --- estado en la dirección (para compartir enlaces a una vista concreta) --- */
+function guardaHash(){
+  const q=new URLSearchParams();
+  if(S.vista!=="red")q.set("v",S.vista);
+  if(modoRed!=="2d")q.set("vm",modoRed);
+  if(S.partido!=="todos")q.set("p",S.partido);
+  if(S.modo!=="todo"){q.set("m",S.modo);
+    if(S.modo==="anio")q.set("y",S.anio);
+    if(S.modo==="rango"){q.set("a",S.a);q.set("b",S.b);}
+    if(S.modo==="pres")q.set("pr",S.pres);
+    if(S.modo==="leg")q.set("l",S.leg);
+    if(S.ref!=="hechos")q.set("r",S.ref);}
+  const h=q.toString();
+  try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search);}catch(e){}
+}
+function leeHash(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  const v=q.get("v");if(["red","casos","cm","el"].includes(v))S.vista=v;
+  const vm=q.get("vm");if(["3d","lista"].includes(vm))modoInicial=vm;
+  const p=q.get("p");if(p&&PART[p])S.partido=p;
+  const m=q.get("m");if(["anio","rango","pres","leg"].includes(m))S.modo=m;
+  const y=+q.get("y");if(y>=1977&&y<=ANIO)S.anio=y;
+  const a=+q.get("a"),b=+q.get("b");if(a>=1977&&a<=ANIO)S.a=a;if(b>=1977&&b<=ANIO)S.b=b;
+  const pr=q.get("pr");if(pr&&presPorId[pr])S.pres=pr;
+  const l=q.get("l");if(l&&legPorId[l])S.leg=l;
+  const r=q.get("r");if(["destape","sentencia"].includes(r))S.ref=r;
+  $("#per-anio").value=S.anio;$("#per-a").value=S.a;$("#per-b").value=S.b;$("#per-pres").value=S.pres;$("#per-leg").value=S.leg;$("#per-ref").value=S.ref;
+}
+
+/* --- modo claro / oscuro --- */
+function ponTema(t){
+  const raiz=document.documentElement;
+  raiz.classList.add("cambiando-tema");
+  if(t==="light")raiz.dataset.theme="light";else delete raiz.dataset.theme;
+  try{localStorage.setItem("presoe-tema",t);}catch(e){}
+  const claro=t==="light";
+  $("#tema").setAttribute("aria-label",claro?"Cambiar a modo oscuro":"Cambiar a modo claro");
+  $("#tema").title=claro?"Cambiar a modo oscuro":"Cambiar a modo claro";
+  document.querySelector('meta[name="theme-color"]').content=claro?"#ffffff":"#07090f";
+  if(window.ESPACIO3D)ESPACIO3D.tema();
+  setTimeout(()=>raiz.classList.remove("cambiando-tema"),300);
+}
+$("#tema").onclick=()=>ponTema(document.documentElement.dataset.theme==="light"?"dark":"light");
+if(document.documentElement.dataset.theme==="light")ponTema("light");
+
+/* --- en la web abierta desde un iPhone, aviso de la app --- */
+(function(){
+  const av=$("#aviso-app");if(!av)return;
+  const ios=/iPhone|iPod/.test(navigator.userAgent);
+  let visto=false;try{visto=!!localStorage.getItem("el-aviso-app");}catch(e){}
+  if(ios&&!visto)av.hidden=false;
+  $("#aviso-app-x").onclick=e=>{e.preventDefault();e.stopPropagation();av.hidden=true;try{localStorage.setItem("el-aviso-app","1");}catch(_){}}
+})();
+
+/* --- arranque --- */
+$("#stamp").textContent=`Causas 2018-hoy: ${D.actualizado_datos||"—"} · Histórico: ${H.generado||"—"} · Elecciones: ${E.generado||"—"} · Titulares: ${D.actualizado_ticker||"—"}.`;
+leeHash();
+$("#app").dataset.vista=S.vista;
+$$(".sec,#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.vista));
+actualiza();
+if(modoInicial!=="2d")ponModoRed(modoInicial);
+cargaFotos();
+
+/* =====================================================================
+   APP PARA IPHONE · navegación, hojas inferiores, instalación y modo sin conexión
+   ===================================================================== */
+(function(){
+  const TITULOS={red:"Red",casos:"Causas",cm:"Corruptómetro",el:"Elecciones"};
+  const velo=$("#hoja-velo");let hojaAbierta=null;
+  function abreHoja(id){cierraHoja();hojaAbierta=$(id);hojaAbierta.classList.add("open");velo.classList.add("open");}
+  function cierraHoja(){if(hojaAbierta)hojaAbierta.classList.remove("open");hojaAbierta=null;velo.classList.remove("open");}
+  velo.onclick=cierraHoja;
+  $$(".hoja .hoja-ok").forEach(b=>b.onclick=cierraHoja);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")cierraHoja();});
+  /* deslizar hacia abajo para cerrar (hojas y ficha) */
+  function arrastreCierre(panel,cerrar,asidero){
+    let y0=null,dy=0;
+    asidero.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;dy=0;panel.style.transition="none";},{passive:true});
+    asidero.addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);panel.style.transform=`translate(-50%,${dy}px)`;},{passive:true});
+    asidero.addEventListener("touchend",()=>{if(y0==null)return;panel.style.transition="";panel.style.transform="";if(dy>90)cerrar();y0=null;});
+  }
+  $$(".hoja").forEach(h=>arrastreCierre(h,cierraHoja,h.querySelector(".hoja-h")));
+  arrastreCierre($("#detalle"),cierra,$("#detalle .det-h"));
+
+  /* píldoras de la cabecera */
+  $("#ap-partido").onclick=()=>abreHoja("#hoja-partido");
+  $("#ap-periodo").onclick=()=>abreHoja("#hoja-periodo");
+  $("#partidos").addEventListener("click",e=>{if(e.target.closest(".ptab"))setTimeout(cierraHoja,120);});
+  function refrescaCabecera(){
+    const p=S.partido==="todos"?null:PART[S.partido];
+    const bp=$("#ap-partido");bp.querySelector("span").textContent=p?p.s:"Todos los partidos";
+    bp.style.setProperty("--pc",p?p.col:"");if(!p)bp.style.removeProperty("--pc");
+    $("#ap-periodo span").textContent=S.modo==="todo"?"1977–hoy":textoPeriodo();
+    $("#ap-titulo").textContent=TITULOS[S.vista]||"Estado Letárgico";
+    const ref={hechos:"cuyos hechos coinciden con el periodo en algún año",destape:"que se destaparon en el periodo",sentencia:"que se sentenciaron en el periodo"}[S.ref];
+    $("#hoja-periodo-nota").textContent=S.modo==="todo"?"Se muestran todas las causas desde 1977.":`Se muestran las causas ${ref}.`;
+  }
+  const actualizaBase=actualiza;
+  actualiza=function(){actualizaBase();refrescaCabecera();};
+  const ponVistaBase=ponVista;
+  ponVista=function(v){cierraHoja();ponVistaBase(v);refrescaCabecera();};
+
+  /* «Más» */
+  $("#ap-mas").onclick=()=>{
+    $("#mas-ticker").innerHTML=(D.ticker||[]).slice(0,10).map(([d,t])=>`<div><small>${esc(d)}</small>${esc(t)}</div>`).join("")||"<div>Sin titulares.</div>";
+    abreHoja("#hoja-mas");
+  };
+  $("#mas-actualizar").onclick=()=>{location.reload();};
+
+  /* guía de instalación: solo en Safari del iPhone/iPad y fuera de la app instalada */
+  const instalada=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  function guia(){$("#instala").hidden=false;}
+  $("#instala-ok").onclick=()=>{$("#instala").hidden=true;try{localStorage.setItem("el-guia-vista","1");}catch(e){}};
+  $("#mas-instalar").onclick=()=>{cierraHoja();guia();};
+  try{if(esIOS&&!instalada&&!localStorage.getItem("el-guia-vista"))setTimeout(guia,900);}catch(e){}
+  if(instalada)$("#mas-instalar").hidden=true;
+
+  /* modo sin conexión: guarda la app y los datos para abrirla sin internet */
+  if("serviceWorker" in navigator&&location.protocol!=="file:"){
+    window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  }
+  refrescaCabecera();
+})();
+</script>
+</body>
+</html>

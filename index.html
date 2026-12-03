@@ -497,6 +497,7 @@ footer .src{margin-left:auto;text-align:right}
 .selx:focus{border-color:var(--cian)}
 .per-extra{display:flex;align-items:center;gap:6px}
 .per-extra[hidden]{display:none}
+.per-lab{font-family:var(--mono);font-size:10px;color:var(--apagado);letter-spacing:.04em}
 .per-res{font-family:var(--mono);font-size:10px;color:var(--cian);letter-spacing:.04em;white-space:nowrap}
 #app[data-vista="cm"] .filtros,#app[data-vista="el"] .filtros{display:none}
 
@@ -757,6 +758,15 @@ footer .src{margin-left:auto;text-align:right}
   .acc-b{padding:4px 12px 14px}
 }
 @media (prefers-reduced-motion:reduce){.acc.destello{animation:none}}
+
+/* ---------- aviso de la app en iPhone (solo web) ---------- */
+.aviso-app{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;
+  background:var(--vidrio);border:1px solid var(--line2);box-shadow:0 10px 30px var(--sombra);text-decoration:none;color:var(--tinta);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.aviso-app[hidden]{display:none}
+.aviso-app img{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.aviso-app span{flex:1;font-size:12.5px;color:var(--apagado);line-height:1.35}
+.aviso-app b{display:block;font-family:var(--disp);font-size:14px;color:var(--fuerte);letter-spacing:.03em}
+.aviso-app button{background:none;border:0;color:var(--apagado);font-size:14px;padding:6px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -798,7 +808,7 @@ footer .src{margin-left:auto;text-align:right}
       <button data-m="leg">Legislatura</button>
     </div>
     <span class="per-extra" id="pe-anio" hidden><select class="selx" id="per-anio" aria-label="Año"></select></span>
-    <span class="per-extra" id="pe-rango" hidden><select class="selx" id="per-a" aria-label="Desde"></select>–<select class="selx" id="per-b" aria-label="Hasta"></select></span>
+    <span class="per-extra" id="pe-rango" hidden><label class="per-lab" for="per-a">Desde</label><select class="selx" id="per-a" aria-label="Desde"></select><label class="per-lab" for="per-b">hasta</label><select class="selx" id="per-b" aria-label="Hasta"></select></span>
     <span class="per-extra" id="pe-pres" hidden><select class="selx" id="per-pres" aria-label="Presidente del Gobierno"></select></span>
     <span class="per-extra" id="pe-leg" hidden><select class="selx" id="per-leg" aria-label="Legislatura"></select></span>
     <select class="selx" id="per-ref" aria-label="Fecha de referencia" title="Qué fecha de cada causa se compara con el periodo">
@@ -870,7 +880,7 @@ footer .src{margin-left:auto;text-align:right}
     <div class="cz">
       <div class="cz-bar">
         <div class="seg" id="cz-modo"><button data-m="causas" class="on">Causas</button><button data-m="gente">Implicados</button></div>
-        <input type="search" id="cz-q" placeholder="Buscar causa, persona, lugar o delito…" autocomplete="off">
+        <input type="search" id="cz-q" placeholder="Buscar causa, persona, lugar, delito o año (2010-2012)…" autocomplete="off">
         <select class="selx" id="cz-estado" aria-label="Estado judicial">
           <option value="todos">Cualquier estado</option>
           <option value="cond">Con condena</option>
@@ -920,6 +930,7 @@ footer .src{margin-left:auto;text-align:right}
 
 </div>
 
+<a class="aviso-app" id="aviso-app" href="app.html" hidden><img src="icono-180.png" alt=""><span><b>App para iPhone</b>Ábrela y añádela a tu pantalla de inicio</span><button type="button" id="aviso-app-x" aria-label="Cerrar">✕</button></a>
 <div class="scrim" id="scrim"></div>
 <section class="detalle" id="detalle" role="dialog" aria-modal="true" aria-labelledby="det-titulo">
   <div class="det-h">
@@ -1035,12 +1046,14 @@ function nombreCorto(n){
   if(s.length>20){const cut=s.slice(0,19);s=cut.slice(0,cut.lastIndexOf(" ")>8?cut.lastIndexOf(" "):19)+"…";}
   return s;
 }
+/* «LEIRE DÍEZ» → «Leire Díez» (los nombres de datos.js vienen en mayúsculas) */
+const tituloCaso=s=>String(s).toLowerCase().replace(/(^|[\s·\-(«])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|El|Y|E|En|A)\b/g,(w,_,i)=>i?w.toLowerCase():w);
 const iniciales=n=>n.replace(/\b(de|del|la|los|las|y|i)\b/gi," ").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 
 const CASOS=[];
 D.casos.forEach(c=>{
   const kx=KX[c.id]||{};
-  CASOS.push({id:c.id,code:c.code,n:c.alias?`${c.nombre.charAt(0)+c.nombre.slice(1).toLowerCase()} · ${c.alias}`:c.nombre,
+  CASOS.push({id:c.id,code:c.code,n:c.alias?`${tituloCaso(c.nombre)} · ${c.alias}`:tituloCaso(c.nombre),
     corto:c.nombre,alias:c.alias||"",p:kx.p||["psoe"],amb:kx.amb||"estatal",t:kx.t||"España",d0:kx.d0||2018,d1:kx.d1||ANIO,
     y:kx.y||null,ys:kx.ys||null,st:stDeFase(c,kx),tema:kx.tema||"otr",del_:c.delitos||[],res:c.resumen||"",w:null,
     imp:kx.imp??null,impT:kx.impT||null,min:kx.min||null,ncond:null,pers:[],cur:c});
@@ -1093,6 +1106,17 @@ function enPeriodo(c){
   return a<=B&&b>=A;
 }
 const enPartido=(c,pid=S.partido)=>pid==="todos"||c.p.includes(pid);
+/* el buscador entiende años: «2010», «2010-2012», «2010 a 2012» */
+function aniosDeBusqueda(q){
+  const m=String(q||"").trim().match(/^((?:19|20)\d{2})(?:\s*(?:-|–|—|a|al|hasta)\s*((?:19|20)\d{2}))?$/i);
+  if(!m)return null;const a=+m[1],b=m[2]?+m[2]:a;return [Math.min(a,b),Math.max(a,b)];
+}
+function casaBusqueda(c,qOriginal){
+  const r=aniosDeBusqueda(qOriginal);
+  if(r){const [A,B]=r;return (c.d0<=B&&(c.d1||c.d0)>=A)||(c.y>=A&&c.y<=B)||(c.ys>=A&&c.ys<=B);}
+  const q=norm(qOriginal);
+  return norm([c.n,c.alias,c.t,c.res,(c.del_||[]).join(" "),c.pers.map(id=>porId[id]?porId[id].nombre:"").join(" ")].join(" ")).includes(q);
+}
 let VIS={casos:[],gente:[],cset:new Set(),pset:new Set()};
 function calculaVisibles(){
   const casos=CASOS.filter(c=>enPartido(c)&&enPeriodo(c));
@@ -1170,8 +1194,10 @@ function pintaPartidos(){
   $("#cz-tema").innerHTML=`<option value="todos">Todas las temáticas</option>`+Object.entries(TEMAS).map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join("");
   $$("#per-modo button").forEach(b=>b.onclick=()=>{S.modo=b.dataset.m;actualiza();});
   $("#per-anio").onchange=e=>{S.anio=+e.target.value;actualiza();};
-  $("#per-a").onchange=e=>{S.a=+e.target.value;actualiza();};
-  $("#per-b").onchange=e=>{S.b=+e.target.value;actualiza();};
+  /* si «desde» queda después de «hasta», se intercambian para que el rango siempre se lea bien */
+  const ordenaRango=()=>{if(S.a>S.b){[S.a,S.b]=[S.b,S.a];$("#per-a").value=S.a;$("#per-b").value=S.b;}};
+  $("#per-a").onchange=e=>{S.a=+e.target.value;ordenaRango();actualiza();};
+  $("#per-b").onchange=e=>{S.b=+e.target.value;ordenaRango();actualiza();};
   $("#per-pres").onchange=e=>{S.pres=e.target.value;actualiza();};
   $("#per-leg").onchange=e=>{S.leg=e.target.value;actualiza();};
   $("#per-ref").onchange=e=>{S.ref=e.target.value;actualiza();};
@@ -1180,7 +1206,8 @@ function pintaPeriodo(){
   $$("#per-modo button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.modo));
   ["anio","rango","pres","leg"].forEach(m=>$("#pe-"+m).hidden=S.modo!==m);
   $("#per-ref").hidden=S.modo==="todo";
-  $("#per-res").textContent=S.modo==="rango"?"":"";
+  $("#per-res").textContent=S.modo==="todo"?"":`· ${VIS.casos.length} causas`;
+  $("#per-res").title=S.ref==="hechos"?"Entran las causas cuyos hechos coinciden con el periodo en algún año":S.ref==="destape"?"Entran las causas que se destaparon en el periodo":"Entran las causas sentenciadas en el periodo";
 }
 
 /* =====================================================================
@@ -1365,7 +1392,7 @@ function disposicion(cs,ps,rels){
   const asp=1700/1160;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw;}else{const nh=w/asp;y0-=(nh-h)/2;h=nh;}
   /* encuadre inicial legible: como mucho ~2,3 veces el mapa original, centrado en el grupo central */
   const c0=anc[centro]||{x:0,y:0};let ini={x:x0,y:y0,w,h};
-  const maxW=window.innerWidth<640?1150:2400;
+  const maxW=window.innerWidth<640?(document.body.classList.contains("es-app")?820:1150):2400;
   if(w>maxW){const iw=maxW,ih=iw/asp;ini={x:Math.max(x0,Math.min(x0+w-iw,c0.x-iw/2)),y:Math.max(y0,Math.min(y0+h-ih,c0.y-ih/2)),w:iw,h:ih};}
   return {pos,vb:{x:x0,y:y0,w,h},ini};
 }
@@ -1596,7 +1623,9 @@ const TITULO2D=$("#map-titulo").innerHTML;
 const TITULO3D='<span class="desk">3D flotante · arrastra para girar · rueda para acercar · clic derecho para desplazar</span><span class="movil">3D · un dedo gira · dos dedos acercan</span>';
 let promesa3D=null;
 function cargaScript(u){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>ko(new Error(u));document.head.appendChild(s);});}
-function carga3D(){if(!promesa3D)promesa3D=LIB3D.reduce((p,u)=>p.then(()=>cargaScript(u)),Promise.resolve());return promesa3D;}
+/* copia local en lib3d/ (la lleva la app nativa): primero en file://, si no como respaldo */
+function cargaLib(u){const l="lib3d/"+u.split("/").pop(),[a,b]=location.protocol==="file:"?[l,u]:[u,l];return cargaScript(a).catch(()=>cargaScript(b));}
+function carga3D(){if(!promesa3D)promesa3D=LIB3D.reduce((p,u)=>p.then(()=>cargaLib(u)),Promise.resolve());return promesa3D;}
 function webglOK(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){return false;}}
 
 /* ---------- modos de visualización de la red: 2D · 3D flotante · listado ---------- */
@@ -1973,7 +2002,7 @@ function pintaVistaCasos(){
     if(fe!=="todos"&&ST[c.st].g!==fe)return false;
     if(ft!=="todos"&&c.tema!==ft)return false;
     if(fa!=="todos"&&c.amb!==fa)return false;
-    if(q){const txt=norm([c.n,c.alias,c.t,c.res,(c.del_||[]).join(" "),c.pers.map(id=>porId[id]?porId[id].nombre:"").join(" ")].join(" "));if(!txt.includes(q))return false;}
+    if(q&&!casaBusqueda(c,$("#cz-q").value))return false;
     return true;
   });
   const cmp={reciente:ordenCasos,antiguo:(a,b)=>a.d0-b.d0||a.d1-b.d1,importe:(a,b)=>(b.imp||0)-(a.imp||0),nombre:(a,b)=>a.n.localeCompare(b.n,"es")}[ord];
@@ -1988,7 +2017,7 @@ function pintaVistaCasos(){
   cuerpo.innerHTML=`<div class="rejilla-c">${lista.map(c=>{
     const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
     return `<div class="ccard" data-c="${c.id}"><span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
-      <div class="cc-top"><h4>${esc(c.cur?c.cur.nombre.charAt(0)+c.cur.nombre.slice(1).toLowerCase():c.n)}</h4><span class="pill ${m.cls}">${m.corto}</span></div>
+      <div class="cc-top"><h4>${esc(c.cur?tituloCaso(c.cur.nombre):c.n)}</h4><span class="pill ${m.cls}">${m.corto}</span></div>
       <div class="cc-sub">${c.p.map(pmini).join(" ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(AMBITO[c.amb]||"")}${c.alias&&!c.cur?" · «"+esc(c.alias)+"»":c.cur?" · "+esc(c.alias):""}</div>
       <div class="cc-res">${esc(c.res)}</div>
       <div class="cc-pie">${c.imp?`<span class="cc-imp">${fmtE(c.imp)}</span>`:""}<span class="cc-tema">${esc(TEMAS[c.tema]||"")}</span>
@@ -2029,7 +2058,7 @@ function rellenaAcordeon(d){
 }
 function montaListaRed(){
   if(lrMontado)return;lrMontado=true;
-  $("#lista-red").innerHTML=`<div class="lr-bar"><input type="search" id="lr-q" placeholder="Buscar causa, persona, lugar o delito…" autocomplete="off">
+  $("#lista-red").innerHTML=`<div class="lr-bar"><input type="search" id="lr-q" placeholder="Buscar causa, persona, lugar, delito o año…" autocomplete="off">
     <select class="selx" id="lr-orden" aria-label="Orden"><option value="reciente">Más recientes primero</option><option value="antiguo">Más antiguas primero</option><option value="importe">Mayor importe</option><option value="nombre">Por nombre</option></select>
     <button class="lr-btn" id="lr-abre">Desplegar todo</button><button class="lr-btn" id="lr-cierra">Plegar todo</button><span class="lr-cuenta" id="lr-cuenta"></span></div><div id="lr-items"></div>`;
   $("#lr-q").addEventListener("input",()=>pintaListaRed());
@@ -2044,7 +2073,7 @@ function pintaListaRed(){
   const q=norm($("#lr-q").value);
   let lista=VIS.casos.filter(c=>{
     if(S.estado!=="todos"&&!c.pers.some(id=>porId[id]&&pasaFiltro(porId[id])))return false;
-    if(q){const txt=norm([c.n,c.alias,c.t,c.res,(c.del_||[]).join(" "),c.pers.map(id=>porId[id]?porId[id].nombre:"").join(" ")].join(" "));if(!txt.includes(q))return false;}
+    if(q&&!casaBusqueda(c,$("#lr-q").value))return false;
     return true;
   });
   const cmp={reciente:ordenCasos,antiguo:(a,b)=>a.d0-b.d0||a.d1-b.d1,importe:(a,b)=>(b.imp||0)-(a.imp||0),nombre:(a,b)=>a.n.localeCompare(b.n,"es")}[lrOrden];
@@ -2057,7 +2086,7 @@ function pintaListaRed(){
   }
   cont.innerHTML=lista.map(c=>{
     const m=ST[c.st],ps=c.pers.map(id=>porId[id]).filter(Boolean);
-    const nombre=c.cur?c.cur.nombre.charAt(0)+c.cur.nombre.slice(1).toLowerCase()+(c.alias?" · "+c.alias:""):c.n;
+    const nombre=c.cur?tituloCaso(c.cur.nombre)+(c.alias?" · "+c.alias:""):c.n;
     return `<details class="acc" data-c="${c.id}"${abiertos.has(c.id)?" open":""}><summary>
       <span class="franja">${c.p.map(pid=>`<i style="background:${colP(pid)}"></i>`).join("")}</span>
       <span class="acc-n"><b><span class="c-code">${esc(c.code)}</span>${esc(nombre)}</b><small>${c.p.map(sigP).join(" · ")} · ${c.d0}${c.d1&&c.d1!==c.d0?"–"+c.d1:""} · ${esc(c.t)} · ${esc(TEMAS[c.tema]||"")}</small></span>
@@ -2411,6 +2440,15 @@ function ponTema(t){
 }
 $("#tema").onclick=()=>ponTema(document.documentElement.dataset.theme==="light"?"dark":"light");
 if(document.documentElement.dataset.theme==="light")ponTema("light");
+
+/* --- en la web abierta desde un iPhone, aviso de la app --- */
+(function(){
+  const av=$("#aviso-app");if(!av)return;
+  const ios=/iPhone|iPod/.test(navigator.userAgent);
+  let visto=false;try{visto=!!localStorage.getItem("el-aviso-app");}catch(e){}
+  if(ios&&!visto)av.hidden=false;
+  $("#aviso-app-x").onclick=e=>{e.preventDefault();e.stopPropagation();av.hidden=true;try{localStorage.setItem("el-aviso-app","1");}catch(_){}}
+})();
 
 /* --- arranque --- */
 $("#stamp").textContent=`Causas 2018-hoy: ${D.actualizado_datos||"—"} · Histórico: ${H.generado||"—"} · Elecciones: ${E.generado||"—"} · Titulares: ${D.actualizado_ticker||"—"}.`;

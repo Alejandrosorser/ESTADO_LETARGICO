@@ -13,6 +13,11 @@ Web: https://alejandrosorser.github.io/ESTADO_LETARGICO/
 - **Corruptómetro:** ranking de partidos, podio con estimación económica, temáticas, ministerios, legislaturas e intensidad por año de gobierno.
 - **Elecciones:** generales y autonómicas, con hemiciclo, escaños, votos, gobierno y pactos de cada elección.
 
+## App para iPhone
+
+`app.html` es la app: la misma información con un diseño limpio para el móvil (pestañas abajo, hojas para elegir partido y periodo, modo claro/oscuro automático y uso sin conexión).
+Para instalarla: abre la dirección de la web terminada en `/app.html` en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».
+
 ## Archivos
 
 | Archivo | Contenido | Quién lo actualiza |
@@ -22,6 +27,8 @@ Web: https://alejandrosorser.github.io/ESTADO_LETARGICO/
 | `historico.js` | Causas de todos los partidos desde 1977 | El robot de IA (cambios sensibles por Pull Request) |
 | `elecciones.js` | Resultados electorales y pactos | A mano, tras cada elección |
 | `estado-letargico-preview.png` | Imagen al compartir el enlace | — |
+| `app.html`, `manifest.webmanifest`, `sw.js` | App para iPhone (instalable, funciona sin conexión) | — |
+| `icono-*.png`, `arranque-*.png` | Icono y pantallas de arranque de la app | — |
 | `scripts/` y `.github/workflows/` | Robots de actualización | — |
 
 ## Robots
