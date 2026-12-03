@@ -1,7 +1,7 @@
 window.PRESOE_DATOS =
 {
   "actualizado_datos": "2026-11-07",
-  "actualizado_ticker": "2026-12-02",
+  "actualizado_ticker": "2026-12-03",
   "hub": {
     "k1": [
       430,
@@ -1254,56 +1254,56 @@ window.PRESOE_DATOS =
   ],
   "ticker": [
     [
+      "03 DIC",
+      "El socio de Aldama Claudio Rivas declara este jueves como imputado en el ‘caso hidrocarburos’ — Demócrata"
+    ],
+    [
+      "03 DIC",
+      "La UCO sitúa a Santos Cerdán como el “nexo de unión” entre la presunta trama de Leire Díez y Pedro Sánchez — EL PAÍS"
+    ],
+    [
+      "03 DIC",
+      "El indulto del fiscal, infamia insoportable — El Confidencial"
+    ],
+    [
+      "03 DIC",
+      "El juez del caso Plus Ultra cita como investigado a Rodríguez Zapatero por presuntos cobros y joyas incautadas — ICNDiario"
+    ],
+    [
       "02 DIC",
-      "El Gobierno tendría que acreditar la urgencia e interés general de un eventual indulto a García Ortiz — ABC"
+      "Sánchez tendrá en su mano que el 'caso cloacas' siga en la Audiencia Nacional o llegue al Supremo — El Independiente"
     ],
     [
-      "01 DIC",
-      "El difícil horizonte que se abre para la familia Sánchez Gómez tras las elecciones generales: Begoña está a la espera de su juicio con jurado popular y sobre… — El Correo de Pozuelo"
+      "02 DIC",
+      "El caso Plus Ultra se amplía: juez cita a Zapatero por joyas y pagos en Bolivia — MUNDIARIO"
     ],
     [
-      "01 DIC",
-      "Hacienda cifra en 182 los millones defraudados por Aldama en el caso hidrocarburos — La Voz de Galicia"
+      "02 DIC",
+      "Sánchez niega su implicación en el 'caso Leire Díez' — Diario de Burgos"
     ],
     [
-      "01 DIC",
-      "La fiscal del Estado alerta del riesgo de negar la violencia machista, antes de ser sustituida por el PP — El Nacional.cat"
+      "02 DIC",
+      "Sánchez niega su participación en el caso Leire y acusa a la UCO de haberle hecho \"sufrir una investigación policial sin ninguna garantía ni control\" — El HuffPost"
     ],
     [
-      "01 DIC",
-      "La hija de Zapatero implica a 'El Plural' en un arreglo con Análisis Relevante: What The Fav debía pagarle 10.000 euros — Libertad Digital"
+      "02 DIC",
+      "Anticorrupción pide investigar a dos empresarios de Montilla por su presunta vinculación con el caso Koldo — Montilla Digital"
     ],
     [
-      "01 DIC",
-      "Los socios venezolanos de Zapatero pagaron a sus hijas 15.000 euros al mes a cambio de nada — The Objective"
+      "02 DIC",
+      "La UCO señala que Sánchez tuvo un papel relevante y responsable en el \"caso Leire Díez\" — Córdoba Buenas Noticias"
     ],
     [
-      "01 DIC",
-      "Renovar el TC, cubrir vacantes en el Supremo y nombrar al fiscal general: PP y Vox ante el reto de despolitizar la Justicia — Vozpopuli"
+      "02 DIC",
+      "La UCO señala que Sánchez tuvo un papel relevante en el 'caso Leire Díez' — Diario en Positivo"
     ],
     [
-      "01 DIC",
-      "Hija de José Luis Rodríguez Zapatero defiende legalidad de su empresa y se desmarca del caso Plus Ultra — Noticias Venevisión"
+      "02 DIC",
+      "La UCO atribuye a Sánchez un \"papel relevante y de responsabilidad\" en el 'caso Leire Díez' — La Voz del Tajo"
     ],
     [
-      "01 DIC",
-      "Basado en dudas reales — La Razón"
-    ],
-    [
-      "30 NOV",
-      "\"El juez probablemente determine que las hijas de Zapatero no continúen en el proceso, aunque es evidente que el padre las ha utilizado, hay un tecnicismo ju… — COPE"
-    ],
-    [
-      "30 NOV",
-      "Aldama desvió 630.000 euros del fraude de los hidrocarburos a una sociedad que compartía con un empresario ligado a Bono — El Independiente"
-    ],
-    [
-      "30 NOV",
-      "Confirman indicios contra el fiscal general de España y Pedro Sánchez pierde sus fueros — LA17"
-    ],
-    [
-      "30 NOV",
-      "Justicia española investiga pagos de empresarios venezolanos a empresa de las hijas de Zapatero por caso Plus Ultra #30Nov — El Impulso"
+      "02 DIC",
+      "Qué es el Grupo Gloria, el conglomerado empresarial que está detrás del nuevo interrogatorio judicial a Zapatero — Onda Cero"
     ]
   ],
   "relojes": [
