@@ -38,18 +38,24 @@ firmeza de una condena, apertura de juicio oral, procesamiento, archivo o sobres
 prescripción o anulación.
 3. Campos que puedes cambiar:
    - causa: "st" (cond, condnf, parc, juicio, inst, abs, arch, presc, anul, sanc), "ys" (año de la sentencia) \
-y "nota" (una frase nueva y neutra que se añadirá al resumen, con el medio entre paréntesis).
+"res" (el resumen entero reescrito, 2-3 frases) y "nota" (una frase nueva y neutra que se añadirá \
+al final del resumen, con el medio entre paréntesis).
    - persona: "st" (condenado, juicio, investigado, absuelto, archivado) y "nota" (igual que arriba).
 4. Usa lenguaje de presunción de inocencia. Una condena recurrible NO es firme (condnf).
 5. Cada parche lleva en "evidencia" el titular EXACTO tal como te lo paso, copiado entero.
 6. Las causas con "st":"nd" tienen el desenlace sin verificar. Si un titular informa \
 expresamente de cómo terminaron (sentencia, absolución, archivo, prescripción), propón el estado que \
 corresponda y, si lo dice, el año de la sentencia. Nunca propongas "nd".
-7. Si cambias el estado de una causa, reescribe "res" entero (2-3 frases) para que no quede \
-ninguna frase desfasada, como un juicio «previsto» que ya se celebró; no te limites a añadir al final.
-8. Si nada cambia, devuelve [].
+7. Si cambias el estado de una causa, o si una frase del resumen actual ("res") queda desfasada \
+(un juicio «previsto» que ya se celebró, «quedan juicios pendientes» cuando ya no quedan), propón \
+"res" entero reescrito en lugar de "nota". Conserva los datos del resumen actual que sigan siendo ciertos.
+8. NUNCA propongas una "nota" ni un "res" que repita algo que el resumen actual ya dice: lee "res" \
+antes. Muchos titulares son reediciones o noticias antiguas; si el hecho ya consta, ignóralo.
+9. Fecha los hechos con su año («En 2024 el Supremo confirmó…»); no escribas «ha confirmado», «hoy» \
+ni «esta semana», porque el texto se leerá durante años.
+10. Si nada cambia, devuelve [].
 Responde ÚNICAMENTE con un array JSON de objetos con las claves \
-{"tipo":"caso"|"persona","id":"…","campo":"st"|"ys"|"nota","valor":…,"evidencia":"…"} \
+{"tipo":"caso"|"persona","id":"…","campo":"st"|"ys"|"res"|"nota","valor":…,"evidencia":"…"} \
 sin comentarios ni marcado."""
 
 CABECERA = "/* Estado Letárgico · base histórica (casos de todos los partidos desde 1977). Actualizable con scripts/actualiza_historico.py */\n"
@@ -85,12 +91,25 @@ def valida(parche, d, titulares):
     elif tipo == "persona":
         if ident not in personas: return "persona desconocida"
         if campo == "st" and valor not in ESTADOS_PERSONA: return "estado de persona no válido"
-        if campo == "ys": return "campo no válido para una persona"
+        if campo in ("ys", "res"): return "campo no válido para una persona"
     else:
         return "tipo no válido"
-    if campo not in ("st", "ys", "nota"): return "campo no permitido"
+    if campo not in ("st", "ys", "res", "nota"): return "campo no permitido"
     if campo == "nota" and (not isinstance(valor, str) or not 10 <= len(valor) <= 400): return "nota no válida"
+    if campo == "res" and (not isinstance(valor, str) or not 80 <= len(valor) <= 800): return "resumen no válido"
+    actual = (casos[ident].get("res") if tipo == "caso" else personas[ident].get("nota")) or ""
+    if campo == "nota" and repetido(valor, actual): return "ya está en el resumen"
+    if campo == "res" and valor.strip() == actual.strip(): return "el resumen no cambia"
     return None
+
+def palabras(texto):
+    # raíz de 5 letras: «confirmó» y «confirmado», «pieza» y «piezas» cuentan como la misma palabra
+    return {w[:5] for w in re.findall(r"\w+", texto.lower()) if len(w) >= 5}
+
+def repetido(nota, resumen):
+    """Una nota cuyas palabras significativas ya están casi todas en el resumen no aporta nada."""
+    pn = palabras(re.sub(r"\([^)]*\)\s*\.?\s*$", "", nota))
+    return bool(pn) and len(pn & palabras(resumen)) / len(pn) >= 0.7
 
 def aplica(d, parches):
     casos = {c["id"]: c for c in d["casos"]}
@@ -129,8 +148,8 @@ def main():
         return
     ids_p = {pid for c in abiertos for pid in c.get("pers", [])}
     resumen = {
-        "causas": [{k: c.get(k) for k in ("id", "n", "p", "st", "ys", "d0", "d1", "t")} for c in abiertos],
-        "personas": [{k: p.get(k) for k in ("id", "nombre", "p", "st", "casos")} for p in d["personas"] if p["id"] in ids_p],
+        "causas": [{k: c.get(k) for k in ("id", "n", "p", "st", "ys", "d0", "d1", "t", "res")} for c in abiertos],
+        "personas": [{k: p.get(k) for k in ("id", "nombre", "p", "st", "casos", "nota")} for p in d["personas"] if p["id"] in ids_p],
     }
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     usuario = (f"Fecha de hoy: {hoy}.\n\nTITULARES:\n" + "\n".join(titulares) +
