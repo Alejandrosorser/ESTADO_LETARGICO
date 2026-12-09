@@ -38,7 +38,7 @@ from actualiza_ticker import CONSULTAS, descarga_rss, parsea_rss, lee_datos, esc
 
 MODELOS = ["claude-sonnet-5-5", "claude-sonnet-4-6"]   # el primero que la API acepte
 MODELO = MODELOS[0]
-MAX_SALIDA = 32000
+MAX_SALIDA = 64000   # datos.js ya ronda los 30.000 tókenes: con 32.000 la respuesta se cortaba
 CLAVES = {"actualizado_datos","actualizado_ticker","hub","casos","gente",
           "relaciones","ticker","relojes","fotos_wiki"}
 ESTADOS = {"condenado","juicio","investigado","contexto"}
@@ -312,23 +312,30 @@ def main():
                "\n\nJSON ACTUAL DE datos.js:\n" +
                json.dumps(datos, ensure_ascii=False))
 
-    print("Llamando a la API (puede tardar 2-4 minutos)…")
-    texto = llama_api(clave, SISTEMA, usuario)
-    print(f"Respuesta recibida: {len(texto)} caracteres.")
-
-    inicio, fin = texto.find("{"), texto.rfind("}")
-    if inicio < 0 or fin < 0:
-        print("ERROR: la respuesta de la IA no contiene JSON.", file=sys.stderr)
-        sys.exit(1)
-    try:
-        propuesta = json.loads(texto[inicio:fin+1])
-    except Exception as e:
-        print(f"ERROR: el JSON de la respuesta no es válido ({e}).", file=sys.stderr)
-        sys.exit(1)
-
-    error = valida(propuesta, datos)
+    # Hasta dos intentos: si la primera respuesta no es JSON válido o no pasa la
+    # validación, se le explica el fallo a la IA y se le pide de nuevo.
+    propuesta, error, mensaje = None, None, usuario
+    for intento in (1, 2):
+        print(f"Llamando a la API, intento {intento} (puede tardar 3-6 minutos)…")
+        texto = llama_api(clave, SISTEMA, mensaje)
+        print(f"Respuesta recibida: {len(texto)} caracteres.")
+        inicio, fin = texto.find("{"), texto.rfind("}")
+        if inicio < 0 or fin < 0:
+            error = "la respuesta no contiene JSON"
+        else:
+            try:
+                propuesta = json.loads(texto[inicio:fin+1])
+                error = valida(propuesta, datos)
+            except Exception as e:
+                propuesta, error = None, f"el JSON no es válido ({e})"
+        if not error:
+            break
+        print(f"Aviso: respuesta rechazada ({error}).")
+        mensaje = (usuario + "\n\nATENCIÓN: tu respuesta anterior fue rechazada por este motivo: "
+                   f"{error}. Devuelve otra vez el JSON completo, corrigiendo ese problema y "
+                   "respetando todas las reglas.")
     if error:
-        print(f"ERROR: propuesta rechazada por validación: {error}.", file=sys.stderr)
+        print(f"ERROR: propuesta rechazada tras dos intentos: {error}.", file=sys.stderr)
         sys.exit(1)
 
     ordena_hitos(propuesta)

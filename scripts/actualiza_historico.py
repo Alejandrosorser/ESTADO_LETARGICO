@@ -45,7 +45,9 @@ y "nota" (una frase nueva y neutra que se añadirá al resumen, con el medio ent
 6. Las causas con "st":"nd" tienen el desenlace sin verificar. Si un titular informa \
 expresamente de cómo terminaron (sentencia, absolución, archivo, prescripción), propón el estado que \
 corresponda y, si lo dice, el año de la sentencia. Nunca propongas "nd".
-7. Si nada cambia, devuelve [].
+7. Si cambias el estado de una causa, reescribe "res" entero (2-3 frases) para que no quede \
+ninguna frase desfasada, como un juicio «previsto» que ya se celebró; no te limites a añadir al final.
+8. Si nada cambia, devuelve [].
 Responde ÚNICAMENTE con un array JSON de objetos con las claves \
 {"tipo":"caso"|"persona","id":"…","campo":"st"|"ys"|"nota","valor":…,"evidencia":"…"} \
 sin comentarios ni marcado."""
