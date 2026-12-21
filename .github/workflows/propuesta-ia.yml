@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: datos-js
@@ -37,32 +36,14 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/actualiza_historico.py
 
-      - name: Publicar en la web los cambios no sensibles
-        if: ${{ !cancelled() && steps.ia.outputs.publicar == 'true' }}
+      # Todo lo que ha pasado el doble control se publica directamente: no hay nada que revisar.
+      - name: Publicar en la web
+        if: ${{ !cancelled() && (steps.ia.outputs.publicar == 'true' || steps.hist.outputs.publicar_hist == 'true') }}
         run: |
           git config user.name "estado-letargico-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add datos.js
+          git add datos.js historico.js
+          if git diff --cached --quiet; then echo "Nada que publicar."; exit 0; fi
           git commit -m "Actualización IA $(date -u +%F)"
           git pull --rebase origin main
           git push origin HEAD:main
-
-      - name: Preparar cambios sensibles para revisión
-        if: ${{ !cancelled() && (steps.ia.outputs.revisar == 'true' || steps.hist.outputs.revisar_hist == 'true') }}
-        run: |
-          if [ -f datos_propuesta.js ]; then mv datos_propuesta.js datos.js; fi
-          if [ -f historico_propuesta.js ]; then mv historico_propuesta.js historico.js; fi
-
-      - name: Abrir Pull Request con los cambios sensibles
-        if: ${{ !cancelled() && (steps.ia.outputs.revisar == 'true' || steps.hist.outputs.revisar_hist == 'true') }}
-        uses: peter-evans/create-pull-request@v8
-        with:
-          branch: propuesta-ia
-          base: main
-          title: "Cambios sensibles pendientes de revisión"
-          body-path: cambios_pr.md
-          commit-message: "Propuesta IA: cambios sensibles en datos.js / historico.js"
-          add-paths: |
-            datos.js
-            historico.js
-          delete-branch: true
