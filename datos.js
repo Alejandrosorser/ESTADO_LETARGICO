@@ -620,6 +620,10 @@ window.PRESOE_DATOS =
         {
           "f": "21-12-2026",
           "t": "El Gobierno concede por «justicia y equidad» un indulto parcial a García Ortiz que deja su inhabilitación en un mes (EL PAÍS). La Asociación de Fiscales, mayoritaria en la carrera, critica el indulto: «La política no puede ser juez…» (El Mundo). Alberto González Amador anuncia que recurrirá el indulto, que analizará el Supremo (La Vanguardia). El indulto es una medida de gracia del Gobierno, no una resolución judicial; la condena del Supremo sigue constando. El Gobierno lo incluye entre cuatro indultos (EL PAÍS)."
+        },
+        {
+          "f": "21-12-2026",
+          "t": "El Mundo recoge los argumentos del indulto: entre ellos, que García Ortiz «tuvo como finalidad preservar el buen nombre de la Fiscalía» (El Mundo). Es el razonamiento del Gobierno en una medida de gracia, no una valoración judicial: el Supremo lo condenó por revelación de datos reservados. La presentadora Silvia Intxaurrondo critica en TVE a los jueces que lo condenaron y cuestiona su imparcialidad (Diario Público / El Español); es una opinión de la presentadora, sin resolución judicial alguna."
         }
       ],
       "gente": [
