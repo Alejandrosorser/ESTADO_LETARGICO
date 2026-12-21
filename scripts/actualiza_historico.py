@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 sys.stdout.reconfigure(line_buffering=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from actualiza_ticker import descarga_rss, parsea_rss
-from propuesta_ia import llama_api, salida_gh
+from propuesta_ia import llama_api, salida_gh, SinSaldo, aviso_sin_saldo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUTA = os.path.join(RAIZ, "historico.js")
@@ -154,7 +154,12 @@ def main():
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     usuario = (f"Fecha de hoy: {hoy}.\n\nTITULARES:\n" + "\n".join(titulares) +
                "\n\nCAUSAS ABIERTAS Y SUS IMPLICADOS:\n" + json.dumps(resumen, ensure_ascii=False))
-    texto = llama_api(clave, SISTEMA, usuario)
+    try:
+        texto = llama_api(clave, SISTEMA, usuario)
+    except SinSaldo as e:
+        aviso_sin_saldo(str(e))
+        salida_gh(revisar_hist=False)
+        return
     i, f = texto.find("["), texto.rfind("]")
     try:
         parches = json.loads(texto[i:f + 1]) if i >= 0 and f > i else []

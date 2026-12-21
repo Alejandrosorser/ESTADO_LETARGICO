@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-ESTADO LETÁRGICO (antes PRESOE) · actualización diaria con IA — v5.
+ESTADO LETÁRGICO (antes PRESOE) · actualización diaria con IA — v6.
+
+v6 (21-12-2026): la IA ya no reescribe datos.js entero (≈30.000 tókenes de salida al día),
+sino que devuelve solo los cambios («parches»), que se aplican aquí. Cuesta unas 4 veces
+menos. Si la cuenta de la API llega a su límite de gasto o se queda sin saldo, el robot
+lo avisa y termina sin error: la web sigue funcionando y se reanuda sola.
 
 v5: modelo actual (claude-sonnet-5-5) con respaldo automático si la API no lo
 reconoce. Las causas históricas de todos los partidos (historico.js) las revisa
@@ -38,7 +43,7 @@ from actualiza_ticker import CONSULTAS, descarga_rss, parsea_rss, lee_datos, esc
 
 MODELOS = ["claude-sonnet-5-5", "claude-sonnet-4-6"]   # el primero que la API acepte
 MODELO = MODELOS[0]
-MAX_SALIDA = 64000   # datos.js ya ronda los 30.000 tókenes: con 32.000 la respuesta se cortaba
+MAX_SALIDA = 16000   # la IA solo devuelve los cambios: suelen ser 1.000-3.000 tókenes
 CLAVES = {"actualizado_datos","actualizado_ticker","hub","casos","gente",
           "relaciones","ticker","relojes","fotos_wiki"}
 ESTADOS = {"condenado","juicio","investigado","contexto"}
@@ -55,13 +60,86 @@ en el texto del hito correspondiente.
 «la defensa niega». Las condenas recurribles no son firmes: dilo.
 4. Puedes: añadir hitos con fecha a las cronologías, matizar resúmenes, añadir un \
 reloj tipo "countdown" con "objetivo" en ISO si un titular da fecha exacta de un \
-señalamiento, y añadir personas o causas nuevas SOLO con evidencia sólida en varios \
-titulares (elige coordenadas x/y libres, a más de 120 px de los nodos existentes, \
-dentro de 60-1650 × 60-1100, y añade su hub si es una causa).
-5. Si cambias algo sustantivo, pon "actualizado_datos" en la fecha de hoy.
-6. Si ningún titular aporta nada fiable, devuelve el JSON EXACTAMENTE igual.
-Responde ÚNICAMENTE con el JSON completo actualizado, sin comentarios ni marcado, \
-en formato compacto (una sola línea, sin sangrías ni saltos de línea)."""
+señalamiento, quitar relojes cuya fecha ya pasó, y añadir personas o causas nuevas SOLO \
+con evidencia sólida en varios titulares (elige coordenadas x/y libres, a más de 120 px de \
+los nodos existentes, dentro de 60-1650 × 60-1100, y da el hub si es una causa).
+5. No repitas lo que ya está: antes de añadir un hito, mira la cronología de esa causa.
+6. Devuelve SOLO LOS CAMBIOS, nunca el JSON entero, con este formato (omite las claves \
+que no uses; si ningún titular aporta nada fiable, devuelve {}):
+{"hitos":[{"caso":"k1","f":"21-12-2026","t":"texto del hito (Medio)"}],
+ "casos":{"k1":{"resumen":"texto completo nuevo"}},
+ "gente":{"id_persona":{"resumen":"texto completo nuevo"}},
+ "relojes":[{reloj completo: tipo, objetivo, caso, titulo, sub}],
+ "relojes_fuera":["título exacto de un reloj que hay que quitar"],
+ "personas_nuevas":[{persona completa: id, nombre, ini, estado, prision, x, y, rol, resumen, casos}],
+ "causas_nuevas":[{"causa":{causa completa sin hitos},"hub":[x,y]}],
+ "relaciones_nuevas":[{"a":"id","b":"id","t":"relación"}]}
+En "casos" puedes cambiar: nombre, alias, organo, fase, delitos, resumen, fallo. En "gente": \
+nombre, rol, resumen, estado, prision, fallo. Cada valor sustituye entero al anterior. \
+Un reloj de "relojes" con el mismo "titulo" que uno existente lo sustituye.
+Responde ÚNICAMENTE con ese objeto JSON, sin comentarios ni marcado."""
+
+CAMPOS_CASO = {"nombre", "alias", "organo", "fase", "delitos", "resumen", "fallo"}
+CAMPOS_PERSONA = {"nombre", "rol", "resumen", "estado", "prision", "fallo"}
+CLAVES_PARCHE = {"hitos", "casos", "gente", "relojes", "relojes_fuera",
+                 "personas_nuevas", "causas_nuevas", "relaciones_nuevas"}
+
+class SinSaldo(Exception):
+    """La cuenta de la API llegó a su límite de gasto o se quedó sin saldo."""
+
+def aplica_parche(datos, parche):
+    """Devuelve (datos con el parche aplicado, error o None)."""
+    if not isinstance(parche, dict):
+        return None, "la respuesta no es un objeto JSON"
+    sobran = set(parche) - CLAVES_PARCHE
+    if sobran:
+        return None, f"claves no permitidas en el parche: {', '.join(sorted(sobran))}"
+    d = copy.deepcopy(datos)
+    casos = {c["id"]: c for c in d["casos"]}
+    gente = {p["id"]: p for p in d["gente"]}
+    for nueva in parche.get("causas_nuevas") or []:
+        c, hub = (nueva or {}).get("causa"), (nueva or {}).get("hub")
+        if not isinstance(c, dict) or not c.get("id") or c["id"] in casos:
+            return None, "causa nueva sin id o con un id que ya existe"
+        if not (isinstance(hub, list) and len(hub) == 2):
+            return None, f"causa nueva {c['id']} sin hub [x, y]"
+        c.setdefault("hitos", []); c.setdefault("gente", [])
+        d["casos"].append(c); casos[c["id"]] = c; d["hub"][c["id"]] = hub
+    for p in parche.get("personas_nuevas") or []:
+        if not isinstance(p, dict) or not p.get("id") or p["id"] in gente:
+            return None, "persona nueva sin id o con un id que ya existe"
+        d["gente"].append(p); gente[p["id"]] = p
+        for cid in p.get("casos", []):
+            if cid in casos and p["id"] not in casos[cid].setdefault("gente", []):
+                casos[cid]["gente"].append(p["id"])
+    for cid, cambios in (parche.get("casos") or {}).items():
+        if cid not in casos:
+            return None, f"causa desconocida: {cid}"
+        if not isinstance(cambios, dict) or not set(cambios) <= CAMPOS_CASO:
+            return None, f"campos no permitidos en la causa {cid}"
+        casos[cid].update(cambios)
+    for pid, cambios in (parche.get("gente") or {}).items():
+        if pid not in gente:
+            return None, f"persona desconocida: {pid}"
+        if not isinstance(cambios, dict) or not set(cambios) <= CAMPOS_PERSONA:
+            return None, f"campos no permitidos en la persona {pid}"
+        gente[pid].update(cambios)
+    for h in parche.get("hitos") or []:
+        if not isinstance(h, dict) or h.get("caso") not in casos or not h.get("f") or not h.get("t"):
+            return None, "hito sin causa conocida, fecha («f») o texto («t»)"
+        hitos = casos[h["caso"]].setdefault("hitos", [])
+        if not any(x.get("t") == h["t"] for x in hitos):
+            hitos.append({"f": h["f"], "t": h["t"]})
+    fuera = set(parche.get("relojes_fuera") or [])
+    nuevos = [r for r in parche.get("relojes") or [] if isinstance(r, dict)]
+    titulos = {r.get("titulo") for r in nuevos}
+    d["relojes"] = [r for r in d["relojes"] if r.get("titulo") not in fuera | titulos] + nuevos
+    for r in parche.get("relaciones_nuevas") or []:
+        if not isinstance(r, dict) or r.get("a") not in gente or r.get("b") not in gente:
+            return None, "relación con una persona desconocida"
+        if r not in d["relaciones"]:
+            d["relaciones"].append(r)
+    return d, None
 
 def llama_api(clave, sistema, usuario):
     global MODELO
@@ -127,6 +205,10 @@ def llama_api(clave, sistema, usuario):
                 cuerpo = json.dumps({**json.loads(cuerpo), "model": MODELO}).encode("utf-8")
                 intentos = 0
                 continue
+            texto_err = detalle.lower()
+            if ("usage limit" in texto_err or "spend_limit" in texto_err
+                    or "credit balance" in texto_err):
+                raise SinSaldo(detalle)
             if e.code in (429, 529) and intentos < 3:
                 print(f"La API está ocupada (HTTP {e.code}); reintento en 30 s…")
                 time.sleep(30)
@@ -136,13 +218,11 @@ def llama_api(clave, sistema, usuario):
                       "ANTHROPIC_API_KEY está mal pegado o la clave fue revocada: "
                       "crea una nueva en console.anthropic.com → API Keys y "
                       "actualiza el secreto.", file=sys.stderr)
-            elif e.code == 400 and "credit" in detalle.lower():
-                print("ERROR: no hay saldo en la cuenta de Anthropic "
-                      "('credit balance is too low'). Carga crédito en "
-                      "console.anthropic.com → Billing y vuelve a lanzar.", file=sys.stderr)
             else:
                 print(f"ERROR de la API (HTTP {e.code}): {detalle}", file=sys.stderr)
             sys.exit(1)
+        except SinSaldo:
+            raise
         except Exception as e:
             if intentos < 2:
                 print(f"Fallo de red durante la llamada a la API ({e}); reintento en 30 s…")
@@ -152,10 +232,19 @@ def llama_api(clave, sistema, usuario):
             sys.exit(1)
     if stop == "max_tokens":
         print("ERROR: la respuesta de la IA quedó truncada por el límite de salida. "
-              "Sube MAX_SALIDA en scripts/propuesta_ia.py (p. ej. a 48000) y relanza.",
+              "Sube MAX_SALIDA en scripts/propuesta_ia.py y relanza.",
               file=sys.stderr)
         sys.exit(1)
     return texto
+
+def aviso_sin_saldo(detalle):
+    """Mensaje claro (y anotación amarilla en GitHub) cuando la cuenta no tiene margen."""
+    m = re.search(r"regain access on ([0-9-]+)", detalle)
+    cuando = f" Se reanudará solo el {m.group(1)}." if m else ""
+    print("::warning title=Robot de IA en pausa::La cuenta de la API de Anthropic ha llegado "
+          "a su límite de gasto mensual o no tiene saldo." + cuando + " La web sigue "
+          "funcionando (titulares y señalamientos se actualizan igual). Para reanudarlo antes, "
+          "sube el límite en platform.claude.com → Settings → Spend limits.")
 
 def valida(d, referencia):
     if set(d) != CLAVES:
@@ -307,39 +396,51 @@ def main():
         return
 
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    contexto = {k: v for k, v in datos.items() if k not in ("ticker", "fotos_wiki")}
     usuario = (f"Fecha de hoy: {hoy}.\n\nTITULARES RECOGIDOS HOY:\n" +
                "\n".join(titulares) +
                "\n\nJSON ACTUAL DE datos.js:\n" +
-               json.dumps(datos, ensure_ascii=False))
+               json.dumps(contexto, ensure_ascii=False, separators=(",", ":")))
 
     # Hasta dos intentos: si la primera respuesta no es JSON válido o no pasa la
     # validación, se le explica el fallo a la IA y se le pide de nuevo.
     propuesta, error, mensaje = None, None, usuario
     for intento in (1, 2):
-        print(f"Llamando a la API, intento {intento} (puede tardar 3-6 minutos)…")
-        texto = llama_api(clave, SISTEMA, mensaje)
+        print(f"Llamando a la API, intento {intento}…")
+        try:
+            texto = llama_api(clave, SISTEMA, mensaje)
+        except SinSaldo as e:
+            aviso_sin_saldo(str(e))
+            open("cambios_pr.md", "w", encoding="utf-8").write("Robot de IA en pausa: sin margen en la cuenta de la API.")
+            salida_gh(publicar=False, revisar=False)
+            return
         print(f"Respuesta recibida: {len(texto)} caracteres.")
         inicio, fin = texto.find("{"), texto.rfind("}")
         if inicio < 0 or fin < 0:
             error = "la respuesta no contiene JSON"
         else:
             try:
-                propuesta = json.loads(texto[inicio:fin+1])
-                error = valida(propuesta, datos)
+                propuesta, error = aplica_parche(datos, json.loads(texto[inicio:fin+1]))
+                if not error:
+                    error = valida(propuesta, datos)
             except Exception as e:
                 propuesta, error = None, f"el JSON no es válido ({e})"
         if not error:
             break
         print(f"Aviso: respuesta rechazada ({error}).")
         mensaje = (usuario + "\n\nATENCIÓN: tu respuesta anterior fue rechazada por este motivo: "
-                   f"{error}. Devuelve otra vez el JSON completo, corrigiendo ese problema y "
+                   f"{error}. Devuelve otra vez solo los cambios, corrigiendo ese problema y "
                    "respetando todas las reglas.")
     if error:
         print(f"ERROR: propuesta rechazada tras dos intentos: {error}.", file=sys.stderr)
         sys.exit(1)
 
     ordena_hitos(propuesta)
-    if propuesta == datos:
+    base = copy.deepcopy(datos)
+    ordena_hitos(base)
+    if propuesta != base:
+        propuesta["actualizado_datos"] = hoy
+    if propuesta == base:
         open("cambios_pr.md","w",encoding="utf-8").write("La IA no propone cambios hoy.")
         print("Sin cambios propuestos.")
         return

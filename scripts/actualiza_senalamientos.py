@@ -153,8 +153,8 @@ def main():
     if nuevos and clave:
         try:
             veredicto = valida_con_ia(clave, nuevos)
-        except Exception as e:
-            print(f"  aviso: la IA no respondió ({e}); se usan solo las reglas.", file=sys.stderr)
+        except (Exception, SystemExit) as e:
+            print(f"  aviso: la IA no respondió ({type(e).__name__}: {str(e)[:200]}); se usan solo las reglas.", file=sys.stderr)
     aceptados = []
     for c in nuevos:
         v = veredicto.get(c["id"])
