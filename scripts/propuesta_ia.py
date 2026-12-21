@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-ESTADO LETÁRGICO (antes PRESOE) · actualización diaria con IA — v6.
+ESTADO LETÁRGICO (antes PRESOE) · actualización diaria con IA — v7.
+
+v7 (21-12-2026): doble control. Los cambios delicados (estado procesal, prisión, fallos,
+fase, personas o causas nuevas) ya no esperan a una revisión humana: una segunda llamada a
+la IA, escéptica y con solo los titulares delante, los comprueba uno a uno, y solo se
+publican si los respaldan titulares de al menos DOS MEDIOS DISTINTOS (eso lo comprueba el
+propio código, no la IA). Lo que no pasa el control se descarta y se vuelve a intentar
+otro día si sigue saliendo en las noticias. El resumen de cada ejecución queda en la
+pestaña Actions de GitHub.
 
 v6 (21-12-2026): la IA ya no reescribe datos.js entero (≈30.000 tókenes de salida al día),
 sino que devuelve solo los cambios («parches»), que se aplican aquí. Cuesta unas 4 veces
@@ -83,6 +91,66 @@ CAMPOS_CASO = {"nombre", "alias", "organo", "fase", "delitos", "resumen", "fallo
 CAMPOS_PERSONA = {"nombre", "rol", "resumen", "estado", "prision", "fallo"}
 CLAVES_PARCHE = {"hitos", "casos", "gente", "relojes", "relojes_fuera",
                  "personas_nuevas", "causas_nuevas", "relaciones_nuevas"}
+
+VERIFICADOR = """Eres el verificador de ESTADO LETÁRGICO, un panel público sobre causas judiciales \
+en España. Otra IA propone cambios delicados (condenas, absoluciones, juicios, prisión, procesamientos, \
+personas o causas nuevas). Publicar uno falso atribuiría a una persona real algo que no ha pasado, así \
+que eres escéptico. Confirma un cambio SOLO si se cumplen las dos condiciones:
+1. Los titulares que te paso dicen EXPRESAMENTE lo nuevo que afirma el cambio (la resolución, la fecha \
+o el año, la persona y la causa). Una petición de la Fiscalía, una investigación, una opinión, un \
+rumor o una noticia sobre otra persona u otra causa NO cuentan.
+2. Lo dicen al menos DOS medios distintos (el medio va entre paréntesis al final de cada titular).
+Si el cambio afirma varias cosas, todas deben estar respaldadas. Ante la duda, rechaza.
+Responde ÚNICAMENTE con un array JSON, un objeto por cambio:
+[{"id":"…","ok":true|false,"titulares":["titular exacto copiado entero", "…"]}]"""
+
+def medio(titular):
+    m = re.search(r"\(([^()]+)\)\s*$", titular)
+    return m.group(1).strip().lower() if m else None
+
+def verifica(clave, cambios, titulares):
+    """Doble control. cambios: [{"id","cambio"}]. Devuelve {id: titulares que lo respaldan}
+    solo para los cambios que la IA verificadora confirma Y que respaldan al menos dos
+    medios distintos (esto último lo comprueba el código)."""
+    if not cambios:
+        return {}
+    usuario = ("TITULARES:\n" + "\n".join(titulares) +
+               "\n\nCAMBIOS PROPUESTOS:\n" + json.dumps(cambios, ensure_ascii=False, indent=1))
+    texto = llama_api(clave, VERIFICADOR, usuario)
+    i, f = texto.find("["), texto.rfind("]")
+    try:
+        veredictos = json.loads(texto[i:f + 1]) if i >= 0 and f > i else []
+    except Exception:
+        veredictos = []
+    ids, confirmados = {c["id"] for c in cambios}, {}
+    for v in veredictos if isinstance(veredictos, list) else []:
+        if not isinstance(v, dict) or v.get("id") not in ids or v.get("ok") is not True:
+            continue
+        citas = [x.strip() for x in v.get("titulares") or [] if isinstance(x, str) and len(x.strip()) >= 25]
+        respaldo = [t for t in titulares if any(c in t or t in c for c in citas)]
+        if len({medio(t) for t in respaldo} - {None}) >= 2:
+            confirmados[v["id"]] = respaldo
+    return confirmados
+
+def resumen_gh(titulo, publicados, descartados):
+    """Deja en la pestaña Actions de GitHub qué se publicó tras el doble control y qué no."""
+    ruta = os.environ.get("GITHUB_STEP_SUMMARY")
+    lineas = [f"### {titulo}", ""]
+    if publicados:
+        lineas += ["**Publicado tras el doble control:**", ""]
+        lineas += [f"- {c} — {' · '.join(sorted({medio(t) or '?' for t in ts}))}" for c, ts in publicados]
+        lineas.append("")
+    if descartados:
+        lineas += ["**Descartado (no lo confirman al menos dos medios):**", ""]
+        lineas += [f"- {c}" for c in descartados]
+        lineas.append("")
+    if not publicados and not descartados:
+        lineas.append("Sin cambios delicados hoy.")
+    texto = "\n".join(lineas) + "\n"
+    print(texto)
+    if ruta:
+        with open(ruta, "a", encoding="utf-8") as f:
+            f.write(texto)
 
 class SinSaldo(Exception):
     """La cuenta de la API llegó a su límite de gasto o se quedó sin saldo."""
@@ -332,6 +400,74 @@ def version_segura(antes, propuesta):
                        or (r.get("a") in ids and r.get("b") in ids)]
     return s
 
+def lista_sensibles(antes, despues):
+    """Los cambios delicados de la propuesta, uno por uno, descritos para el verificador."""
+    g_antes = {p["id"]: p for p in antes["gente"]}
+    c_antes = {c["id"]: c for c in antes["casos"]}
+    nombres_c = {c["id"]: c.get("nombre", c["id"]) for c in despues["casos"]}
+    dump = lambda v: json.dumps(v, ensure_ascii=False)
+    items = []
+    for c in despues["casos"]:
+        o = c_antes.get(c["id"])
+        if o is None:
+            items.append({"id": f"cn:{c['id']}", "cambio": f"Causa NUEVA en el panel: «{c.get('nombre')}» "
+                          f"(fase: {c.get('fase')}; resumen: {c.get('resumen')})"})
+            continue
+        for campo in SENSIBLES_CAUSA:
+            if c.get(campo) != o.get(campo):
+                items.append({"id": f"c:{c['id']}:{campo}", "cambio": f"Causa «{c.get('nombre')}»: «{campo}» "
+                              f"pasa de {dump(o.get(campo))} a {dump(c.get(campo))}"})
+    for p in despues["gente"]:
+        o = g_antes.get(p["id"])
+        causas = ", ".join(nombres_c.get(x, x) for x in p.get("casos", []))
+        if o is None:
+            items.append({"id": f"pn:{p['id']}", "cambio": f"Persona NUEVA en el panel: {p.get('nombre')} "
+                          f"({p.get('rol', '')}), estado «{p.get('estado')}», en: {causas}. Resumen: {p.get('resumen')}"})
+            continue
+        for campo in SENSIBLES_PERSONA:
+            if p.get(campo) != o.get(campo):
+                items.append({"id": f"p:{p['id']}:{campo}", "cambio": f"{p.get('nombre')} ({causas}): «{campo}» "
+                              f"pasa de {dump(o.get(campo))} a {dump(p.get(campo))}"})
+    return items
+
+def aplica_confirmados(segura, propuesta, ids):
+    """Añade a la versión segura solo los cambios delicados confirmados por el doble control."""
+    s = copy.deepcopy(segura)
+    gp = {p["id"]: p for p in propuesta["gente"]}
+    cp = {c["id"]: c for c in propuesta["casos"]}
+    nuevas_c = [i.split(":", 1)[1] for i in ids if i.startswith("cn:")]
+    nuevas_p = [i.split(":", 1)[1] for i in ids if i.startswith("pn:")]
+    for cid in nuevas_c:
+        s["casos"].append(copy.deepcopy(cp[cid]))
+        s["hub"][cid] = copy.deepcopy(propuesta["hub"][cid])
+    ids_c = {c["id"] for c in s["casos"]}
+    for pid in nuevas_p:
+        p = copy.deepcopy(gp[pid])
+        p["casos"] = [c for c in p.get("casos", []) if c in ids_c]
+        s["gente"].append(p)
+        if pid in propuesta["fotos_wiki"]:
+            s["fotos_wiki"][pid] = propuesta["fotos_wiki"][pid]
+    ids_g = {p["id"] for p in s["gente"]}
+    # vínculos entre personas y causas que dependen de lo nuevo
+    for p in s["gente"]:
+        for cid in gp.get(p["id"], {}).get("casos", []):
+            if cid in ids_c and cid not in p["casos"]:
+                p["casos"].append(cid)
+    for c in s["casos"]:
+        c["gente"] = [x for x in cp.get(c["id"], c).get("gente", []) if x in ids_g]
+    for r in propuesta["relaciones"]:
+        if r not in s["relaciones"] and r.get("a") in ids_g and r.get("b") in ids_g:
+            s["relaciones"].append(copy.deepcopy(r))
+    gs = {p["id"]: p for p in s["gente"]}
+    cs = {c["id"]: c for c in s["casos"]}
+    for i in ids:
+        tipo, _, resto = i.partition(":")
+        if tipo in ("p", "c"):
+            ident, campo = resto.rsplit(":", 1)
+            destino, origen = (gs, gp) if tipo == "p" else (cs, cp)
+            _restaura(destino[ident], origen[ident], [campo])
+    return s
+
 _MESES = {"ene":1,"feb":2,"mar":3,"abr":4,"may":5,"jun":6,"jul":7,"ago":8,
           "sep":9,"set":9,"oct":10,"nov":11,"dic":12}
 
@@ -448,33 +584,42 @@ def main():
     # 1) Parte segura: se publica sola en datos.js
     avisos = cambios_sensibles(datos, propuesta)
     segura = version_segura(datos, propuesta) if avisos else propuesta
-    publicar = segura != datos
+    final = segura
+
+    # 2) Parte delicada: doble control (otra IA + al menos dos medios distintos)
+    publicados, descartados = [], []
+    if avisos:
+        items = lista_sensibles(datos, propuesta)
+        try:
+            confirmados = verifica(clave, items, titulares)
+        except SinSaldo as e:
+            aviso_sin_saldo(str(e))
+            confirmados = {}
+        except (Exception, SystemExit) as e:
+            print(f"Aviso: el verificador no respondió ({e}); los cambios delicados se descartan hoy.")
+            confirmados = {}
+        if confirmados:
+            candidato = aplica_confirmados(segura, propuesta, set(confirmados))
+            error = valida(candidato, datos)
+            if error:
+                print(f"Aviso: con los cambios confirmados no pasa la validación ({error}); se descartan.")
+                confirmados = {}
+            else:
+                final = candidato
+        publicados = [(i["cambio"], confirmados[i["id"]]) for i in items if i["id"] in confirmados]
+        descartados = [i["cambio"] for i in items if i["id"] not in confirmados]
+        resumen_gh("Causas de 2018 a hoy (datos.js)", publicados, descartados)
+
+    publicar = final != datos
     if publicar:
-        error = valida(segura, datos)
+        error = valida(final, datos)
         if error:
-            print(f"Aviso: la parte segura no pasa la validación ({error}); "
-                  "todo queda para revisión.")
+            print(f"Aviso: la versión final no pasa la validación ({error}); no se publica nada.")
             publicar = False
     if publicar:
-        escribe_datos(segura)
-        print("Cambios no sensibles escritos en datos.js para publicarse ya.")
-
-    # 2) Parte sensible: se guarda aparte y el workflow abre un Pull Request
-    if avisos:
-        escribe_en("datos_propuesta.js", propuesta)
-        lineas = ["## Cambios SENSIBLES pendientes de tu revisión",
-                  f"Generados el {hoy} a partir de {len(titulares)} titulares.", "",
-                  ("Las novedades no sensibles (cronologías, resúmenes, relojes) "
-                   "ya se han publicado solas. " if publicar else "") +
-                  "Este PR solo contiene lo que NO se publica sin tu visto bueno:", ""]
-        lineas += avisos
-        lineas += ["", "Si es correcto, pulsa **Merge**. Si no, ciérralo sin más.", "",
-                   "Titulares usados como evidencia:", ""]
-        lineas += [f"- {t}" for t in titulares[:25]]
-        open("cambios_pr.md","w",encoding="utf-8").write("\n".join(lineas))
-        print(f"{len(avisos)} cambios sensibles apartados para revisión.")
-
-    salida_gh(publicar=publicar, revisar=bool(avisos))
+        escribe_datos(final)
+        print("Cambios escritos en datos.js para publicarse ya.")
+    salida_gh(publicar=publicar, revisar=False)
 
 if __name__ == "__main__":
     main()

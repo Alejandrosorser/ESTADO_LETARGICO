@@ -8,8 +8,10 @@ titulares como evidencia, una lista corta de cambios («parches»). No reescribe
 archivo entero: cada parche toca un único campo y debe citar el titular que lo
 justifica, que se comprueba aquí.
 
-Cualquier cambio de estado judicial es SENSIBLE: no se publica solo. Se guarda en
-historico_propuesta.js y el workflow abre un Pull Request para revisarlo.
+Doble control (21-12-2026): ningún cambio se publica solo porque lo proponga la IA.
+Una segunda llamada, escéptica, comprueba cada causa o persona contra los titulares, y
+solo se publica si la respaldan al menos dos medios distintos (lo comprueba el código).
+Lo demás se descarta; el resumen queda en la pestaña Actions de GitHub.
 Requiere el secreto ANTHROPIC_API_KEY (el mismo que propuesta_ia.py).
 """
 import copy, json, os, re, sys
@@ -18,7 +20,7 @@ from datetime import datetime, timezone
 sys.stdout.reconfigure(line_buffering=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from actualiza_ticker import descarga_rss, parsea_rss
-from propuesta_ia import llama_api, salida_gh, SinSaldo, aviso_sin_saldo
+from propuesta_ia import llama_api, salida_gh, SinSaldo, aviso_sin_saldo, verifica, resumen_gh
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUTA = os.path.join(RAIZ, "historico.js")
@@ -111,6 +113,29 @@ def repetido(nota, resumen):
     pn = palabras(re.sub(r"\([^)]*\)\s*\.?\s*$", "", nota))
     return bool(pn) and len(pn & palabras(resumen)) / len(pn) >= 0.7
 
+NOMBRES_ESTADO = {"cond": "condena firme", "condnf": "condena no firme (recurrible)", "parc": "condenas en parte",
+                  "juicio": "en juicio o con juicio oral abierto", "inst": "en instrucción", "abs": "absolución",
+                  "arch": "archivada", "presc": "prescrita", "anul": "anulada", "sanc": "sanción",
+                  "nd": "desenlace sin verificar"}
+
+def describe(d, tipo, ident, parches):
+    """Texto legible de los cambios propuestos para una causa o persona, para el verificador."""
+    obj = next(x for x in d["casos" if tipo == "caso" else "personas"] if x["id"] == ident)
+    nombre = obj.get("n") if tipo == "caso" else f"{obj.get('nombre')} ({obj.get('cargo', '')})"
+    partes = []
+    for p in parches:
+        campo, valor = p["campo"], p["valor"]
+        if campo == "st":
+            antes = obj.get("st")
+            partes.append(f"estado: de «{NOMBRES_ESTADO.get(antes, antes)}» a «{NOMBRES_ESTADO.get(valor, valor)}»")
+        elif campo == "ys":
+            partes.append(f"año de la sentencia: {valor}")
+        elif campo == "res":
+            partes.append(f"resumen nuevo: «{valor}» (resumen anterior: «{obj.get('res', '')}»)")
+        else:
+            partes.append(f"frase nueva: «{valor}»")
+    return f"{'Causa' if tipo == 'caso' else 'Persona'} «{nombre}»: " + "; ".join(partes)
+
 def aplica(d, parches):
     casos = {c["id"]: c for c in d["casos"]}
     personas = {p["id"]: p for p in d["personas"]}
@@ -144,7 +169,7 @@ def main():
     print(f"Causas abiertas: {len(abiertos)} · titulares recogidos: {len(titulares)}")
     if not titulares:
         print("Sin titulares; no se llama a la API.")
-        salida_gh(revisar_hist=False)
+        salida_gh(publicar_hist=False)
         return
     ids_p = {pid for c in abiertos for pid in c.get("pers", [])}
     resumen = {
@@ -158,7 +183,7 @@ def main():
         texto = llama_api(clave, SISTEMA, usuario)
     except SinSaldo as e:
         aviso_sin_saldo(str(e))
-        salida_gh(revisar_hist=False)
+        salida_gh(publicar_hist=False)
         return
     i, f = texto.find("["), texto.rfind("]")
     try:
@@ -174,21 +199,34 @@ def main():
         print(f"Descartado ({err}): {json.dumps(p, ensure_ascii=False)[:200]}")
     if not buenos:
         print("Sin cambios en las causas históricas.")
-        salida_gh(revisar_hist=False)
+        salida_gh(publicar_hist=False)
+        return
+    # Doble control: los parches de una misma causa o persona se comprueban juntos y se
+    # publican solo si la IA verificadora los confirma con titulares de dos medios distintos.
+    grupos = {}
+    for p, _ in buenos:
+        grupos.setdefault((p["tipo"], p["id"]), []).append(p)
+    items = [{"id": f"{t}:{i}", "cambio": describe(d, t, i, ps)} for (t, i), ps in grupos.items()]
+    try:
+        confirmados = verifica(clave, items, titulares)
+    except SinSaldo as e:
+        aviso_sin_saldo(str(e))
+        confirmados = {}
+    except (Exception, SystemExit) as e:
+        print(f"Aviso: el verificador no respondió ({e}); los cambios se descartan hoy.")
+        confirmados = {}
+    publicados = [(it["cambio"], confirmados[it["id"]]) for it in items if it["id"] in confirmados]
+    descartados = [it["cambio"] for it in items if it["id"] not in confirmados]
+    resumen_gh("Causas históricas (historico.js)", publicados, descartados)
+    if not confirmados:
+        salida_gh(publicar_hist=False)
         return
     nuevo = copy.deepcopy(d)
-    aplica(nuevo, [p for p, _ in buenos])
+    aplica(nuevo, [p for (t, i), ps in grupos.items() if f"{t}:{i}" in confirmados for p in ps])
     nuevo["generado"] = hoy
-    escribe(os.path.join(RAIZ, "historico_propuesta.js"), nuevo)
-    nombres = {c["id"]: c["n"] for c in d["casos"]}
-    nombres.update({p["id"]: p["nombre"] for p in d["personas"]})
-    lineas = ["", "## Causas históricas · cambios pendientes de revisión", ""]
-    for p, _ in buenos:
-        lineas.append(f"- **{nombres.get(p['id'], p['id'])}** · {p['campo']} → `{p['valor']}`  \n  Evidencia: {p['evidencia']}")
-    with open(os.path.join(RAIZ, "cambios_pr.md"), "a", encoding="utf-8") as fh:
-        fh.write("\n".join(lineas) + "\n")
-    print(f"{len(buenos)} cambios en causas históricas apartados para revisión.")
-    salida_gh(revisar_hist=True)
+    escribe(RUTA, nuevo)
+    print(f"{len(confirmados)} causas o personas actualizadas en historico.js.")
+    salida_gh(publicar_hist=True)
 
 if __name__ == "__main__":
     main()
