@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-21",
+  "actualizado_datos": "2026-12-22",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -812,6 +812,10 @@ window.PRESOE_DATOS =
           "t": "El diputado Juanfran Serrano, presentado por los medios como mano derecha de Santos Cerdán, anuncia que abandona la política (Onda Cero / El Constitucional). Los titulares no indican resolución judicial alguna sobre él. Presunción de inocencia íntegra."
         },
         {
+          "f": "18-12-2026",
+          "t": "El PSOE entrega al juez Pedraz la documentación que le había reclamado y afirma que gastó 720.000 euros al año en abogados (El Periódico). Es la versión del partido; los titulares no indican valoración judicial. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
           "f": "21-12-2026",
           "t": "La UCO informa al juez de que la trama pudo investigar también a otros jueces del Supremo, de la Audiencia Nacional y del Constitucional, al hallar notas en el teléfono del empresario Javier Pérez Dolset que mencionan, entre otros, a Marchena, a la esposa del juez Llarena, a Pablo Lucas y a Joaquín Gadea (elDiario.es / EL PAÍS / El Periódico / El Día de la Rioja). La UCO confirma además que extrajo del móvil de Leire Díez los 476 mensajes del chat contra la jueza Biedma (ESdiario). Hechos presuntos pendientes de investigación; las defensas niegan. Presunción de inocencia íntegra."
         }
@@ -1100,6 +1104,10 @@ window.PRESOE_DATOS =
         {
           "f": "14-12-2026",
           "t": "Anticorrupción insiste en pedir la imputación de Zapatero por malversación en el caso de las joyas (El Nacional.cat). Petición de parte; el juez Calama la rechazó el 06-11-2026 y no consta nueva resolución. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "19-12-2026",
+          "t": "Las hijas de Zapatero entregan al juez del caso Plus Ultra facturas por más de un millón de euros que, según su defensa, acreditan los trabajos que realizaron; según EFE, cobraron ese importe de dos empresas del caso (LaSexta / Diario de Sevilla / EFE; lavozdelsur.es lo recoge el 21-12-2026). Es documentación aportada por parte; no consta valoración del juez. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
