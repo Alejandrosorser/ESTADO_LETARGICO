@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-22",
+  "actualizado_datos": "2026-12-23",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -168,6 +168,10 @@ window.PRESOE_DATOS =
         {
           "f": "15-12-2026",
           "t": "Ábalos pide al juez supervisar las garantías del clonado de material del caso, incluida la copia de un disco incautado en Alicante (Valencia Plaza / Diario de Alicante / El Periódico). La Fiscalía pide investigar el patrimonio de Ábalos, que ofrece 496 euros al mes de su pensión para pagar las multas; Koldo ofrece el alquiler de su casa de Benidorm y Aldama pide liberar su dinero retenido, mientras el Supremo estudia cómo cobrarlas (Diario de Santiago / Infobae / ESdiario). Son peticiones y ofertas de parte; no consta resolución."
+        },
+        {
+          "f": "23-12-2026",
+          "t": "La Fiscalía propone cómo deben pagar las multas los tres condenados por el caso Koldo (MONCLOA.COM). Es una propuesta de parte; los titulares no indican resolución del Supremo sobre el cobro."
         }
       ],
       "gente": [
@@ -624,6 +628,14 @@ window.PRESOE_DATOS =
         {
           "f": "21-12-2026",
           "t": "El Mundo recoge los argumentos del indulto: entre ellos, que García Ortiz «tuvo como finalidad preservar el buen nombre de la Fiscalía» (El Mundo). Es el razonamiento del Gobierno en una medida de gracia, no una valoración judicial: el Supremo lo condenó por revelación de datos reservados. La presentadora Silvia Intxaurrondo critica en TVE a los jueces que lo condenaron y cuestiona su imparcialidad (Diario Público / El Español); es una opinión de la presentadora, sin resolución judicial alguna."
+        },
+        {
+          "f": "22-12-2026",
+          "t": "Feijóo plantea un fiscal general de perfil técnico, con aval vinculante del CGPJ y mandato único de cinco años (Heraldo de Aragón). Es una propuesta política, sin resolución alguna."
+        },
+        {
+          "f": "23-12-2026",
+          "t": "La Unión Progresista de Fiscales recauda donaciones para pagar los 39.009 euros de costas que García Ortiz debe abonar a González Amador tras el juicio (elDiario.es / Diario Público / El Periódico). Es una iniciativa privada; los titulares no indican que el pago se haya realizado."
         }
       ],
       "gente": [
@@ -818,6 +830,10 @@ window.PRESOE_DATOS =
         {
           "f": "21-12-2026",
           "t": "La UCO informa al juez de que la trama pudo investigar también a otros jueces del Supremo, de la Audiencia Nacional y del Constitucional, al hallar notas en el teléfono del empresario Javier Pérez Dolset que mencionan, entre otros, a Marchena, a la esposa del juez Llarena, a Pablo Lucas y a Joaquín Gadea (elDiario.es / EL PAÍS / El Periódico / El Día de la Rioja). La UCO confirma además que extrajo del móvil de Leire Díez los 476 mensajes del chat contra la jueza Biedma (ESdiario). Hechos presuntos pendientes de investigación; las defensas niegan. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "23-12-2026",
+          "t": "Según Artículo 14, Santos Cerdán negará ante el juez Pedraz que Pedro Sánchez conociera las maniobras de las presuntas cloacas. Es la posición que se le atribuye de cara a su citación del 13 de enero de 2027; aún no ha declarado. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
@@ -1108,6 +1124,10 @@ window.PRESOE_DATOS =
         {
           "f": "19-12-2026",
           "t": "Las hijas de Zapatero entregan al juez del caso Plus Ultra facturas por más de un millón de euros que, según su defensa, acreditan los trabajos que realizaron; según EFE, cobraron ese importe de dos empresas del caso (LaSexta / Diario de Sevilla / EFE; lavozdelsur.es lo recoge el 21-12-2026). Es documentación aportada por parte; no consta valoración del juez. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "23-12-2026",
+          "t": "El juez Calama estudia dejar el caso Plus Ultra y cuestiona el papel de la Fiscalía (El Confidencial). La Fiscalía Anticorrupción pide que la investigación pase a otro juez de la Audiencia Nacional y que el caso vuelva a Ismael Moreno, que se abstuvo por comer con un imputado (Diario de Santiago / Libertad Digital / The Objective / MUNDIARIO / Teleceuta). Son peticiones y discrepancias entre juez y fiscal; los titulares no indican resolución. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
