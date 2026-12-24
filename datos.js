@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-23",
+  "actualizado_datos": "2026-12-24",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -407,6 +407,10 @@ window.PRESOE_DATOS =
           "t": "La Audiencia de Madrid detecta «deficiencias» en el sumario, acepta las alegadas por la defensa de Begoña Gómez y devuelve la causa al juzgado de Peinado para corregirlas antes del juicio; además filtra los testimonios que llegarán al jurado popular (El Confidencial / El Periódico / Elplural.com / El Boletín / Infobae / El Debate). Es una decisión de trámite; sigue sin fecha de juicio. Presunción de inocencia íntegra."
         },
         {
+          "f": "24-12-2026",
+          "t": "Elplural.com sostiene que la cadena de errores en el caso persiste más allá de la jubilación del juez Peinado (24-12-2026). RTVE.es recoge el 22-12-2026 que la Audiencia de Madrid pide al juzgado corregir «deficiencias» en el sumario antes del juicio. Es la valoración de un medio sobre una decisión de trámite; sigue sin fecha de juicio. Presunción de inocencia íntegra."
+        },
+        {
           "f": "2027",
           "t": "Previsión de fuentes jurídicas: juicio con jurado en primavera de 2027 (Vozpopuli, 15-12-2026, lo sitúa tras el verano; El Periódico, 16-12-2026, habla de un año)."
         }
@@ -477,6 +481,10 @@ window.PRESOE_DATOS =
         {
           "f": "16-12-2026",
           "t": "Raquel del Puerto admite que la sentencia del caso David Sánchez empañó la imagen de la Diputación de Badajoz (La Portada de Extremadura). La condena sigue sin ser firme."
+        },
+        {
+          "f": "22-12-2026",
+          "t": "Vozpopuli repasa, cinco meses después de la condena, los recursos y las nuevas derivadas judiciales del caso del hermano de Sánchez (Vozpopuli). Los titulares no aportan resolución nueva; la sentencia sigue recurrida y no es firme."
         }
       ],
       "gente": [
@@ -632,6 +640,10 @@ window.PRESOE_DATOS =
         {
           "f": "22-12-2026",
           "t": "Feijóo plantea un fiscal general de perfil técnico, con aval vinculante del CGPJ y mandato único de cinco años (Heraldo de Aragón). Es una propuesta política, sin resolución alguna."
+        },
+        {
+          "f": "22-12-2026",
+          "t": "ABC titula que el Supremo avisa de que el indulto a García Ortiz abre la puerta a perdonar también la 'Kitchen' o a Ábalos (ABC). Los titulares no detallan en qué resolución o escrito se hace esa advertencia. El indulto es una medida de gracia del Gobierno, no una resolución judicial; la condena del Supremo sigue constando y el recurso de González Amador está pendiente."
         },
         {
           "f": "23-12-2026",
