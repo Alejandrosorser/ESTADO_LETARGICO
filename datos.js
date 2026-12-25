@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-24",
+  "actualizado_datos": "2026-12-25",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -411,6 +411,10 @@ window.PRESOE_DATOS =
           "t": "Elplural.com sostiene que la cadena de errores en el caso persiste más allá de la jubilación del juez Peinado (24-12-2026). RTVE.es recoge el 22-12-2026 que la Audiencia de Madrid pide al juzgado corregir «deficiencias» en el sumario antes del juicio. Es la valoración de un medio sobre una decisión de trámite; sigue sin fecha de juicio. Presunción de inocencia íntegra."
         },
         {
+          "f": "25-12-2026",
+          "t": "El juez que sustituye a Peinado archiva la causa a Juan Carlos Barrabés tras más de dos años imputado (EL PAÍS). Barrabés ya había quedado fuera de la pieza del jurado el 16-07-2026. Los titulares no indican que el archivo afecte a Begoña Gómez, cuyo caso sigue sin fecha de juicio. Presunción de inocencia íntegra."
+        },
+        {
           "f": "2027",
           "t": "Previsión de fuentes jurídicas: juicio con jurado en primavera de 2027 (Vozpopuli, 15-12-2026, lo sitúa tras el verano; El Periódico, 16-12-2026, habla de un año)."
         }
@@ -646,8 +650,16 @@ window.PRESOE_DATOS =
           "t": "ABC titula que el Supremo avisa de que el indulto a García Ortiz abre la puerta a perdonar también la 'Kitchen' o a Ábalos (ABC). Los titulares no detallan en qué resolución o escrito se hace esa advertencia. El indulto es una medida de gracia del Gobierno, no una resolución judicial; la condena del Supremo sigue constando y el recurso de González Amador está pendiente."
         },
         {
+          "f": "22-12-2026",
+          "t": "El Supremo examinará el indulto a García Ortiz con una Abogacía del Estado y un fiscal general nombrados por el nuevo Gobierno (20 Minutos). El Poder Judicial pide condecorar a dos jueces clave en la causa del ex fiscal general, con el rechazo de los vocales progresistas (elDiario.es). El indulto es una medida de gracia del Gobierno, no una resolución judicial; la condena del Supremo sigue constando."
+        },
+        {
           "f": "23-12-2026",
           "t": "La Unión Progresista de Fiscales recauda donaciones para pagar los 39.009 euros de costas que García Ortiz debe abonar a González Amador tras el juicio (elDiario.es / Diario Público / El Periódico). Es una iniciativa privada; los titulares no indican que el pago se haya realizado."
+        },
+        {
+          "f": "23-12-2026",
+          "t": "El Supremo tramita ya el primer recurso contra el indulto a García Ortiz y estudiará la petición de suspensión cautelar (La Razón). Los titulares no indican que haya resolución sobre el fondo ni sobre la suspensión. El indulto es una medida de gracia del Gobierno; la condena sigue constando."
         }
       ],
       "gente": [
@@ -1333,7 +1345,7 @@ window.PRESOE_DATOS =
       "x": 1492,
       "y": 432,
       "rol": "Empresario",
-      "resumen": "Sus empresas obtuvieron adjudicaciones públicas mientras Begoña Gómez firmaba cartas de recomendación. La Audiencia de Madrid lo dejó fuera de la pieza del jurado (16-07-2026): su situación se tramitará por separado.",
+      "resumen": "Sus empresas obtuvieron adjudicaciones públicas mientras Begoña Gómez firmaba cartas de recomendación. La Audiencia de Madrid lo dejó fuera de la pieza del jurado (16-07-2026): su situación se tramitaba por separado. El 25-12-2026 EL PAÍS informa de que el juez que sustituye a Peinado archiva la causa contra él tras más de dos años imputado. Presunción de inocencia íntegra.",
       "casos": [
         "k3"
       ]
