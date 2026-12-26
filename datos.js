@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-25",
+  "actualizado_datos": "2026-12-26",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -124,6 +124,10 @@ window.PRESOE_DATOS =
         {
           "f": "12-11-2026",
           "t": "La UCO apunta a que Ábalos habría recurrido al exchófer del PSOE en Córdoba para presuntamente financiar el piso de su novia en Vallecas (El Periódico)."
+        },
+        {
+          "f": "18-11-2026",
+          "t": "El juez del caso Koldo descarta que se vulneraran derechos de Ábalos en el último registro de la UCO en su casa (Valencia Plaza). Posteriormente, el 11-12-2026, rechazó anular ese registro. Hechos presuntos pendientes de investigación; la defensa de Ábalos niega los hechos."
         },
         {
           "f": "24-11-2026",
@@ -858,6 +862,10 @@ window.PRESOE_DATOS =
         {
           "f": "23-12-2026",
           "t": "Según Artículo 14, Santos Cerdán negará ante el juez Pedraz que Pedro Sánchez conociera las maniobras de las presuntas cloacas. Es la posición que se le atribuye de cara a su citación del 13 de enero de 2027; aún no ha declarado. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "25-12-2026",
+          "t": "MONCLOA.COM informa de que la causa sobre la financiación del PSOE en la Audiencia Nacional pone bajo presión a la gestora de Ferraz. Es la valoración de un medio; los titulares no indican ninguna resolución judicial nueva sobre el partido. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
@@ -1152,6 +1160,14 @@ window.PRESOE_DATOS =
         {
           "f": "23-12-2026",
           "t": "El juez Calama estudia dejar el caso Plus Ultra y cuestiona el papel de la Fiscalía (El Confidencial). La Fiscalía Anticorrupción pide que la investigación pase a otro juez de la Audiencia Nacional y que el caso vuelva a Ismael Moreno, que se abstuvo por comer con un imputado (Diario de Santiago / Libertad Digital / The Objective / MUNDIARIO / Teleceuta). Son peticiones y discrepancias entre juez y fiscal; los titulares no indican resolución. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "23-12-2026",
+          "t": "Vozpopuli titula que Zapatero no convence al juez y deja a sus hijas sin defensa por el cobro de comisiones. Los titulares no precisan el alcance de esa información ni consta resolución judicial al respecto. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "24-12-2026",
+          "t": "EL PAÍS repasa las fricciones entre Anticorrupción y el juez Calama en el caso Plus Ultra, desde el rechazo al registro de la casa de Zapatero hasta la petición de investigar la malversación. Es un análisis periodístico; los titulares no indican resolución sobre la petición de apartar al juez ni sobre el cambio de instructor. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
