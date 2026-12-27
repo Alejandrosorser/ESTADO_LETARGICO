@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-26",
+  "actualizado_datos": "2026-12-27",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -419,6 +419,10 @@ window.PRESOE_DATOS =
           "t": "El juez que sustituye a Peinado archiva la causa a Juan Carlos Barrabés tras más de dos años imputado (EL PAÍS). Barrabés ya había quedado fuera de la pieza del jurado el 16-07-2026. Los titulares no indican que el archivo afecte a Begoña Gómez, cuyo caso sigue sin fecha de juicio. Presunción de inocencia íntegra."
         },
         {
+          "f": "27-12-2026",
+          "t": "Infobae señala que el juicio a Begoña Gómez sigue pendiente de una última depuración y detalla la documentación que el juzgado tendrá que corregir antes de sentarla en el banquillo (Infobae). Es la consecuencia de la decisión de trámite de la Audiencia de Madrid del 21-12-2026; sigue sin fecha de juicio. Presunción de inocencia íntegra."
+        },
+        {
           "f": "2027",
           "t": "Previsión de fuentes jurídicas: juicio con jurado en primavera de 2027 (Vozpopuli, 15-12-2026, lo sitúa tras el verano; El Periódico, 16-12-2026, habla de un año)."
         }
@@ -664,6 +668,14 @@ window.PRESOE_DATOS =
         {
           "f": "23-12-2026",
           "t": "El Supremo tramita ya el primer recurso contra el indulto a García Ortiz y estudiará la petición de suspensión cautelar (La Razón). Los titulares no indican que haya resolución sobre el fondo ni sobre la suspensión. El indulto es una medida de gracia del Gobierno; la condena sigue constando."
+        },
+        {
+          "f": "26-12-2026",
+          "t": "Artículo 14 habla de un «precedente Fungairiño» en la Fiscalía que, según el medio, pone en peligro a los afines a Peramato. Vozpopuli recuerda que la asociación que presidió el exfiscal general pidió hace 13 años revisar los indultos otorgados contra el criterio del juez (Vozpopuli). Son análisis y recordatorios de medios, sin resolución judicial alguna. El indulto es una medida de gracia del Gobierno; la condena del Supremo sigue constando."
+        },
+        {
+          "f": "27-12-2026",
+          "t": "ABC recoge que hay unanimidad entre juristas para limitar el indulto frente a la discrecionalidad del Gobierno (ABC). ESdiario sostiene que la Fiscalía quintuplicó su petición de cárcel al novio de Ayuso tras ser imputado García Ortiz (ESdiario); es una afirmación de un medio, sin resolución judicial. Elplural.com (24-12-2026) avanza una batalla legal tras el indulto. El recurso contra el indulto sigue pendiente en el Supremo; no consta resolución."
         }
       ],
       "gente": [
@@ -866,6 +878,10 @@ window.PRESOE_DATOS =
         {
           "f": "25-12-2026",
           "t": "MONCLOA.COM informa de que la causa sobre la financiación del PSOE en la Audiencia Nacional pone bajo presión a la gestora de Ferraz. Es la valoración de un medio; los titulares no indican ninguna resolución judicial nueva sobre el partido. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "27-12-2026",
+          "t": "La Razón informa de que la exabogada de Koldo actúa para que la Audiencia Nacional pierda la competencia del «caso cloacas» en un momento clave. Es una actuación de parte, y los titulares no precisan el escrito ni indican resolución. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
