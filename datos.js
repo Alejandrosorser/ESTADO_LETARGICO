@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-27",
+  "actualizado_datos": "2026-12-28",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -676,6 +676,10 @@ window.PRESOE_DATOS =
         {
           "f": "27-12-2026",
           "t": "ABC recoge que hay unanimidad entre juristas para limitar el indulto frente a la discrecionalidad del Gobierno (ABC). ESdiario sostiene que la Fiscalía quintuplicó su petición de cárcel al novio de Ayuso tras ser imputado García Ortiz (ESdiario); es una afirmación de un medio, sin resolución judicial. Elplural.com (24-12-2026) avanza una batalla legal tras el indulto. El recurso contra el indulto sigue pendiente en el Supremo; no consta resolución."
+        },
+        {
+          "f": "28-12-2026",
+          "t": "La fiscal que se enfrentó a García Ortiz y luego no fue renovada recurre al Supremo y llama «farsa» al nombramiento de su sucesora (Faro de Vigo). Libertad Digital titula que Lastra lleva al Supremo a Peramato por su destitución, a la que atribuye su declaración contra García Ortiz. Son recursos de parte y la versión de la recurrente; los titulares no indican resolución del Supremo. La condena de García Ortiz sigue constando."
         }
       ],
       "gente": [
@@ -880,8 +884,16 @@ window.PRESOE_DATOS =
           "t": "MONCLOA.COM informa de que la causa sobre la financiación del PSOE en la Audiencia Nacional pone bajo presión a la gestora de Ferraz. Es la valoración de un medio; los titulares no indican ninguna resolución judicial nueva sobre el partido. Sánchez no está imputado. Presunción de inocencia íntegra."
         },
         {
+          "f": "26-12-2026",
+          "t": "Vozpopuli sostiene que el caso de las cloacas entra en su «fase definitiva» y pone el foco judicial sobre Pedro Sánchez y el PSOE. Es la valoración de un medio; los titulares no indican resolución judicial sobre ellos. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
           "f": "27-12-2026",
           "t": "La Razón informa de que la exabogada de Koldo actúa para que la Audiencia Nacional pierda la competencia del «caso cloacas» en un momento clave. Es una actuación de parte, y los titulares no precisan el escrito ni indican resolución. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "28-12-2026",
+          "t": "La Audiencia Nacional avala que el juez Pedraz investigue si desde el PSOE se financió a Leire Díez. Según los titulares, ve indicios de que Zarrías puso su empresa al servicio de las presuntas cloacas del PSOE y tumba su recurso contra el examen de sus cuentas bancarias por presuntos pagos a la «fontanera» (El Mundo / El Correo / Diario Público / The Objective / ESdiario / El Nacional.cat / Diariocrítico.com / upday News / El Distrito). Es una decisión sobre recursos en fase de instrucción: no es condena ni procesamiento. Hechos presuntos pendientes de investigación. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
