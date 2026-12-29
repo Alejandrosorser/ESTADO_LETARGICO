@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-28",
+  "actualizado_datos": "2026-12-29",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -176,6 +176,10 @@ window.PRESOE_DATOS =
         {
           "f": "23-12-2026",
           "t": "La Fiscalía propone cómo deben pagar las multas los tres condenados por el caso Koldo (MONCLOA.COM). Es una propuesta de parte; los titulares no indican resolución del Supremo sobre el cobro."
+        },
+        {
+          "f": "29-12-2026",
+          "t": "Hazte Oír denuncia al exministro socialista José Blanco por un presunto delito de tráfico de influencias en el marco del caso Koldo y pide su imputación (El Diario Vasco, 28-12-2026; Libertad Digital, 29-12-2026). Es una denuncia de una acusación popular: los titulares no indican que se haya admitido a trámite ni que exista resolución judicial alguna. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
@@ -894,6 +898,10 @@ window.PRESOE_DATOS =
         {
           "f": "28-12-2026",
           "t": "La Audiencia Nacional avala que el juez Pedraz investigue si desde el PSOE se financió a Leire Díez. Según los titulares, ve indicios de que Zarrías puso su empresa al servicio de las presuntas cloacas del PSOE y tumba su recurso contra el examen de sus cuentas bancarias por presuntos pagos a la «fontanera» (El Mundo / El Correo / Diario Público / The Objective / ESdiario / El Nacional.cat / Diariocrítico.com / upday News / El Distrito). Es una decisión sobre recursos en fase de instrucción: no es condena ni procesamiento. Hechos presuntos pendientes de investigación. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "29-12-2026",
+          "t": "ESdiario informa de que Anticorrupción examina los contratos del «caso Leire» en Ferraz. Canal Sur recoge el mismo día el aval de la Audiencia Nacional a investigar los pagos de Zarrías a Leire Díez. Es información de un medio sobre diligencias de la Fiscalía; los titulares no indican imputación del PSOE ni resolución judicial al respecto. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
