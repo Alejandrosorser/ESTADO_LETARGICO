@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-29",
+  "actualizado_datos": "2026-12-30",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -180,6 +180,10 @@ window.PRESOE_DATOS =
         {
           "f": "29-12-2026",
           "t": "Hazte Oír denuncia al exministro socialista José Blanco por un presunto delito de tráfico de influencias en el marco del caso Koldo y pide su imputación (El Diario Vasco, 28-12-2026; Libertad Digital, 29-12-2026). Es una denuncia de una acusación popular: los titulares no indican que se haya admitido a trámite ni que exista resolución judicial alguna. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "30-12-2026",
+          "t": "Libertad Digital informa de que Ábalos prepara su primera entrevista con cámaras desde prisión y titula que «va a largar con todo». Es la información de un medio sobre una entrevista aún no emitida; los titulares no indican su contenido ni resolución judicial alguna. Condena recurrible, sin carácter firme según lo ya recogido; la defensa niega los hechos pendientes de investigación. Presunción de inocencia respecto a las piezas aún en instrucción."
         }
       ],
       "gente": [
@@ -425,6 +429,10 @@ window.PRESOE_DATOS =
         {
           "f": "27-12-2026",
           "t": "Infobae señala que el juicio a Begoña Gómez sigue pendiente de una última depuración y detalla la documentación que el juzgado tendrá que corregir antes de sentarla en el banquillo (Infobae). Es la consecuencia de la decisión de trámite de la Audiencia de Madrid del 21-12-2026; sigue sin fecha de juicio. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "30-12-2026",
+          "t": "EL PAÍS perfila al juez Ignacio de Torres Guajardo, que presidirá el juicio con jurado, como karateka de cinturón negro; Elplural.com recuerda que defendió a los magistrados del caso de La Manada. El Mundo (29-12-2026) la presenta pendiente del juicio y de la Fiscalía Europea, sin que los titulares detallen ese extremo. Son perfiles y análisis de medios, sin resolución judicial. Sigue sin fecha de juicio. Presunción de inocencia íntegra."
         },
         {
           "f": "2027",
@@ -902,6 +910,10 @@ window.PRESOE_DATOS =
         {
           "f": "29-12-2026",
           "t": "ESdiario informa de que Anticorrupción examina los contratos del «caso Leire» en Ferraz. Canal Sur recoge el mismo día el aval de la Audiencia Nacional a investigar los pagos de Zarrías a Leire Díez. Es información de un medio sobre diligencias de la Fiscalía; los titulares no indican imputación del PSOE ni resolución judicial al respecto. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "30-12-2026",
+          "t": "Artículo 14 titula que la Audiencia Nacional refrenda la instrucción del juez Pedraz sobre las presuntas cloacas del PSOE. Se suma a lo ya recogido el 28-12-2026 sobre la decisión relativa a los recursos en fase de instrucción: no es condena ni procesamiento. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
