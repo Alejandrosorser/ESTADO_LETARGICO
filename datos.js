@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-30",
+  "actualizado_datos": "2026-12-31",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -184,6 +184,10 @@ window.PRESOE_DATOS =
         {
           "f": "30-12-2026",
           "t": "Libertad Digital informa de que Ábalos prepara su primera entrevista con cámaras desde prisión y titula que «va a largar con todo». Es la información de un medio sobre una entrevista aún no emitida; los titulares no indican su contenido ni resolución judicial alguna. Condena recurrible, sin carácter firme según lo ya recogido; la defensa niega los hechos pendientes de investigación. Presunción de inocencia respecto a las piezas aún en instrucción."
+        },
+        {
+          "f": "31-12-2026",
+          "t": "La Gaceta de la Iberosfera titula que el Supremo permite al Estado reclamar a Ábalos y Koldo los 43.950 euros que Jésica Rodríguez cobró, según el medio, sin trabajar (titular truncado: no precisa el organismo pagador ni el alcance de la resolución). Los hechos sobre las contrataciones siguen siendo presuntos y pendientes de investigación; la defensa niega cualquier irregularidad. Presunción de inocencia respecto a las piezas aún en instrucción (La Gaceta de la Iberosfera)."
         }
       ],
       "gente": [
@@ -433,6 +437,10 @@ window.PRESOE_DATOS =
         {
           "f": "30-12-2026",
           "t": "EL PAÍS perfila al juez Ignacio de Torres Guajardo, que presidirá el juicio con jurado, como karateka de cinturón negro; Elplural.com recuerda que defendió a los magistrados del caso de La Manada. El Mundo (29-12-2026) la presenta pendiente del juicio y de la Fiscalía Europea, sin que los titulares detallen ese extremo. Son perfiles y análisis de medios, sin resolución judicial. Sigue sin fecha de juicio. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "31-12-2026",
+          "t": "Los balances judiciales de 2027 (Europa Press / El Boletín / Demócrata / ESdiario) sitúan el juicio con jurado a Begoña Gómez entre los asuntos del próximo año, junto a las declaraciones de Cerdán y Zapatero. Son previsiones de medios, sin fecha de juicio señalada. Presunción de inocencia íntegra."
         },
         {
           "f": "2027",
@@ -914,6 +922,10 @@ window.PRESOE_DATOS =
         {
           "f": "30-12-2026",
           "t": "Artículo 14 titula que la Audiencia Nacional refrenda la instrucción del juez Pedraz sobre las presuntas cloacas del PSOE. Se suma a lo ya recogido el 28-12-2026 sobre la decisión relativa a los recursos en fase de instrucción: no es condena ni procesamiento. Sánchez no está imputado. Presunción de inocencia íntegra."
+        },
+        {
+          "f": "31-12-2026",
+          "t": "El Debate titula que la Audiencia Nacional apunta a que el PSOE pagaba el sueldo de Leire Díez a través de una empresa de Gaspar Zarrías. Es la lectura de un medio sobre la decisión de la AN del 28-12-2026 de avalar que se investigue ese presunto pago; no es condena ni procesamiento. Hechos presuntos pendientes de investigación; el PSOE y los implicados niegan la trama. Sánchez no está imputado. Presunción de inocencia íntegra (El Debate)."
         }
       ],
       "gente": [
