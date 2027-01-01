@@ -1,6 +1,6 @@
 window.PRESOE_DATOS =
 {
-  "actualizado_datos": "2026-12-31",
+  "actualizado_datos": "2027-01-01",
   "actualizado_ticker": "2026-12-17",
   "hub": {
     "k1": [
@@ -188,6 +188,10 @@ window.PRESOE_DATOS =
         {
           "f": "31-12-2026",
           "t": "La Gaceta de la Iberosfera titula que el Supremo permite al Estado reclamar a Ábalos y Koldo los 43.950 euros que Jésica Rodríguez cobró, según el medio, sin trabajar (titular truncado: no precisa el organismo pagador ni el alcance de la resolución). Los hechos sobre las contrataciones siguen siendo presuntos y pendientes de investigación; la defensa niega cualquier irregularidad. Presunción de inocencia respecto a las piezas aún en instrucción (La Gaceta de la Iberosfera)."
+        },
+        {
+          "f": "01-01-2027",
+          "t": "Libertad Digital informa de que el Tribunal Constitucional debatirá el recurso de Ábalos a la vuelta de Navidad y de que el exministro confía en quedar absuelto. Los titulares no precisan fecha exacta ni el contenido del recurso, y no consta resolución del TC. La condena del Supremo sigue constando y, según lo ya recogido, no es firme. La defensa niega los hechos. Presunción de inocencia respecto a las piezas aún en instrucción (Libertad Digital)."
         }
       ],
       "gente": [
@@ -445,6 +449,10 @@ window.PRESOE_DATOS =
         {
           "f": "2027",
           "t": "Previsión de fuentes jurídicas: juicio con jurado en primavera de 2027 (Vozpopuli, 15-12-2026, lo sitúa tras el verano; El Periódico, 16-12-2026, habla de un año)."
+        },
+        {
+          "f": "01-01-2027",
+          "t": "Onda Cero y El Nacional.cat (01-01-2027) incluyen el juicio a Begoña Gómez entre las citas judiciales de 2027, junto a los interrogatorios de Cerdán y Zapatero. Son previsiones de medios, y sigue sin fecha de juicio. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
@@ -517,6 +525,10 @@ window.PRESOE_DATOS =
         {
           "f": "22-12-2026",
           "t": "Vozpopuli repasa, cinco meses después de la condena, los recursos y las nuevas derivadas judiciales del caso del hermano de Sánchez (Vozpopuli). Los titulares no aportan resolución nueva; la sentencia sigue recurrida y no es firme."
+        },
+        {
+          "f": "31-12-2026",
+          "t": "La Crónica de Badajoz recuerda que en julio de 2026 la Audiencia condenó a los 11 procesados en el caso David Sánchez, según el titular. Los titulares no detallan las penas de cada uno. La sentencia sigue recurrida ante el TSJ de Extremadura y no es firme (La Crónica de Badajoz)."
         }
       ],
       "gente": [
@@ -926,6 +938,10 @@ window.PRESOE_DATOS =
         {
           "f": "31-12-2026",
           "t": "El Debate titula que la Audiencia Nacional apunta a que el PSOE pagaba el sueldo de Leire Díez a través de una empresa de Gaspar Zarrías. Es la lectura de un medio sobre la decisión de la AN del 28-12-2026 de avalar que se investigue ese presunto pago; no es condena ni procesamiento. Hechos presuntos pendientes de investigación; el PSOE y los implicados niegan la trama. Sánchez no está imputado. Presunción de inocencia íntegra (El Debate)."
+        },
+        {
+          "f": "01-01-2027",
+          "t": "Libertad Digital titula (31-12-2026) que el «comité de crisis» de Leire Díez para salvar a Sánchez de los casos de corrupción fue «impuesto por el one». Vozpopuli (01-01-2027) presenta a Leire Díez como la pieza de Ferraz en la partida para salvar a Sánchez. Son lecturas de medios sobre hechos presuntos, y los titulares no indican resolución judicial. El PSOE y los implicados niegan la trama. Sánchez no está imputado. Presunción de inocencia íntegra."
         }
       ],
       "gente": [
